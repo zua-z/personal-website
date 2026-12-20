@@ -1,30 +1,30 @@
 {
-  "titolo_sito": "Il tuo nome",
-  "monogramma": "TN",
-  "descrizione": "Sito personale e articoli.",
+  "titolo_sito": "Enrico Zuanazzi",
+  "monogramma": "EZ",
+  "descrizione": "Hi there!\nI’m Enrico and this is my personal space a little bit outside of the radar.\n\nI'm a business analyst with solid experience in project management too. I started my career in luxury and fashion projects, always on IT side, and I recently moved into media sector with Warner Bros. Discovery.\n\nThis little showcase is where I'd like to share the projects I'm working on, including some that have little to do with my day job. \n\nIf you're curious about anything, get in touch. I'm always up for a chat! 😊",
   "hero": {
-    "nome": "Il tuo nome",
-    "ruolo": "Il tuo ruolo o mestiere",
-    "citta": "La tua città",
+    "nome": "Enrico",
+    "ruolo": "Business Analyst",
+    "citta": "Milan",
     "bio": [
       "Scrivi qui un breve paragrafo di presentazione.",
       "Un secondo paragrafo, per esempio sulle tue passioni."
     ]
   },
   "contatti": {
-    "email": "tua@email.it",
+    "email": "zuanazzienrico@gmail.com",
     "linkedin": ""
   },
   "testi": {
+    "footer_home": "Home",
+    "torna_articoli": "Tutti gli articoli",
+    "nessun_articolo": "Ancora nessun articolo.",
     "menu_info": "Info",
     "menu_articoli": "Articoli",
-    "menu_linkedin": "LinkedIn",
-    "menu_email": "Email",
-    "footer_home": "Home",
     "home_titolo_articoli": "Ultimi articoli",
+    "menu_email": "Email",
+    "titolo_pagina_articoli": "Articoli",
     "vedi_tutti": "Vedi tutti",
-    "nessun_articolo": "Ancora nessun articolo.",
-    "torna_articoli": "Tutti gli articoli",
-    "titolo_pagina_articoli": "Articoli"
+    "menu_linkedin": "LinkedIn"
   }
 }
