@@ -1,6 +1,6 @@
 backend:
   name: github
-  repo: TUO-USERNAME/NOME-REPOSITORY   # <-- DA MODIFICARE (es. mario-rossi/il-mio-sito)
+  repo: zua-z/personal-website  # <-- DA MODIFICARE (es. mario-rossi/il-mio-sito)
   branch: main
 
 media_folder: public/images/uploads
