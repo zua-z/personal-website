@@ -1,0 +1,26 @@
+backend:
+  name: github
+  repo: TUO-USERNAME/NOME-REPOSITORY   # <-- DA MODIFICARE (es. mario-rossi/il-mio-sito)
+  branch: main
+
+media_folder: public/images/uploads
+public_folder: /images/uploads
+
+locale: it
+
+collections:
+  - name: articoli
+    label: Articoli
+    label_singular: Articolo
+    folder: src/content/articoli
+    create: true
+    extension: md
+    slug: "{{slug}}"
+    summary: "{{title}} ({{date}})"
+    sortable_fields: ["date", "title"]
+    fields:
+      - { label: Titolo, name: title, widget: string }
+      - { label: Data di pubblicazione, name: date, widget: datetime, format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false }
+      - { label: Riassunto breve, name: description, widget: text, required: false, hint: "Appare nell'elenco degli articoli." }
+      - { label: Bozza (non pubblicare), name: draft, widget: boolean, default: false, hint: "Se attivo, l'articolo non compare sul sito." }
+      - { label: Testo, name: body, widget: markdown }
