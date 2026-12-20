@@ -1,0 +1,30 @@
+{
+  "titolo_sito": "Il tuo nome",
+  "monogramma": "TN",
+  "descrizione": "Sito personale e articoli.",
+  "hero": {
+    "nome": "Il tuo nome",
+    "ruolo": "Il tuo ruolo o mestiere",
+    "citta": "La tua città",
+    "bio": [
+      "Scrivi qui un breve paragrafo di presentazione.",
+      "Un secondo paragrafo, per esempio sulle tue passioni."
+    ]
+  },
+  "contatti": {
+    "email": "tua@email.it",
+    "linkedin": ""
+  },
+  "testi": {
+    "menu_info": "Info",
+    "menu_articoli": "Articoli",
+    "menu_linkedin": "LinkedIn",
+    "menu_email": "Email",
+    "footer_home": "Home",
+    "home_titolo_articoli": "Ultimi articoli",
+    "vedi_tutti": "Vedi tutti",
+    "nessun_articolo": "Ancora nessun articolo.",
+    "torna_articoli": "Tutti gli articoli",
+    "titolo_pagina_articoli": "Articoli"
+  }
+}

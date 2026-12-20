@@ -2,7 +2,7 @@
 import '@fontsource-variable/inter';
 import '../styles/global.css';
 import { ClientRouter } from 'astro:transitions';
-import { SITE_TITLE, SITE_MONOGRAM, SITE_DESCRIPTION, LINKS } from '../site.config';
+import { SITE_TITLE, SITE_MONOGRAM, SITE_DESCRIPTION, LINKS, TEXTS } from '../site.config';
 const { title, description = SITE_DESCRIPTION } = Astro.props;
 const pageTitle = title ? `${title} · ${SITE_TITLE}` : SITE_TITLE;
 const path = Astro.url.pathname;
@@ -24,10 +24,10 @@ const is = (p: string) => (p === '/' ? path === '/' : path.startsWith(p));
       <div class="wrap">
         <a class="brand" href="/">{SITE_MONOGRAM}</a>
         <nav class="site-nav">
-          <a href="/info/" aria-current={is('/info') ? 'page' : undefined}>Info</a>
-          <a href="/articoli/" aria-current={is('/articoli') ? 'page' : undefined}>Articoli</a>
-          {LINKS.linkedin && <a href={LINKS.linkedin} rel="noopener">LinkedIn</a>}
-          {LINKS.email && <a href={`mailto:${LINKS.email}`}>Email</a>}
+          <a href="/info/" aria-current={is('/info') ? 'page' : undefined}>{TEXTS.menu_info}</a>
+          <a href="/articoli/" aria-current={is('/articoli') ? 'page' : undefined}>{TEXTS.menu_articoli}</a>
+          {LINKS.linkedin && <a href={LINKS.linkedin} rel="noopener">{TEXTS.menu_linkedin}</a>}
+          {LINKS.email && <a href={`mailto:${LINKS.email}`}>{TEXTS.menu_email}</a>}
         </nav>
       </div>
     </header>
@@ -38,9 +38,9 @@ const is = (p: string) => (p === '/' ? path === '/' : path.startsWith(p));
       <div class="wrap">
         <span>© {SITE_TITLE} | {new Date().getFullYear()}</span>
         <nav>
-          <a href="/">Home</a>
-          <a href="/info/">Info</a>
-          <a href="/articoli/">Articoli</a>
+          <a href="/">{TEXTS.footer_home}</a>
+          <a href="/info/">{TEXTS.menu_info}</a>
+          <a href="/articoli/">{TEXTS.menu_articoli}</a>
         </nav>
       </div>
     </footer>

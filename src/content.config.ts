@@ -11,4 +11,11 @@ const articoli = defineCollection({
   }),
 });
 
-export const collections = { articoli };
+const pagine = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/pagine' }),
+  schema: z.object({
+    title: z.string(),
+  }),
+});
+
+export const collections = { articoli, pagine };

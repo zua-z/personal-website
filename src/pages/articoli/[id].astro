@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import { TEXTS } from '../../site.config';
 
 export async function getStaticPaths() {
   const articoli = await getCollection('articoli', ({ data }) => !data.draft);
@@ -18,5 +19,5 @@ const fmt = new Intl.DateTimeFormat('it-IT', { dateStyle: 'long' });
     {articolo.data.description && <p class="lead">{articolo.data.description}</p>}
     <Content />
   </article>
-  <a class="back" href="/articoli/">Tutti gli articoli</a>
+  <a class="back" href="/articoli/">{TEXTS.torna_articoli}</a>
 </Base>

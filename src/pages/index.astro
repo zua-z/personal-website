@@ -2,7 +2,7 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import PostRows from '../components/PostRows.astro';
-import { HERO } from '../site.config';
+import { HERO, TEXTS } from '../site.config';
 
 const articoli = (await getCollection('articoli', ({ data }) => !data.draft))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
@@ -18,8 +18,8 @@ const articoli = (await getCollection('articoli', ({ data }) => !data.draft))
 
   <section class="section">
     <div class="section-head">
-      <h2>Ultimi articoli</h2>
-      <a href="/articoli/">Vedi tutti</a>
+      <h2>{TEXTS.home_titolo_articoli}</h2>
+      <a href="/articoli/">{TEXTS.vedi_tutti}</a>
     </div>
     <PostRows posts={articoli} />
   </section>

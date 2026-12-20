@@ -1,11 +1,13 @@
 ---
+import { getEntry, render } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import { HERO } from '../site.config';
+
+const pagina = await getEntry('pagine', 'info');
+const { Content } = await render(pagina);
 ---
-<Base title="Info">
+<Base title={pagina.data.title}>
   <article>
-    <h1>Info</h1>
-    {HERO.bio.map((p) => <p>{p}</p>)}
-    <p>Per cambiare questo testo, modifica <code>src/site.config.ts</code>, oppure chiedimi di riscrivere la pagina.</p>
+    <h1>{pagina.data.title}</h1>
+    <Content />
   </article>
 </Base>

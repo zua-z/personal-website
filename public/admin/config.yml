@@ -1,6 +1,6 @@
 backend:
   name: github
-  repo: zua-z/personal-website  # <-- DA MODIFICARE (es. mario-rossi/il-mio-sito)
+  repo: TUO-USERNAME/NOME-REPOSITORY   # <-- DA RIMETTERE (es. mario-rossi/il-mio-sito)
   branch: main
 
 media_folder: public/images/uploads
@@ -24,3 +24,52 @@ collections:
       - { label: Riassunto breve, name: description, widget: text, required: false, hint: "Appare nell'elenco degli articoli." }
       - { label: Bozza (non pubblicare), name: draft, widget: boolean, default: false, hint: "Se attivo, l'articolo non compare sul sito." }
       - { label: Testo, name: body, widget: markdown }
+
+  - name: impostazioni
+    label: Impostazioni del sito
+    files:
+      - label: Testi e dati del sito
+        name: sito
+        file: src/data/sito.json
+        fields:
+          - { label: Nome del sito, name: titolo_sito, widget: string, hint: "Compare nel titolo della scheda del browser e nel piè di pagina." }
+          - { label: Monogramma (in alto a sinistra), name: monogramma, widget: string, hint: "Due o tre lettere, per esempio le tue iniziali." }
+          - { label: Descrizione del sito, name: descrizione, widget: text, hint: "Usata dai motori di ricerca." }
+          - label: Presentazione in home page
+            name: hero
+            widget: object
+            fields:
+              - { label: Nome, name: nome, widget: string }
+              - { label: Ruolo o mestiere, name: ruolo, widget: string }
+              - { label: Città, name: citta, widget: string }
+              - label: Testo di presentazione
+                name: bio
+                widget: list
+                hint: "Un elemento per ogni paragrafo."
+                field: { label: Paragrafo, name: paragrafo, widget: text }
+          - label: Contatti
+            name: contatti
+            widget: object
+            fields:
+              - { label: Email, name: email, widget: string, required: false }
+              - { label: Indirizzo LinkedIn (lascia vuoto per nasconderlo), name: linkedin, widget: string, required: false }
+          - label: Altre scritte del sito
+            name: testi
+            widget: object
+            fields:
+              - { label: Menu - Info, name: menu_info, widget: string }
+              - { label: Menu - Articoli, name: menu_articoli, widget: string }
+              - { label: Menu - LinkedIn, name: menu_linkedin, widget: string }
+              - { label: Menu - Email, name: menu_email, widget: string }
+              - { label: Piè di pagina - Home, name: footer_home, widget: string }
+              - { label: Home - titolo della sezione articoli, name: home_titolo_articoli, widget: string }
+              - { label: Home - link "Vedi tutti", name: vedi_tutti, widget: string }
+              - { label: Titolo della pagina elenco articoli, name: titolo_pagina_articoli, widget: string }
+              - { label: Messaggio quando non ci sono articoli, name: nessun_articolo, widget: string }
+              - { label: Link in fondo all'articolo, name: torna_articoli, widget: string }
+      - label: Pagina Info
+        name: info
+        file: src/content/pagine/info.md
+        fields:
+          - { label: Titolo, name: title, widget: string }
+          - { label: Testo, name: body, widget: markdown }

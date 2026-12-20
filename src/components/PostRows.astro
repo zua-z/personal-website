@@ -1,9 +1,10 @@
 ---
+import { TEXTS } from '../site.config';
 const { posts } = Astro.props;
 const fmt = new Intl.DateTimeFormat('it-IT', { month: 'short', year: 'numeric' });
 ---
 {posts.length === 0 ? (
-  <p class="empty">Ancora nessun articolo. Scrivine uno da <a href="/admin/">/admin</a>.</p>
+  <p class="empty">{TEXTS.nessun_articolo}</p>
 ) : (
   <ul class="rows">
     {posts.map((p) => (
