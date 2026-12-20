@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>Pannello di scrittura</title>
+  </head>
+  <body>
+    <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
+    <script>
+      // Anteprima dell'articolo con lo stesso stile del sito
+      CMS.registerPreviewStyle('/admin/preview.css');
+      var ArticoloPreview = createClass({
+        render: function () {
+          var entry = this.props.entry;
+          return h('article', { className: 'preview' },
+            h('h1', {}, entry.getIn(['data', 'title'])),
+            h('div', {}, this.props.widgetFor('body'))
+          );
+        }
+      });
+      CMS.registerPreviewTemplate('articoli', ArticoloPreview);
+    </script>
+  </body>
+</html>

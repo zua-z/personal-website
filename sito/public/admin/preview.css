@@ -1,0 +1,6 @@
+body { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; line-height: 1.65; color: #1b1f24; background: #f7f8fa; padding: 1.5rem; font-size: 18px; }
+.preview { max-width: 40rem; margin: 0 auto; }
+.preview h1 { font-size: 2.2rem; line-height: 1.2; margin: 0 0 1.5rem; }
+.preview h2 { font-size: 1.5rem; margin-top: 2.5rem; }
+.preview img { max-width: 100%; height: auto; }
+.preview blockquote { padding-left: 1.2rem; border-left: 3px solid #dde1e7; color: #5b6470; margin-left: 0; }

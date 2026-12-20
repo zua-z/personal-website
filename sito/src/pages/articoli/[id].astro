@@ -1,0 +1,20 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+
+export async function getStaticPaths() {
+  const articoli = await getCollection('articoli', ({ data }) => !data.draft);
+  return articoli.map((a) => ({ params: { id: a.id }, props: { articolo: a } }));
+}
+
+const { articolo } = Astro.props;
+const { Content } = await render(articolo);
+const fmt = new Intl.DateTimeFormat('it-IT', { dateStyle: 'long' });
+---
+<Base title={articolo.data.title} description={articolo.data.description}>
+  <article>
+    <time datetime={articolo.data.date.toISOString()}>{fmt.format(articolo.data.date)}</time>
+    <h1>{articolo.data.title}</h1>
+    <Content />
+  </article>
+</Base>
