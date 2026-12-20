@@ -15,6 +15,8 @@ const fmt = new Intl.DateTimeFormat('it-IT', { dateStyle: 'long' });
   <article>
     <time datetime={articolo.data.date.toISOString()}>{fmt.format(articolo.data.date)}</time>
     <h1>{articolo.data.title}</h1>
+    {articolo.data.description && <p class="lead">{articolo.data.description}</p>}
     <Content />
   </article>
+  <a class="back" href="/articoli/">Tutti gli articoli</a>
 </Base>

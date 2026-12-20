@@ -1,25 +1,26 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import { SITE_DESCRIPTION } from '../site.config';
+import PostRows from '../components/PostRows.astro';
+import { HERO } from '../site.config';
 
 const articoli = (await getCollection('articoli', ({ data }) => !data.draft))
-  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
-const fmt = new Intl.DateTimeFormat('it-IT', { dateStyle: 'long' });
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 5);
 ---
 <Base>
-  <p class="intro">{SITE_DESCRIPTION}</p>
-  {articoli.length === 0 ? (
-    <p>Ancora nessun articolo. Scrivine uno da <a href="/admin/">/admin</a>.</p>
-  ) : (
-    <ul class="post-list">
-      {articoli.map((a) => (
-        <li>
-          <time datetime={a.data.date.toISOString()}>{fmt.format(a.data.date)}</time>
-          <h2><a href={`/articoli/${a.id}/`}>{a.data.title}</a></h2>
-          {a.data.description && <p>{a.data.description}</p>}
-        </li>
-      ))}
-    </ul>
-  )}
+  <section class="hero">
+    <h1>{HERO.name}</h1>
+    <p class="role">{HERO.role}</p>
+    <p class="location">{HERO.location}</p>
+    {HERO.bio.map((p) => <p class="bio">{p}</p>)}
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2>Ultimi articoli</h2>
+      <a href="/articoli/">Vedi tutti</a>
+    </div>
+    <PostRows posts={articoli} />
+  </section>
 </Base>

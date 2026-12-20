@@ -1,9 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
+import { HERO } from '../site.config';
 ---
 <Base title="Info">
   <article>
     <h1>Info</h1>
-    <p>Scrivi qui chi sei e di cosa parla questo sito. Per cambiare questo testo, chiedimi di modificare il file <code>src/pages/info.astro</code>.</p>
+    {HERO.bio.map((p) => <p>{p}</p>)}
+    <p>Per cambiare questo testo, modifica <code>src/site.config.ts</code>, oppure chiedimi di riscrivere la pagina.</p>
   </article>
 </Base>

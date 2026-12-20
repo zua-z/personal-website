@@ -1,8 +1,12 @@
 ---
+import '@fontsource-variable/inter';
 import '../styles/global.css';
-import { SITE_TITLE, SITE_DESCRIPTION } from '../site.config';
+import { ClientRouter } from 'astro:transitions';
+import { SITE_TITLE, SITE_MONOGRAM, SITE_DESCRIPTION, LINKS } from '../site.config';
 const { title, description = SITE_DESCRIPTION } = Astro.props;
 const pageTitle = title ? `${title} · ${SITE_TITLE}` : SITE_TITLE;
+const path = Astro.url.pathname;
+const is = (p: string) => (p === '/' ? path === '/' : path.startsWith(p));
 ---
 <!doctype html>
 <html lang="it">
@@ -11,15 +15,19 @@ const pageTitle = title ? `${title} · ${SITE_TITLE}` : SITE_TITLE;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
+    <meta name="theme-color" content="#0d0d0d" />
     <link rel="icon" href="data:," />
+    <ClientRouter />
   </head>
   <body>
     <header class="site-header">
       <div class="wrap">
-        <a class="site-title" href="/">{SITE_TITLE}</a>
+        <a class="brand" href="/">{SITE_MONOGRAM}</a>
         <nav class="site-nav">
-          <a href="/">Articoli</a>
-          <a href="/info/">Info</a>
+          <a href="/info/" aria-current={is('/info') ? 'page' : undefined}>Info</a>
+          <a href="/articoli/" aria-current={is('/articoli') ? 'page' : undefined}>Articoli</a>
+          {LINKS.linkedin && <a href={LINKS.linkedin} rel="noopener">LinkedIn</a>}
+          {LINKS.email && <a href={`mailto:${LINKS.email}`}>Email</a>}
         </nav>
       </div>
     </header>
@@ -27,7 +35,14 @@ const pageTitle = title ? `${title} · ${SITE_TITLE}` : SITE_TITLE;
       <div class="wrap"><slot /></div>
     </main>
     <footer class="site-footer">
-      <div class="wrap">© {new Date().getFullYear()} {SITE_TITLE}</div>
+      <div class="wrap">
+        <span>© {SITE_TITLE} | {new Date().getFullYear()}</span>
+        <nav>
+          <a href="/">Home</a>
+          <a href="/info/">Info</a>
+          <a href="/articoli/">Articoli</a>
+        </nav>
+      </div>
     </footer>
   </body>
 </html>
