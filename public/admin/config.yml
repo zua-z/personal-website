@@ -1,6 +1,6 @@
 backend:
   name: github
-  repo: zua-z/personal-website/   # <-- DA RIMETTERE (es. mario-rossi/il-mio-sito)
+  repo: zua-z/personal-website
   branch: main
 
 media_folder: public/images/uploads
