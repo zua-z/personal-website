@@ -7,20 +7,15 @@
     <title>Pannello di scrittura</title>
   </head>
   <body>
-    <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
+    <!-- Sveltia CMS: sostituisce Decap CMS e legge lo stesso config.yml -->
+    <script src="https://unpkg.com/@sveltia/cms/dist/sveltia-cms.js"></script>
     <script>
-      // Anteprima dell'articolo con lo stesso stile del sito
-      CMS.registerPreviewStyle('/admin/preview.css');
-      var ArticoloPreview = createClass({
-        render: function () {
-          var entry = this.props.entry;
-          return h('article', { className: 'preview' },
-            h('h1', {}, entry.getIn(['data', 'title'])),
-            h('div', {}, this.props.widgetFor('body'))
-          );
+      // Anteprima con lo stile del sito (se il pannello la supporta, altrimenti viene ignorata)
+      try {
+        if (window.CMS && typeof CMS.registerPreviewStyle === 'function') {
+          CMS.registerPreviewStyle('/admin/preview.css');
         }
-      });
-      CMS.registerPreviewTemplate('articoli', ArticoloPreview);
+      } catch (e) {}
     </script>
   </body>
 </html>
