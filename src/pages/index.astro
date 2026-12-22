@@ -2,19 +2,30 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import PostRows from '../components/PostRows.astro';
-import { HERO, TEXTS } from '../site.config';
+import Slider from '../components/Slider.astro';
+import HtmlBlock from '../components/HtmlBlock.astro';
+import { HERO, TEXTS, HTML_HOME } from '../site.config';
 
 const articoli = (await getCollection('articoli', ({ data }) => !data.draft))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
   .slice(0, 5);
+const words = HERO.name.split(/\s+/).filter(Boolean);
 ---
 <Base>
   <section class="hero">
-    <h1 style="--i:0">{HERO.name}</h1>
+    <h1 aria-label={HERO.name}>
+      {words.map((w, i) => (
+        <><span class="w" aria-hidden="true"><span style={`--w:${i}`}>{w}</span></span>{' '}</>
+      ))}
+    </h1>
     <p class="role" style="--i:1">{HERO.role}</p>
     <p class="location" style="--i:2"><span class="dot" aria-hidden="true"></span>{HERO.location}</p>
     {HERO.bio.map((p, i) => <p class="bio" style={`--i:${3 + i}`}>{p}</p>)}
   </section>
+
+  <HtmlBlock html={HTML_HOME.alto} />
+
+  <Slider />
 
   <section class="section" data-reveal>
     <div class="section-head">
@@ -23,4 +34,6 @@ const articoli = (await getCollection('articoli', ({ data }) => !data.draft))
     </div>
     <PostRows posts={articoli} />
   </section>
+
+  <HtmlBlock html={HTML_HOME.basso} />
 </Base>

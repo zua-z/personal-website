@@ -1,0 +1,53 @@
+---
+import { SLIDER, TEXTS } from '../site.config';
+const items = SLIDER.elementi.filter((i) => i && i.titolo);
+const isExternal = (u: string) => /^https?:\/\//i.test(u);
+---
+{SLIDER.mostra && items.length > 0 && (
+  <section
+    class="section slider"
+    data-slider
+    data-autoplay={SLIDER.autoplay ? String(SLIDER.intervallo) : undefined}
+    style={`--per-desktop:${SLIDER.visibili}`}
+    aria-label={SLIDER.titolo}
+    data-reveal
+  >
+    <div class="section-head">
+      <h2>{SLIDER.titolo}</h2>
+      <div class="slider-nav">
+        <button type="button" data-prev aria-label={TEXTS.slider_prev}>←</button>
+        <button type="button" data-next aria-label={TEXTS.slider_next}>→</button>
+      </div>
+    </div>
+    <ul class="slides" tabindex="0">
+      {items.map((it) => {
+        const Tag = it.link ? 'a' : 'div';
+        const ext = it.link && isExternal(it.link);
+        return (
+          <li>
+            <Tag
+              class="card"
+              data-hover
+              href={it.link || undefined}
+              target={ext ? '_blank' : undefined}
+              rel={ext ? 'noopener noreferrer' : undefined}
+              draggable="false"
+            >
+              <div class="thumb">
+                {it.immagine ? (
+                  <img src={it.immagine} alt={it.alt ?? ''} loading="lazy" decoding="async" draggable="false" />
+                ) : (
+                  <span class="ph" aria-hidden="true">{it.titolo.slice(0, 1)}</span>
+                )}
+              </div>
+              <div class="info">
+                <strong>{it.titolo}</strong>
+                {it.sottotitolo && <span>{it.sottotitolo}</span>}
+              </div>
+            </Tag>
+          </li>
+        );
+      })}
+    </ul>
+  </section>
+)}

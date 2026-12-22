@@ -2,31 +2,49 @@
 import '@fontsource-variable/inter';
 import '../styles/global.css';
 import { ClientRouter } from 'astro:transitions';
-import { SITE_TITLE, SITE_MONOGRAM, SITE_DESCRIPTION, LINKS, TEXTS } from '../site.config';
+import { SITE_TITLE, SITE_MONOGRAM, SITE_DESCRIPTION, LINKS, TEXTS, ASPETTO } from '../site.config';
 const { title, description = SITE_DESCRIPTION } = Astro.props;
 const pageTitle = title ? `${title} · ${SITE_TITLE}` : SITE_TITLE;
 const path = Astro.url.pathname;
 const is = (p: string) => (p === '/' ? path === '/' : path.startsWith(p));
 ---
 <!doctype html>
-<html lang="it">
+<html
+  lang="it"
+  data-fx-cursor={ASPETTO.cursore_personalizzato ? '1' : '0'}
+  data-fx-glow={ASPETTO.alone_mouse ? '1' : '0'}
+>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#0d0d0d" />
     <link rel="icon" href="data:," />
-    <script is:inline>
-      document.documentElement.classList.add('js');
-      document.addEventListener('astro:before-swap', function (e) {
-        e.newDocument.documentElement.classList.add('js');
-      });
+    <script is:inline define:vars={{ def: ASPETTO.tema_predefinito }}>
+      (function () {
+        var root = document.documentElement;
+        function pick() {
+          var s = null;
+          try { s = localStorage.getItem('tema'); } catch (e) {}
+          if (s === 'light' || s === 'dark') return s;
+          if (def === 'chiaro') return 'light';
+          if (def === 'sistema') return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+          return 'dark';
+        }
+        root.classList.add('js');
+        root.dataset.theme = pick();
+        document.addEventListener('astro:before-swap', function (e) {
+          var next = e.newDocument.documentElement;
+          next.classList.add('js');
+          next.dataset.theme = root.dataset.theme;
+        });
+      })();
     </script>
     <ClientRouter />
   </head>
   <body>
     <div class="glow" aria-hidden="true" transition:persist="glow"></div>
+    <div class="cursor" aria-hidden="true" transition:persist="cursor"></div>
     <div class="progress" aria-hidden="true"></div>
     <header class="site-header">
       <div class="wrap">
@@ -36,6 +54,17 @@ const is = (p: string) => (p === '/' ? path === '/' : path.startsWith(p));
           <a href="/articoli/" aria-current={is('/articoli') ? 'page' : undefined}>{TEXTS.menu_articoli}</a>
           {LINKS.linkedin && <a href={LINKS.linkedin} rel="noopener">{TEXTS.menu_linkedin}</a>}
           {LINKS.email && <a href={`mailto:${LINKS.email}`}>{TEXTS.menu_email}</a>}
+          {ASPETTO.mostra_pulsante_tema && (
+            <button type="button" class="theme-toggle" data-theme-toggle data-hover aria-label={TEXTS.cambia_tema} title={TEXTS.cambia_tema}>
+              <svg class="sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+              </svg>
+              <svg class="moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8z" />
+              </svg>
+            </button>
+          )}
         </nav>
       </div>
     </header>
@@ -58,72 +87,199 @@ const is = (p: string) => (p === '/' ? path === '/' : path.startsWith(p));
 <script>
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
   const fine = window.matchMedia('(hover: hover) and (pointer: fine)');
+  const html = document.documentElement;
 
-  // Alone morbido che segue il mouse (solo con mouse/trackpad)
-  let raf = 0;
-  let px = 0;
-  let py = 0;
+  /* ---------- Alone e cursore che seguono il mouse ---------- */
+  let gx = 0, gy = 0, graf = 0;
+  let cx = 0, cy = 0, tx = 0, ty = 0, cs = 1, ts = 1, cloop = 0, cursorShown = false;
+
+  function cursorTick() {
+    cx += (tx - cx) * 0.22;
+    cy += (ty - cy) * 0.22;
+    cs += (ts - cs) * 0.2;
+    const c = document.querySelector<HTMLElement>('.cursor');
+    if (c) c.style.transform = `translate3d(${cx}px, ${cy}px, 0) translate(-50%, -50%) scale(${cs})`;
+    const moving = Math.abs(tx - cx) > 0.1 || Math.abs(ty - cy) > 0.1 || Math.abs(ts - cs) > 0.005;
+    cloop = moving ? requestAnimationFrame(cursorTick) : 0;
+  }
+
   window.addEventListener(
     'pointermove',
     (e) => {
-      if (!fine.matches || reduce.matches) return;
-      px = e.clientX;
-      py = e.clientY;
-      if (raf) return;
-      raf = requestAnimationFrame(() => {
-        raf = 0;
-        const g = document.querySelector<HTMLElement>('.glow');
-        if (!g) return;
-        g.style.setProperty('--mx', px + 'px');
-        g.style.setProperty('--my', py + 'px');
-        g.classList.add('on');
-      });
+      if (e.pointerType !== 'mouse' || !fine.matches || reduce.matches) return;
+      if (html.dataset.fxGlow === '1') {
+        gx = e.clientX;
+        gy = e.clientY;
+        if (!graf) {
+          graf = requestAnimationFrame(() => {
+            graf = 0;
+            const g = document.querySelector<HTMLElement>('.glow');
+            if (!g) return;
+            g.style.setProperty('--mx', gx + 'px');
+            g.style.setProperty('--my', gy + 'px');
+            g.classList.add('on');
+          });
+        }
+      }
+      if (html.dataset.fxCursor === '1') {
+        tx = e.clientX;
+        ty = e.clientY;
+        const c = document.querySelector<HTMLElement>('.cursor');
+        if (!cursorShown && c) {
+          cx = tx;
+          cy = ty;
+          cursorShown = true;
+          c.classList.add('on');
+        }
+        const hot = !!(e.target as Element).closest('a, button, input, summary, label, [data-hover]');
+        ts = hot ? 1.8 : 1;
+        c?.classList.toggle('hot', hot);
+        if (!cloop) cloop = requestAnimationFrame(cursorTick);
+      }
     },
     { passive: true }
   );
+  window.addEventListener('pointerdown', () => { if (cursorShown) { ts = 0.75; if (!cloop) cloop = requestAnimationFrame(cursorTick); } });
+  window.addEventListener('pointerup', () => { if (cursorShown) { ts = document.querySelector('.cursor.hot') ? 1.8 : 1; if (!cloop) cloop = requestAnimationFrame(cursorTick); } });
 
-  // Header che si "stacca" allo scroll e barra di avanzamento di lettura
+  /* ---------- Cambio tema con apertura circolare ---------- */
+  document.addEventListener('click', (e) => {
+    const btn = (e.target as Element).closest<HTMLElement>('[data-theme-toggle]');
+    if (!btn) return;
+    const next = html.dataset.theme === 'light' ? 'dark' : 'light';
+    const apply = () => {
+      html.dataset.theme = next;
+      try { localStorage.setItem('tema', next); } catch (_) {}
+    };
+    const doc = document as any;
+    if (!doc.startViewTransition || reduce.matches) { apply(); return; }
+    const r = btn.getBoundingClientRect();
+    const x = r.left + r.width / 2;
+    const y = r.top + r.height / 2;
+    const end = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    html.classList.add('theme-vt');
+    const t = doc.startViewTransition(apply);
+    t.ready.then(() => {
+      html.animate(
+        { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${end}px at ${x}px ${y}px)`] },
+        { duration: 650, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', pseudoElement: '::view-transition-new(root)' }
+      );
+    });
+    t.finished.finally(() => html.classList.remove('theme-vt'));
+  });
+
+  /* ---------- Header, barra di lettura ---------- */
   function onScroll() {
     document.querySelector('.site-header')?.classList.toggle('scrolled', window.scrollY > 8);
     const bar = document.querySelector<HTMLElement>('.progress');
     if (!bar) return;
     const art = document.querySelector('article[data-progress]');
-    if (!art) {
-      bar.style.opacity = '0';
-      return;
-    }
+    if (!art) { bar.style.opacity = '0'; return; }
     const r = art.getBoundingClientRect();
     const total = Math.max(1, r.height - window.innerHeight * 0.5);
-    const done = Math.min(1, Math.max(0, -r.top / total));
     bar.style.opacity = '1';
-    bar.style.transform = `scaleX(${done})`;
+    bar.style.transform = `scaleX(${Math.min(1, Math.max(0, -r.top / total))})`;
   }
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', onScroll);
 
+  /* ---------- Slider a riquadri ---------- */
+  function initSlider(root: HTMLElement) {
+    const track = root.querySelector<HTMLElement>('.slides');
+    const prev = root.querySelector<HTMLButtonElement>('[data-prev]');
+    const next = root.querySelector<HTMLButtonElement>('[data-next]');
+    if (!track || !prev || !next) return;
+    const behavior: ScrollBehavior = reduce.matches ? 'auto' : 'smooth';
+    const step = () => {
+      const li = track.querySelector('li');
+      const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+      return li ? li.getBoundingClientRect().width + gap : track.clientWidth;
+    };
+    const update = () => {
+      prev.disabled = track.scrollLeft <= 2;
+      next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
+    };
+    track.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+    prev.addEventListener('click', () => track.scrollBy({ left: -step(), behavior }));
+    next.addEventListener('click', () => track.scrollBy({ left: step(), behavior }));
+    track.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); track.scrollBy({ left: step(), behavior }); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); track.scrollBy({ left: -step(), behavior }); }
+    });
+
+    // Trascinamento con il mouse
+    let down = false, moved = false, captured = false, sx = 0, sl = 0;
+    track.addEventListener('pointerdown', (e) => {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      down = true; moved = false; captured = false; sx = e.clientX; sl = track.scrollLeft;
+    });
+    track.addEventListener('pointermove', (e) => {
+      if (!down) return;
+      const dx = e.clientX - sx;
+      if (!captured && Math.abs(dx) > 5) {
+        captured = true; moved = true;
+        track.setPointerCapture(e.pointerId);
+        track.classList.add('dragging');
+      }
+      if (captured) track.scrollLeft = sl - dx;
+    });
+    const end = () => { down = false; captured = false; track.classList.remove('dragging'); };
+    track.addEventListener('pointerup', end);
+    track.addEventListener('pointercancel', end);
+    track.addEventListener('click', (e) => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+
+    // Scorrimento automatico (se attivato dal pannello)
+    const secs = Number(root.dataset.autoplay);
+    if (secs > 0 && !reduce.matches) {
+      let paused = false;
+      ['mouseenter', 'focusin', 'touchstart'].forEach((ev) => root.addEventListener(ev, () => (paused = true), { passive: true }));
+      ['mouseleave', 'focusout'].forEach((ev) => root.addEventListener(ev, () => (paused = false)));
+      const id = window.setInterval(() => {
+        if (!root.isConnected) { clearInterval(id); return; }
+        if (paused || document.hidden) return;
+        const atEnd = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
+        if (atEnd) track.scrollTo({ left: 0, behavior }); else track.scrollBy({ left: step(), behavior });
+      }, secs * 1000);
+    }
+  }
+
+  /* ---------- Inclinazione dei riquadri ---------- */
+  function initTilt(card: HTMLElement) {
+    card.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      const r = card.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width - 0.5;
+      const py = (e.clientY - r.top) / r.height - 0.5;
+      card.style.setProperty('--ry', (px * 9).toFixed(2) + 'deg');
+      card.style.setProperty('--rx', (-py * 9).toFixed(2) + 'deg');
+      card.style.setProperty('--gx', ((px + 0.5) * 100).toFixed(1) + '%');
+      card.style.setProperty('--gy', ((py + 0.5) * 100).toFixed(1) + '%');
+    });
+    card.addEventListener('pointerleave', () => {
+      card.style.setProperty('--rx', '0deg');
+      card.style.setProperty('--ry', '0deg');
+    });
+  }
+
   function init() {
     onScroll();
 
-    // Comparsa graduale degli elementi mentre si scorre
     const els = document.querySelectorAll<HTMLElement>('[data-reveal]');
     if (reduce.matches || !('IntersectionObserver' in window)) {
       els.forEach((el) => el.classList.add('in'));
     } else {
       const io = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((en) => {
-            if (en.isIntersecting) {
-              en.target.classList.add('in');
-              io.unobserve(en.target);
-            }
-          });
-        },
+        (entries) => entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }),
         { rootMargin: '0px 0px -6% 0px', threshold: 0.05 }
       );
       els.forEach((el) => io.observe(el));
     }
 
-    // Ricerca e filtri per etichetta nell'elenco articoli
+    document.querySelectorAll<HTMLElement>('[data-slider]').forEach(initSlider);
+    if (fine.matches && !reduce.matches) document.querySelectorAll<HTMLElement>('.card').forEach(initTilt);
+
     const root = document.querySelector<HTMLElement>('[data-filter-root]');
     if (root) {
       const input = root.querySelector<HTMLInputElement>('input[type="search"]');
@@ -135,9 +291,7 @@ const is = (p: string) => (p === '/' ? path === '/' : path.startsWith(p));
         const q = (input?.value || '').trim().toLowerCase();
         let shown = 0;
         items.forEach((li) => {
-          const matchText = !q || (li.dataset.search || '').includes(q);
-          const matchTag = !tag || (li.dataset.tags || '').split('|').includes(tag);
-          const ok = matchText && matchTag;
+          const ok = (!q || (li.dataset.search || '').includes(q)) && (!tag || (li.dataset.tags || '').split('|').includes(tag));
           li.hidden = !ok;
           if (ok) shown++;
         });

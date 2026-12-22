@@ -24,7 +24,8 @@ collections:
       - { label: Riassunto breve, name: description, widget: text, required: false, hint: "Appare nell'elenco degli articoli." }
       - { label: Bozza (non pubblicare), name: draft, widget: boolean, default: false, hint: "Se attivo, l'articolo non compare sul sito." }
       - { label: Etichette, name: tags, widget: list, required: false, default: [], hint: "Parole chiave per filtrare gli articoli (es. scacchi, finanza)." }
-      - { label: Testo, name: body, widget: markdown }
+      - { label: Testo, name: body, widget: markdown, hint: "Puoi scrivere anche tag HTML nel testo. Per codice lungo (incorporamenti, widget) usa il campo \"Blocco HTML\" qui sotto." }
+      - { label: Blocco HTML in fondo all'articolo, name: html, widget: text, required: false, hint: "Codice HTML libero (iframe, video, tabelle...). Viene inserito dopo il testo, così com'è." }
 
   - name: impostazioni
     label: Impostazioni del sito
@@ -48,15 +49,49 @@ collections:
                 widget: list
                 hint: "Un elemento per ogni paragrafo."
                 field: { label: Paragrafo, name: paragrafo, widget: text }
+          - { label: Blocco HTML sotto la presentazione, name: html_home_alto, widget: text, required: false, hint: "Codice HTML libero, mostrato in home subito dopo la presentazione." }
+          - label: Slider a riquadri (home)
+            name: slider
+            widget: object
+            collapsed: true
+            summary: "{{fields.titolo}}"
+            fields:
+              - { label: Mostra lo slider, name: mostra, widget: boolean, default: true }
+              - { label: Titolo della sezione, name: titolo, widget: string, default: Aggiornamenti }
+              - { label: Riquadri visibili contemporaneamente (computer), name: visibili, widget: number, value_type: int, min: 1, max: 5, default: 3 }
+              - { label: Scorrimento automatico, name: autoplay, widget: boolean, default: false }
+              - { label: Secondi tra uno scorrimento e l'altro, name: intervallo, widget: number, value_type: int, min: 2, max: 30, default: 5 }
+              - label: Riquadri
+                name: elementi
+                widget: list
+                summary: "{{fields.titolo}}"
+                hint: "Trascina per cambiare l'ordine. Le immagini migliori sono in formato 4:3 e sotto i 300 KB."
+                fields:
+                  - { label: Titolo, name: titolo, widget: string }
+                  - { label: Sottotitolo, name: sottotitolo, widget: string, required: false }
+                  - { label: Immagine, name: immagine, widget: image, required: false }
+                  - { label: Descrizione dell'immagine (accessibilità), name: alt, widget: string, required: false }
+                  - { label: Link (facoltativo), name: link, widget: string, required: false, hint: "Indirizzo completo (https://...) oppure interno (es. /articoli/nome/)." }
+          - { label: Blocco HTML in fondo alla home, name: html_home_basso, widget: text, required: false, hint: "Codice HTML libero, mostrato in fondo alla home." }
           - label: Contatti
             name: contatti
             widget: object
             fields:
               - { label: Email, name: email, widget: string, required: false }
               - { label: Indirizzo LinkedIn (lascia vuoto per nasconderlo), name: linkedin, widget: string, required: false }
+          - label: Aspetto ed effetti
+            name: aspetto
+            widget: object
+            collapsed: true
+            fields:
+              - { label: Tema iniziale, name: tema_predefinito, widget: select, options: [{ label: Scuro, value: scuro }, { label: Chiaro, value: chiaro }, { label: Come il dispositivo, value: sistema }], default: scuro, hint: "Chi usa il pulsante del tema vede la propria scelta." }
+              - { label: Mostra il pulsante per cambiare tema, name: mostra_pulsante_tema, widget: boolean, default: true }
+              - { label: Cursore circolare personalizzato, name: cursore_personalizzato, widget: boolean, default: true }
+              - { label: Alone arancione che segue il mouse, name: alone_mouse, widget: boolean, default: true }
           - label: Altre scritte del sito
             name: testi
             widget: object
+            collapsed: true
             fields:
               - { label: Menu - Info, name: menu_info, widget: string }
               - { label: Menu - Articoli, name: menu_articoli, widget: string }
@@ -74,9 +109,13 @@ collections:
               - { label: Articolo - "min di lettura", name: min_lettura, widget: string, required: false }
               - { label: Articolo - link all'articolo precedente, name: articolo_precedente, widget: string, required: false }
               - { label: Articolo - link all'articolo successivo, name: articolo_successivo, widget: string, required: false }
+              - { label: Descrizione del pulsante tema (accessibilità), name: cambia_tema, widget: string, required: false }
+              - { label: Slider - freccia indietro (accessibilità), name: slider_prev, widget: string, required: false }
+              - { label: Slider - freccia avanti (accessibilità), name: slider_next, widget: string, required: false }
       - label: Pagina Info
         name: info
         file: src/content/pagine/info.md
         fields:
           - { label: Titolo, name: title, widget: string }
-          - { label: Testo, name: body, widget: markdown }
+          - { label: Testo, name: body, widget: markdown, hint: "Puoi scrivere anche tag HTML nel testo." }
+          - { label: Blocco HTML in fondo alla pagina, name: html, widget: text, required: false, hint: "Codice HTML libero, mostrato dopo il testo." }

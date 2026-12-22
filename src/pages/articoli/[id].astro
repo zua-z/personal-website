@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import HtmlBlock from '../../components/HtmlBlock.astro';
 import { TEXTS } from '../../site.config';
 
 export async function getStaticPaths() {
@@ -33,6 +34,7 @@ const minuti = Math.max(1, Math.round(words / 200));
       </p>
     )}
     <div class="prose" style="--i:3"><Content /></div>
+    <HtmlBlock html={articolo.data.html} />
   </article>
 
   <nav class="pager" aria-label="Altri articoli" data-reveal>

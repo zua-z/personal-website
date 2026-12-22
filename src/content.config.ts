@@ -9,6 +9,7 @@ const articoli = defineCollection({
     description: z.string().optional(),
     draft: z.boolean().default(false),
     tags: z.array(z.string()).default([]),
+    html: z.string().optional(),
   }),
 });
 
@@ -16,6 +17,7 @@ const pagine = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/pagine' }),
   schema: z.object({
     title: z.string(),
+    html: z.string().optional(),
   }),
 });
 

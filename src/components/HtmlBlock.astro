@@ -1,0 +1,5 @@
+---
+// Mostra un blocco di codice HTML scritto dal pannello. Se è vuoto non mostra nulla.
+const { html } = Astro.props;
+---
+{html && html.trim() !== '' && <div class="html-block" set:html={html} />}
