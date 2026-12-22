@@ -7,7 +7,7 @@ const { Content } = await render(pagina);
 ---
 <Base title={pagina.data.title}>
   <article>
-    <h1>{pagina.data.title}</h1>
-    <Content />
+    <h1 style="--i:0">{pagina.data.title}</h1>
+    <div class="prose" style="--i:1"><Content /></div>
   </article>
 </Base>

@@ -17,9 +17,17 @@ const is = (p: string) => (p === '/' ? path === '/' : path.startsWith(p));
     <meta name="description" content={description} />
     <meta name="theme-color" content="#0d0d0d" />
     <link rel="icon" href="data:," />
+    <script is:inline>
+      document.documentElement.classList.add('js');
+      document.addEventListener('astro:before-swap', function (e) {
+        e.newDocument.documentElement.classList.add('js');
+      });
+    </script>
     <ClientRouter />
   </head>
   <body>
+    <div class="glow" aria-hidden="true" transition:persist="glow"></div>
+    <div class="progress" aria-hidden="true"></div>
     <header class="site-header">
       <div class="wrap">
         <a class="brand" href="/">{SITE_MONOGRAM}</a>
@@ -46,3 +54,104 @@ const is = (p: string) => (p === '/' ? path === '/' : path.startsWith(p));
     </footer>
   </body>
 </html>
+
+<script>
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const fine = window.matchMedia('(hover: hover) and (pointer: fine)');
+
+  // Alone morbido che segue il mouse (solo con mouse/trackpad)
+  let raf = 0;
+  let px = 0;
+  let py = 0;
+  window.addEventListener(
+    'pointermove',
+    (e) => {
+      if (!fine.matches || reduce.matches) return;
+      px = e.clientX;
+      py = e.clientY;
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        raf = 0;
+        const g = document.querySelector<HTMLElement>('.glow');
+        if (!g) return;
+        g.style.setProperty('--mx', px + 'px');
+        g.style.setProperty('--my', py + 'px');
+        g.classList.add('on');
+      });
+    },
+    { passive: true }
+  );
+
+  // Header che si "stacca" allo scroll e barra di avanzamento di lettura
+  function onScroll() {
+    document.querySelector('.site-header')?.classList.toggle('scrolled', window.scrollY > 8);
+    const bar = document.querySelector<HTMLElement>('.progress');
+    if (!bar) return;
+    const art = document.querySelector('article[data-progress]');
+    if (!art) {
+      bar.style.opacity = '0';
+      return;
+    }
+    const r = art.getBoundingClientRect();
+    const total = Math.max(1, r.height - window.innerHeight * 0.5);
+    const done = Math.min(1, Math.max(0, -r.top / total));
+    bar.style.opacity = '1';
+    bar.style.transform = `scaleX(${done})`;
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+
+  function init() {
+    onScroll();
+
+    // Comparsa graduale degli elementi mentre si scorre
+    const els = document.querySelectorAll<HTMLElement>('[data-reveal]');
+    if (reduce.matches || !('IntersectionObserver' in window)) {
+      els.forEach((el) => el.classList.add('in'));
+    } else {
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((en) => {
+            if (en.isIntersecting) {
+              en.target.classList.add('in');
+              io.unobserve(en.target);
+            }
+          });
+        },
+        { rootMargin: '0px 0px -6% 0px', threshold: 0.05 }
+      );
+      els.forEach((el) => io.observe(el));
+    }
+
+    // Ricerca e filtri per etichetta nell'elenco articoli
+    const root = document.querySelector<HTMLElement>('[data-filter-root]');
+    if (root) {
+      const input = root.querySelector<HTMLInputElement>('input[type="search"]');
+      const chips = root.querySelectorAll<HTMLButtonElement>('[data-chip]');
+      const items = root.querySelectorAll<HTMLElement>('[data-item]');
+      const empty = root.querySelector<HTMLElement>('[data-empty]');
+      let tag = '';
+      const apply = () => {
+        const q = (input?.value || '').trim().toLowerCase();
+        let shown = 0;
+        items.forEach((li) => {
+          const matchText = !q || (li.dataset.search || '').includes(q);
+          const matchTag = !tag || (li.dataset.tags || '').split('|').includes(tag);
+          const ok = matchText && matchTag;
+          li.hidden = !ok;
+          if (ok) shown++;
+        });
+        if (empty) empty.hidden = shown > 0;
+      };
+      input?.addEventListener('input', apply);
+      chips.forEach((c) =>
+        c.addEventListener('click', () => {
+          tag = c.dataset.chip || '';
+          chips.forEach((x) => x.setAttribute('aria-pressed', String(x === c)));
+          apply();
+        })
+      );
+    }
+  }
+  document.addEventListener('astro:page-load', init);
+</script>

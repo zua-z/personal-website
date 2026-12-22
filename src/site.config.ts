@@ -17,4 +17,15 @@ export const LINKS = {
   linkedin: sito.contatti.linkedin,
 };
 
-export const TEXTS = sito.testi;
+// Valori di partenza per le scritte nuove: se nel pannello non sono ancora state
+// compilate, il sito usa questi.
+const DEFAULT_TEXTS = {
+  cerca_placeholder: 'Cerca negli articoli',
+  filtro_tutti: 'Tutti',
+  nessun_risultato: 'Nessun articolo corrisponde alla ricerca.',
+  min_lettura: 'min di lettura',
+  articolo_precedente: 'Articolo precedente',
+  articolo_successivo: 'Articolo successivo',
+};
+
+export const TEXTS = { ...DEFAULT_TEXTS, ...sito.testi };

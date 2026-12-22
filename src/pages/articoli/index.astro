@@ -6,8 +6,25 @@ import { TEXTS } from '../../site.config';
 
 const articoli = (await getCollection('articoli', ({ data }) => !data.draft))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const tags = [...new Set(articoli.flatMap((a) => a.data.tags))].sort((a, b) => a.localeCompare(b, 'it'));
 ---
 <Base title={TEXTS.titolo_pagina_articoli}>
-  <h1 class="page-title">{TEXTS.titolo_pagina_articoli}</h1>
-  <PostRows posts={articoli} />
+  <h1 class="page-title" style="--i:0">{TEXTS.titolo_pagina_articoli}</h1>
+  <div data-filter-root>
+    {articoli.length > 0 && (
+      <div class="filters" style="--i:1">
+        <input type="search" placeholder={TEXTS.cerca_placeholder} aria-label={TEXTS.cerca_placeholder} autocomplete="off" />
+        {tags.length > 0 && (
+          <div class="chips" role="group">
+            <button type="button" class="chip" data-chip="" aria-pressed="true">{TEXTS.filtro_tutti}</button>
+            {tags.map((t) => <button type="button" class="chip" data-chip={t} aria-pressed="false">{t}</button>)}
+          </div>
+        )}
+      </div>
+    )}
+    <div data-reveal>
+      <PostRows posts={articoli} />
+    </div>
+    <p class="empty" data-empty hidden>{TEXTS.nessun_risultato}</p>
+  </div>
 </Base>

@@ -4,20 +4,50 @@ import Base from '../../layouts/Base.astro';
 import { TEXTS } from '../../site.config';
 
 export async function getStaticPaths() {
-  const articoli = await getCollection('articoli', ({ data }) => !data.draft);
-  return articoli.map((a) => ({ params: { id: a.id }, props: { articolo: a } }));
+  const articoli = (await getCollection('articoli', ({ data }) => !data.draft))
+    .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+  return articoli.map((a, i) => ({
+    params: { id: a.id },
+    props: { articolo: a, piuNuovo: articoli[i - 1], piuVecchio: articoli[i + 1] },
+  }));
 }
 
-const { articolo } = Astro.props;
+const { articolo, piuNuovo, piuVecchio } = Astro.props;
 const { Content } = await render(articolo);
 const fmt = new Intl.DateTimeFormat('it-IT', { dateStyle: 'long' });
+const words = (articolo.body ?? '').split(/\s+/).filter(Boolean).length;
+const minuti = Math.max(1, Math.round(words / 200));
 ---
 <Base title={articolo.data.title} description={articolo.data.description}>
-  <article>
-    <time datetime={articolo.data.date.toISOString()}>{fmt.format(articolo.data.date)}</time>
-    <h1>{articolo.data.title}</h1>
-    {articolo.data.description && <p class="lead">{articolo.data.description}</p>}
-    <Content />
+  <article data-progress>
+    <p class="meta" style="--i:0">
+      <time datetime={articolo.data.date.toISOString()}>{fmt.format(articolo.data.date)}</time>
+      <span aria-hidden="true">·</span>
+      <span>{minuti} {TEXTS.min_lettura}</span>
+    </p>
+    <h1 style="--i:1">{articolo.data.title}</h1>
+    {articolo.data.description && <p class="lead" style="--i:2">{articolo.data.description}</p>}
+    {articolo.data.tags.length > 0 && (
+      <p class="article-tags" style="--i:2">
+        {articolo.data.tags.map((t) => <span class="chip static">{t}</span>)}
+      </p>
+    )}
+    <div class="prose" style="--i:3"><Content /></div>
   </article>
+
+  <nav class="pager" aria-label="Altri articoli" data-reveal>
+    {piuVecchio ? (
+      <a href={`/articoli/${piuVecchio.id}/`} class="prev">
+        <span class="label">← {TEXTS.articolo_precedente}</span>
+        <span class="name">{piuVecchio.data.title}</span>
+      </a>
+    ) : <span></span>}
+    {piuNuovo ? (
+      <a href={`/articoli/${piuNuovo.id}/`} class="next">
+        <span class="label">{TEXTS.articolo_successivo} →</span>
+        <span class="name">{piuNuovo.data.title}</span>
+      </a>
+    ) : <span></span>}
+  </nav>
   <a class="back" href="/articoli/">{TEXTS.torna_articoli}</a>
 </Base>

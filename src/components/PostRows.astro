@@ -8,10 +8,18 @@ const fmt = new Intl.DateTimeFormat('it-IT', { month: 'short', year: 'numeric' }
 ) : (
   <ul class="rows">
     {posts.map((p) => (
-      <li>
+      <li
+        data-item
+        data-search={`${p.data.title} ${p.data.description ?? ''} ${p.data.tags.join(' ')}`.toLowerCase()}
+        data-tags={p.data.tags.join('|')}
+      >
         <a href={`/articoli/${p.id}/`}>
           <time datetime={p.data.date.toISOString()}>{fmt.format(p.data.date)}</time>
-          <span class="t">{p.data.title}</span>
+          <span class="t">
+            {p.data.title}
+            {p.data.tags.length > 0 && <span class="tags">{p.data.tags.join(' · ')}</span>}
+          </span>
+          <span class="arrow" aria-hidden="true">→</span>
         </a>
       </li>
     ))}

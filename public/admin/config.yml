@@ -23,6 +23,7 @@ collections:
       - { label: Data di pubblicazione, name: date, widget: datetime, format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false }
       - { label: Riassunto breve, name: description, widget: text, required: false, hint: "Appare nell'elenco degli articoli." }
       - { label: Bozza (non pubblicare), name: draft, widget: boolean, default: false, hint: "Se attivo, l'articolo non compare sul sito." }
+      - { label: Etichette, name: tags, widget: list, required: false, default: [], hint: "Parole chiave per filtrare gli articoli (es. scacchi, finanza)." }
       - { label: Testo, name: body, widget: markdown }
 
   - name: impostazioni
@@ -67,6 +68,12 @@ collections:
               - { label: Titolo della pagina elenco articoli, name: titolo_pagina_articoli, widget: string }
               - { label: Messaggio quando non ci sono articoli, name: nessun_articolo, widget: string }
               - { label: Link in fondo all'articolo, name: torna_articoli, widget: string }
+              - { label: Elenco articoli - testo nel campo di ricerca, name: cerca_placeholder, widget: string, required: false }
+              - { label: Elenco articoli - filtro "tutti", name: filtro_tutti, widget: string, required: false }
+              - { label: Elenco articoli - nessun risultato di ricerca, name: nessun_risultato, widget: string, required: false }
+              - { label: Articolo - "min di lettura", name: min_lettura, widget: string, required: false }
+              - { label: Articolo - link all'articolo precedente, name: articolo_precedente, widget: string, required: false }
+              - { label: Articolo - link all'articolo successivo, name: articolo_successivo, widget: string, required: false }
       - label: Pagina Info
         name: info
         file: src/content/pagine/info.md
