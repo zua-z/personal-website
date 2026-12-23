@@ -1,6 +1,13 @@
 {
+  "pagina__menu": "",
+  "pagina__titolo": "",
+  "pagina__descrizione": "",
+  "testo__titolo": "",
+  "testo__usa_html": false,
   "testo__testo": "Sono un business analyst con base a Milano. Da settembre 2025 lavoro in Warner Bros. Discovery, dopo due anni come business analyst in Impresoft Univerce. Il mio percorso è iniziato nel mondo del lusso e della moda, con uno stage in operations planning. Ho studiato Management Pubblico all'Università degli Studi di Milano e ho completato l'International Master in Luxury Management alla Sole 24 Ore Business School.",
   "esperienza__titolo": "Esperienza",
+  "esperienza__disposizione": "linea",
+  "esperienza__marcatore": "numeri",
   "esperienza__voci": [
     {
       "testo": "Business Analyst",
@@ -18,7 +25,25 @@
       "periodo": "mag 2023 – ott 2023, Milano"
     }
   ],
+  "foto__titolo": "Fuori dalla scrivania",
+  "foto__testo": "Fuori dal lavoro: partite a scacchi e tramonti per cui vale la pena fermarsi.",
+  "foto__lato_foto": "sinistra",
+  "foto__voci": [
+    {
+      "immagine": "/images/uploads/tramonto.webp",
+      "alt": "Sagoma di un uomo con il cappellino che tiene in mano un telefono contro un tramonto sul mare",
+      "didascalia": "Ora d'oro"
+    },
+    {
+      "immagine": "/images/uploads/scacchi.webp",
+      "alt": "Due persone che giocano una partita a scacchi a un tavolo in un locale",
+      "didascalia": "Una partita a scacchi"
+    }
+  ],
   "formazione__titolo": "Formazione",
+  "formazione__testo": "",
+  "formazione__bottone_testo": "",
+  "formazione__bottone_link": "",
   "formazione__voci": [
     {
       "etichetta": "nov 2022 – nov 2023",
@@ -32,7 +57,9 @@
     }
   ],
   "certificazioni__titolo": "Licenze e certificazioni",
+  "certificazioni__testo": "",
   "certificazioni__bottone_testo": "Vedi il profilo LinkedIn",
+  "certificazioni__bottone_link": "https://www.linkedin.com/in/enrico-zuanazzi",
   "certificazioni__voci": [
     {
       "etichetta": "mar 2025",
@@ -63,20 +90,6 @@
       "etichetta": "giu 2022",
       "titolo": "IELTS 7.0",
       "dettaglio": "British Council, valida fino a giu 2024"
-    }
-  ],
-  "foto__titolo": "Fuori dalla scrivania",
-  "foto__testo": "Fuori dal lavoro: partite a scacchi e tramonti per cui vale la pena fermarsi.",
-  "foto__voci": [
-    {
-      "immagine": "/images/uploads/tramonto.webp",
-      "alt": "Sagoma di un uomo con il cappellino che tiene in mano un telefono contro un tramonto sul mare",
-      "didascalia": "Ora d'oro"
-    },
-    {
-      "immagine": "/images/uploads/scacchi.webp",
-      "alt": "Due persone che giocano una partita a scacchi a un tavolo in un locale",
-      "didascalia": "Una partita a scacchi"
     }
   ]
 }
