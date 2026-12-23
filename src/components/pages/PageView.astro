@@ -11,6 +11,7 @@ import Voci from '../sections/Voci.astro';
 import Cta from '../sections/Cta.astro';
 import Galleria from '../sections/Galleria.astro';
 import Collage from '../sections/Collage.astro';
+import PuzzleWidget from '../PuzzleWidget.astro';
 import { getSite, pageLabels, sectionData, sectionLabels } from '../../site.config';
 import { getPage } from '../../lib/pages';
 import { getArticles, getLegacyInfo } from '../../lib/content';
@@ -75,4 +76,6 @@ const tags = [...new Set(articoli.flatMap((a) => a.data.tags))].sort((a, b) => a
       <p class="empty" data-empty hidden>{TEXTS.nessun_risultato}</p>
     </div>
   )}
+
+  {pageId === 'home' && <PuzzleWidget lang={lang} />}
 </Base>

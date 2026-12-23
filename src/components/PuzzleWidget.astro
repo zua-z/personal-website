@@ -1,0 +1,350 @@
+---
+// Problema del giorno di Chess.com: pulsante flottante in basso a destra che apre una "tendina" tipo chatbox
+// con una scacchiera interattiva. Il problema viene scaricato dal browser (API pubblica di Chess.com) alla prima apertura.
+import type { Lang } from '../lib/i18n';
+const { lang } = Astro.props as { lang: Lang };
+
+const LABELS: Record<Lang, Record<string, string>> = {
+  en: {
+    fab: 'Daily puzzle', panel: 'Chess.com daily puzzle', close: 'Close', loading: "Loading today's puzzle…",
+    error: "Couldn't load today's puzzle. Try again later or open it on Chess.com.",
+    turn_w: 'White to move. Find the best move.', turn_b: 'Black to move. Find the best move.',
+    wrong: 'Not that one. Try again.', good: 'Correct!', solved: 'Solved! Well done.',
+    hint: 'Hint', hint_text: 'Try moving the highlighted piece.', restart: 'Restart', open: 'Open on Chess.com',
+  },
+  it: {
+    fab: 'Problema del giorno', panel: 'Problema del giorno di Chess.com', close: 'Chiudi', loading: 'Carico il problema di oggi…',
+    error: 'Non sono riuscito a caricare il problema di oggi. Riprova più tardi o aprilo su Chess.com.',
+    turn_w: 'Muove il Bianco. Trova la mossa migliore.', turn_b: 'Muove il Nero. Trova la mossa migliore.',
+    wrong: 'Non è questa. Riprova.', good: 'Esatto!', solved: 'Risolto! Ottimo lavoro.',
+    hint: 'Suggerimento', hint_text: 'Prova a muovere il pezzo evidenziato.', restart: 'Ricomincia', open: 'Apri su Chess.com',
+  },
+};
+const labels = { ...LABELS[lang], _lang: lang === 'it' ? 'it-IT' : 'en-GB' };
+---
+<div class="pz" data-puzzle data-labels={JSON.stringify(labels)}>
+  <section class="pz-panel" id="pz-panel" aria-label={labels.panel} inert>
+    <header class="pz-head">
+      <div class="pz-head-text">
+        <strong data-title>{labels.panel}</strong>
+        <span data-date></span>
+      </div>
+      <button type="button" class="pz-close" data-close aria-label={labels.close} title={labels.close}>
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+      </button>
+    </header>
+    <div class="pz-body">
+      <div class="pz-board" data-board role="group" aria-label={labels.panel}></div>
+      <p class="pz-status" data-status aria-live="polite">{labels.loading}</p>
+      <div class="pz-actions">
+        <button type="button" class="pz-btn" data-hint>{labels.hint}</button>
+        <button type="button" class="pz-btn" data-restart>{labels.restart}</button>
+        <a class="pz-btn pz-link" data-link href="https://www.chess.com/daily-chess-puzzle" target="_blank" rel="noopener noreferrer">{labels.open} ↗</a>
+      </div>
+    </div>
+  </section>
+  <button type="button" class="pz-fab" data-fab aria-expanded="false" aria-controls="pz-panel" data-hover>
+    <img src="/images/chess/wN.svg" alt="" width="26" height="26" />
+    <span>{labels.fab}</span>
+  </button>
+</div>
+
+<style is:global>
+  .pz { position: fixed; right: max(1rem, env(safe-area-inset-right)); bottom: max(1rem, env(safe-area-inset-bottom)); z-index: 40; display: flex; flex-direction: column; align-items: flex-end; gap: 0.7rem; }
+  .pz-fab {
+    display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.4rem 1.1rem 0.4rem 0.6rem; cursor: pointer;
+    background: var(--fill); color: var(--on-fill); border: 0; border-radius: 999px; font-family: var(--display); font-size: 0.82rem; font-weight: 600;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35); transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
+  }
+  .pz-fab:hover { transform: translateY(-2px); box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45); }
+  .pz-fab img { display: block; border-radius: 50%; background: rgba(0, 0, 0, 0.18); padding: 2px; }
+
+  .pz-panel {
+    width: min(23rem, calc(100vw - 2rem)); max-height: calc(100dvh - 6.5rem); overflow: auto;
+    background: var(--bg); color: var(--ink); border: 1px solid var(--rule-strong); border-radius: 22px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+    opacity: 0; visibility: hidden; transform: translateY(14px) scale(0.97); transform-origin: bottom right;
+    transition: opacity 0.25s var(--ease), transform 0.35s var(--ease), visibility 0s linear 0.35s;
+  }
+  .pz[data-open] .pz-panel { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+  .pz-head { display: flex; align-items: center; justify-content: space-between; gap: 0.8rem; padding: 0.85rem 0.9rem 0.6rem 1.1rem; }
+  .pz-head-text { display: grid; min-width: 0; line-height: 1.3; }
+  .pz-head-text strong { font-family: var(--display); font-weight: 600; font-size: 0.95rem; letter-spacing: -0.01em; }
+  .pz-head-text span { color: var(--muted); font-size: 0.78rem; }
+  .pz-close {
+    flex: none; display: grid; place-items: center; width: 2rem; height: 2rem; padding: 0; cursor: pointer;
+    background: transparent; color: var(--soft); border: 1px solid var(--rule-strong); border-radius: 50%;
+    transition: color 0.2s var(--ease), border-color 0.2s var(--ease);
+  }
+  .pz-close:hover { color: var(--accent); border-color: var(--accent); }
+  .pz-body { padding: 0 0.9rem 1rem; display: grid; gap: 0.75rem; }
+
+  .pz-board {
+    display: grid; grid-template-columns: repeat(8, 1fr); aspect-ratio: 1; width: 100%; border-radius: 10px; overflow: hidden;
+    touch-action: none; user-select: none; -webkit-user-select: none; background: #6a98a0;
+  }
+  .pz-sq { position: relative; background: #d8e4e5; }
+  .pz-sq.dark { background: #4f8a91; }
+  .pz-sq img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; -webkit-user-drag: none; }
+  .pz-sq.last::before, .pz-sq.sel::before { content: ""; position: absolute; inset: 0; background: rgba(245, 214, 70, 0.5); }
+  .pz-sq.hint::before { content: ""; position: absolute; inset: 0; background: rgba(255, 140, 40, 0.7); }
+  .pz-sq.wrong::before { content: ""; position: absolute; inset: 0; background: rgba(225, 60, 60, 0.7); }
+  .pz-sq.target::after { content: ""; position: absolute; left: 50%; top: 50%; width: 28%; height: 28%; transform: translate(-50%, -50%); border-radius: 50%; background: rgba(0, 0, 0, 0.28); pointer-events: none; }
+  .pz-sq.target.cap::after { width: 86%; height: 86%; background: transparent; border: 4px solid rgba(0, 0, 0, 0.28); }
+  .pz-sq.drag-origin img { opacity: 0.3; }
+  .pz-sq i { position: absolute; font-style: normal; font-size: 0.6rem; font-weight: 600; line-height: 1; pointer-events: none; color: #4f8a91; z-index: 1; }
+  .pz-sq.dark i { color: #d8e4e5; }
+  .pz-sq i.rk { top: 3px; left: 3px; }
+  .pz-sq i.fl { bottom: 3px; right: 3px; }
+  .pz-ghost { position: fixed; left: 0; top: 0; z-index: 100; pointer-events: none; will-change: transform; filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.35)); }
+
+  .pz-status { margin: 0; min-height: 2.6em; font-size: 0.86rem; line-height: 1.35; color: var(--soft); }
+  .pz-status[data-kind="good"] { color: var(--accent); }
+  .pz-status[data-kind="bad"] { color: #e5605a; }
+  .pz-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .pz-btn {
+    display: inline-flex; align-items: center; padding: 0.4rem 0.85rem; cursor: pointer; font: inherit; font-family: var(--display); font-size: 0.76rem; font-weight: 500;
+    color: var(--soft); background: transparent; border: 1px solid var(--rule-strong); border-radius: 999px; line-height: 1.3;
+    transition: color 0.2s var(--ease), border-color 0.2s var(--ease);
+  }
+  .pz-btn:hover { color: var(--accent); border-color: var(--accent); }
+  .pz-link { margin-left: auto; }
+  @media (max-width: 40rem) {
+    .pz-fab span { display: none; }
+    .pz-fab { padding: 0.4rem; }
+  }
+</style>
+
+<script>
+  import type { Chess as ChessT, Square } from 'chess.js';
+
+  type Labels = Record<string, string>;
+  const FILES = 'abcdefgh';
+  const API = 'https://api.chess.com/pub/puzzle';
+  const strip = (san: string) => san.replace(/[+#?!]+/g, '');
+  const pieceSrc = (p: { color: string; type: string }) => `/images/chess/${p.color}${p.type.toUpperCase()}.svg`;
+
+  function setup(root: HTMLElement) {
+    if (root.dataset.ready) return;
+    root.dataset.ready = '1';
+    const L: Labels = JSON.parse(root.dataset.labels || '{}');
+    const q = <T extends HTMLElement>(s: string) => root.querySelector<T>(s)!;
+    const fab = q<HTMLButtonElement>('[data-fab]');
+    const panel = q<HTMLElement>('.pz-panel');
+    const boardEl = q<HTMLElement>('[data-board]');
+    const statusEl = q<HTMLElement>('[data-status]');
+    const titleEl = q<HTMLElement>('[data-title]');
+    const dateEl = q<HTMLElement>('[data-date]');
+    const linkEl = q<HTMLAnchorElement>('[data-link]');
+
+    let ChessCls: typeof import('chess.js').Chess;
+    let game: ChessT | null = null;
+    let fen = '';
+    let solution: string[] = [];
+    let idx = 0;
+    let side: 'w' | 'b' = 'w';
+    let selected: Square | null = null;
+    let last: string[] = [];
+    let hintSq = '';
+    let wrongSq = '';
+    let busy = false;
+    let solved = false;
+    let loadStarted = false;
+    let run = 0;
+
+    const setStatus = (text: string, kind = '') => { statusEl.textContent = text; statusEl.dataset.kind = kind; };
+    const turnText = () => (side === 'w' ? L.turn_w : L.turn_b);
+    const targets = (sq: Square) => (game ? game.moves({ square: sq, verbose: true }).map((m) => m.to as string) : []);
+
+    function render() {
+      if (!game) return;
+      const flip = side === 'b';
+      const board = game.board();
+      const tg = selected ? targets(selected) : [];
+      let html = '';
+      for (let r = 0; r < 8; r++) {
+        for (let f = 0; f < 8; f++) {
+          const rr = flip ? 7 - r : r;
+          const ff = flip ? 7 - f : f;
+          const cell = board[rr][ff];
+          const sq = FILES[ff] + (8 - rr);
+          const cls = ['pz-sq'];
+          if ((rr + ff) % 2 === 1) cls.push('dark');
+          if (last.includes(sq)) cls.push('last');
+          if (selected === sq) cls.push('sel');
+          if (hintSq === sq) cls.push('hint');
+          if (wrongSq === sq) cls.push('wrong');
+          if (tg.includes(sq)) cls.push('target');
+          if (tg.includes(sq) && cell) cls.push('cap');
+          html += `<div class="${cls.join(' ')}" data-sq="${sq}">`;
+          if (f === 0) html += `<i class="rk">${8 - rr}</i>`;
+          if (r === 7) html += `<i class="fl">${FILES[ff]}</i>`;
+          if (cell) html += `<img src="${pieceSrc(cell)}" alt="" draggable="false">`;
+          html += '</div>';
+        }
+      }
+      boardEl.innerHTML = html;
+    }
+
+    function start() {
+      run++;
+      game = new ChessCls(fen);
+      side = game.turn();
+      selected = null; last = []; hintSq = ''; wrongSq = ''; busy = false; solved = false; idx = 0;
+      render();
+      setStatus(solution.length ? turnText() : L.error, solution.length ? '' : 'bad');
+    }
+
+    function parseSolution(pgn: string) {
+      const body = pgn
+        .replace(/\[[^\]]*\]/g, ' ').replace(/\{[^}]*\}/g, ' ').replace(/\([^)]*\)/g, ' ')
+        .replace(/\d+\.(\.\.)?/g, ' ').replace(/\s(1-0|0-1|1\/2-1\/2|\*)\s*$/, ' ');
+      const sim = new ChessCls(fen);
+      const out: string[] = [];
+      for (const t of body.split(/\s+/).filter(Boolean)) {
+        try { out.push(sim.move(t).san); } catch { break; }
+      }
+      return out;
+    }
+
+    async function load() {
+      setStatus(L.loading);
+      try {
+        const [res, mod] = await Promise.all([fetch(API), import('chess.js')]);
+        if (!res.ok) throw new Error(String(res.status));
+        const d = await res.json();
+        ChessCls = mod.Chess;
+        fen = d.fen;
+        solution = parseSolution(String(d.pgn || ''));
+        titleEl.textContent = d.title || L.panel;
+        if (d.publish_time) dateEl.textContent = new Date(d.publish_time * 1000).toLocaleDateString(L._lang, { day: 'numeric', month: 'long', year: 'numeric' });
+        if (d.url) linkEl.href = d.url;
+        start();
+      } catch {
+        loadStarted = false;
+        setStatus(L.error, 'bad');
+      }
+    }
+
+    function finish() {
+      solved = true; busy = false;
+      setStatus(L.solved, 'good');
+      render();
+    }
+
+    function attempt(from: Square, to: Square) {
+      if (!game || busy || solved) return;
+      const legal = game.moves({ square: from, verbose: true }).filter((m) => m.to === to);
+      if (!legal.length) { selected = null; render(); return; }
+      const expected = strip(solution[idx] || '');
+      const pick = legal.find((m) => strip(m.san) === expected) || legal.find((m) => m.promotion === 'q') || legal[0];
+      const move = game.move({ from, to, promotion: pick.promotion });
+      // Giusta se è la mossa della soluzione, oppure se dà scacco matto (matti alternativi)
+      if (strip(move.san) !== expected && !game.isCheckmate()) {
+        game.undo();
+        selected = null; hintSq = ''; wrongSq = to;
+        setStatus(L.wrong, 'bad');
+        render();
+        const r = run;
+        setTimeout(() => { if (r === run) { wrongSq = ''; render(); } }, 600);
+        return;
+      }
+      last = [from, to]; selected = null; hintSq = ''; idx++;
+      if (game.isCheckmate() || idx >= solution.length) { finish(); return; }
+      busy = true;
+      setStatus(L.good, 'good');
+      render();
+      const r = run;
+      setTimeout(() => {
+        if (r !== run || !game) return;
+        const reply = game.move(solution[idx]);
+        idx++;
+        last = [reply.from, reply.to];
+        busy = false;
+        if (game.isCheckmate() || idx >= solution.length) { finish(); return; }
+        setStatus(turnText());
+        render();
+      }, 550);
+    }
+
+    /* ---------- Puntatore: click per selezionare, trascinamento per muovere ---------- */
+    let drag: { from: Square; pid: number; x: number; y: number; moved: boolean; ghost: HTMLImageElement | null } | null = null;
+
+    boardEl.addEventListener('pointerdown', (e) => {
+      if (!game || busy || solved || e.button > 0) return;
+      const el = (e.target as Element).closest<HTMLElement>('[data-sq]');
+      if (!el) return;
+      const sq = el.dataset.sq as Square;
+      if (selected && selected !== sq && targets(selected).includes(sq)) { attempt(selected, sq); return; }
+      const piece = game.get(sq);
+      if (piece && piece.color === game.turn() && piece.color === side) {
+        selected = sq; hintSq = '';
+        render();
+        drag = { from: sq, pid: e.pointerId, x: e.clientX, y: e.clientY, moved: false, ghost: null };
+        boardEl.setPointerCapture(e.pointerId);
+      } else {
+        selected = null;
+        render();
+      }
+    });
+
+    boardEl.addEventListener('pointermove', (e) => {
+      if (!drag || e.pointerId !== drag.pid || !game) return;
+      if (!drag.moved) {
+        if (Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 5) return;
+        const piece = game.get(drag.from);
+        if (!piece) return;
+        drag.moved = true;
+        const g = document.createElement('img');
+        g.src = pieceSrc(piece);
+        g.className = 'pz-ghost';
+        g.draggable = false;
+        g.style.width = boardEl.clientWidth / 8 + 'px';
+        document.body.append(g);
+        drag.ghost = g;
+        boardEl.querySelector(`[data-sq="${drag.from}"]`)?.classList.add('drag-origin');
+      }
+      const size = boardEl.clientWidth / 8;
+      drag.ghost!.style.transform = `translate(${e.clientX - size / 2}px, ${e.clientY - size / 2}px)`;
+    });
+
+    const endDrag = (e: PointerEvent, drop: boolean) => {
+      if (!drag || e.pointerId !== drag.pid) return;
+      const d = drag;
+      drag = null;
+      d.ghost?.remove();
+      if (!d.moved) return;
+      const el = drop ? document.elementFromPoint(e.clientX, e.clientY)?.closest<HTMLElement>('[data-sq]') : null;
+      const to = el?.dataset.sq as Square | undefined;
+      if (to && to !== d.from) attempt(d.from, to); else render();
+    };
+    boardEl.addEventListener('pointerup', (e) => endDrag(e, true));
+    boardEl.addEventListener('pointercancel', (e) => endDrag(e, false));
+
+    /* ---------- Pulsanti ---------- */
+    q('[data-hint]').addEventListener('click', () => {
+      if (!game || busy || solved || !solution[idx]) return;
+      const m = game.moves({ verbose: true }).find((x) => strip(x.san) === strip(solution[idx]));
+      if (!m) return;
+      hintSq = m.from; selected = null;
+      setStatus(L.hint_text);
+      render();
+    });
+    q('[data-restart]').addEventListener('click', () => { if (game) start(); });
+
+    /* ---------- Apri / chiudi la tendina ---------- */
+    function setOpen(open: boolean) {
+      root.toggleAttribute('data-open', open);
+      fab.setAttribute('aria-expanded', String(open));
+      panel.inert = !open;
+      if (open && !loadStarted) { loadStarted = true; load(); }
+    }
+    fab.addEventListener('click', () => setOpen(!root.hasAttribute('data-open')));
+    q('[data-close]').addEventListener('click', () => { setOpen(false); fab.focus(); });
+    root.addEventListener('keydown', (e) => { if (e.key === 'Escape' && root.hasAttribute('data-open')) { setOpen(false); fab.focus(); } });
+  }
+
+  document.addEventListener('astro:page-load', () => {
+    document.querySelectorAll<HTMLElement>('[data-puzzle]').forEach(setup);
+  });
+</script>

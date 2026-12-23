@@ -314,7 +314,7 @@ article time { color: var(--muted); font-size: 0.82rem; }
 
 /* Il primo blocco dopo il titolo della pagina è la descrizione: più vicino al titolo e un po' più grande */
 .page-title + .block { margin-top: clamp(0.6rem, 2vw, 1.2rem); }
-.page-title + .block .prose-lite { font-size: clamp(1.02rem, 1.6vw, 1.2rem); max-width: 46rem; }
+.page-title + .block .prose-lite { font-size: clamp(0.95rem, 1.4vw, 1.08rem); max-width: 46rem; }
 
 /* ===== Mappa ad albero: cerchi collegati da un filo ===== */
 .steps { --c: clamp(3rem, 6vw, 4.2rem); --gap: clamp(1.6rem, 4vw, 2.8rem); list-style: none; margin: 1.5rem 0 0; padding: 0; display: grid; gap: var(--gap); }
@@ -329,7 +329,7 @@ article time { color: var(--muted); font-size: 0.82rem; }
 .steps .line { flex: 0 0 clamp(1.5rem, 6vw, 4rem); height: 0; margin-top: calc(var(--c) / 2); border-top: 1px solid var(--accent); opacity: 0.6; }
 .steps .body { display: grid; gap: 0.3rem; min-width: 0; padding-bottom: 0.2rem; }
 .steps .txt {
-  display: block; margin-top: calc(var(--c) / 2 - 0.62em); font-family: var(--display); font-weight: 500; font-size: clamp(1.25rem, 3vw, 2.1rem);
+  display: block; margin-top: calc(var(--c) / 2 - 0.62em); font-family: var(--display); font-weight: 500; font-size: clamp(1.1rem, 2.6vw, 1.8rem);
   letter-spacing: -0.02em; line-height: 1.1; color: var(--accent); opacity: 0.66; transition: opacity 0.4s var(--ease); overflow-wrap: anywhere;
 }
 .steps .det { color: var(--ink); font-size: 0.98rem; line-height: 1.35; }
@@ -353,7 +353,7 @@ article time { color: var(--muted); font-size: 0.82rem; }
 .voce { display: grid; gap: 0.2rem; }
 .voce-label { font-size: 0.82rem; color: var(--muted); }
 .voce-det { font-size: 0.92rem; color: var(--soft); line-height: 1.4; }
-.voce-title { font-family: var(--display); font-weight: 500; font-size: clamp(1.25rem, 2.8vw, 2rem); letter-spacing: -0.02em; line-height: 1.15; color: var(--accent); }
+.voce-title { font-family: var(--display); font-weight: 500; font-size: clamp(1.1rem, 2.4vw, 1.7rem); letter-spacing: -0.02em; line-height: 1.15; color: var(--accent); }
 a.voce:hover .voce-title { text-decoration: underline; text-underline-offset: 0.2em; }
 
 /* ===== Invito finale ===== */
