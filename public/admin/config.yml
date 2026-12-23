@@ -249,7 +249,6 @@
                   "label": "Testi fissi del sito",
                   "name": "generali",
                   "widget": "object",
-                  "required": false,
                   "i18n": true,
                   "collapsed": false,
                   "fields": [
@@ -364,7 +363,6 @@
                   "label": "Titoli e voci di menu delle pagine",
                   "name": "pagine",
                   "widget": "object",
-                  "required": false,
                   "i18n": true,
                   "collapsed": false,
                   "fields": [
@@ -372,7 +370,6 @@
                       "label": "Home",
                       "name": "home",
                       "widget": "object",
-                      "required": false,
                       "i18n": true,
                       "collapsed": true,
                       "fields": [
@@ -396,7 +393,6 @@
                       "label": "Info",
                       "name": "info",
                       "widget": "object",
-                      "required": false,
                       "i18n": true,
                       "collapsed": true,
                       "fields": [
@@ -420,7 +416,6 @@
                       "label": "Articoli",
                       "name": "articoli",
                       "widget": "object",
-                      "required": false,
                       "i18n": true,
                       "collapsed": true,
                       "fields": [
@@ -452,7 +447,6 @@
                   "label": "Etichette delle sezioni",
                   "name": "sezioni",
                   "widget": "object",
-                  "required": false,
                   "i18n": true,
                   "collapsed": false,
                   "fields": [
@@ -460,7 +454,6 @@
                       "label": "Home › Riquadri ultimi articoli",
                       "name": "home_riquadri",
                       "widget": "object",
-                      "required": false,
                       "i18n": true,
                       "collapsed": true,
                       "fields": [
@@ -496,7 +489,6 @@
               "label": "Presentazione (Presentazione)",
               "name": "presentazione",
               "widget": "object",
-              "required": false,
               "i18n": true,
               "collapsed": false,
               "fields": [
@@ -559,7 +551,6 @@
               "label": "Testo sotto la presentazione (Testo)",
               "name": "intro",
               "widget": "object",
-              "required": false,
               "i18n": true,
               "collapsed": false,
               "fields": [
@@ -609,7 +600,6 @@
               "label": "Riquadri ultimi articoli (Riquadri ultimi articoli)",
               "name": "riquadri",
               "widget": "object",
-              "required": false,
               "i18n": true,
               "collapsed": false,
               "fields": [
@@ -664,7 +654,6 @@
               "label": "Testo in fondo (Testo)",
               "name": "chiusura",
               "widget": "object",
-              "required": false,
               "i18n": true,
               "collapsed": false,
               "fields": [
@@ -722,7 +711,6 @@
               "label": "Testo (Testo)",
               "name": "testo",
               "widget": "object",
-              "required": false,
               "i18n": true,
               "collapsed": false,
               "fields": [
@@ -808,7 +796,6 @@
                   "label": "Testo nel piè di pagina",
                   "name": "footer",
                   "widget": "object",
-                  "required": false,
                   "i18n": true,
                   "collapsed": true,
                   "fields": [
@@ -857,7 +844,6 @@
                   "label": "Contatti e link esterni",
                   "name": "contatti",
                   "widget": "object",
-                  "required": false,
                   "i18n": true,
                   "collapsed": false,
                   "fields": [
@@ -913,7 +899,6 @@
                   "label": "Aspetto ed effetti",
                   "name": "aspetto",
                   "widget": "object",
-                  "required": false,
                   "i18n": true,
                   "collapsed": false,
                   "fields": [

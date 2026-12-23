@@ -18,7 +18,9 @@ function readJson(rel, fallback) {
 const T = true;
 const D = 'duplicate';
 const F = (label, name, widget = 'string', extra = {}) => ({ label, name, widget, required: false, ...extra });
-const obj = (label, name, fields, extra = {}) => ({ label, name, widget: 'object', required: false, i18n: T, collapsed: false, fields, ...extra });
+// I riquadri che raggruppano i campi NON vanno marcati come facoltativi: Sveltia li nasconderebbe dietro una casella "Add".
+// I campi dentro sono comunque tutti facoltativi.
+const obj = (label, name, fields, extra = {}) => ({ label, name, widget: 'object', i18n: T, collapsed: false, fields, ...extra });
 
 const HTML_HINT = "Interruttore: attivo = usa il codice HTML; spento = usa il testo normale. Salvando, il contenuto dell'altra modalità viene eliminato.";
 const switchF = (name = 'usa_html', label = 'Passa a HTML') => F(label, name, 'boolean', { default: false, hint: HTML_HINT, i18n: D });
