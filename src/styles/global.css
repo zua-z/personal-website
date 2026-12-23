@@ -303,18 +303,39 @@ article time { color: var(--muted); font-size: 0.82rem; }
 .pager .name { display: block; color: var(--ink); font-family: var(--display); font-weight: 500; line-height: 1.3; }
 .back { display: inline-block; margin-top: 1.2rem; font-size: 0.85rem; color: var(--muted); padding: 0.8rem 0; }
 
-/* ===== Passi numerati (una vera sequenza) ===== */
-.steps { list-style: none; margin: 1.5rem 0 0; padding: 0; display: grid; gap: clamp(1.6rem, 4vw, 3rem); }
-.steps li { display: flex; align-items: center; gap: 1.2rem; margin-left: calc((var(--n) - 1) * clamp(0rem, 7vw, 6rem)); }
+/* Il primo blocco dopo il titolo della pagina è la descrizione: più vicino al titolo e un po' più grande */
+.page-title + .block { margin-top: clamp(0.6rem, 2vw, 1.2rem); }
+.page-title + .block .prose-lite { font-size: clamp(1.02rem, 1.6vw, 1.2rem); max-width: 46rem; }
+
+/* ===== Mappa ad albero: cerchi collegati da un filo ===== */
+.steps { --c: clamp(3rem, 6vw, 4.2rem); --gap: clamp(1.6rem, 4vw, 2.8rem); list-style: none; margin: 1.5rem 0 0; padding: 0; display: grid; gap: var(--gap); }
+.steps li { position: relative; display: flex; align-items: flex-start; gap: 1.2rem; }
 .steps .num {
-  flex: none; display: grid; place-items: center; width: clamp(3rem, 6vw, 4.2rem); height: clamp(3rem, 6vw, 4.2rem); border-radius: 50%;
-  border: 1.5px solid var(--accent); color: var(--accent); font-family: var(--display); font-weight: 600; font-size: clamp(1.2rem, 2.6vw, 1.8rem);
+  flex: none; display: grid; place-items: center; width: var(--c); height: var(--c); border-radius: 50%;
+  border: 1.5px solid var(--accent); color: var(--accent); background: var(--bg); position: relative; z-index: 1;
+  font-family: var(--display); font-weight: 600; font-size: clamp(1.2rem, 2.6vw, 1.8rem);
   transition: background-color 0.4s var(--ease), color 0.4s var(--ease);
 }
-.steps .line { flex: 0 0 clamp(1.5rem, 6vw, 5rem); height: 0; border-top: 1px solid var(--accent); opacity: 0.6; }
-.steps .txt { font-family: var(--display); font-weight: 500; font-size: clamp(1.3rem, 3.4vw, 2.5rem); letter-spacing: -0.02em; line-height: 1.1; color: var(--accent); opacity: 0.66; transition: opacity 0.4s var(--ease); min-width: 0; overflow-wrap: anywhere; }
+.steps.is-dots .num::after { content: ""; width: 34%; height: 34%; border-radius: 50%; background: currentColor; }
+.steps .line { flex: 0 0 clamp(1.5rem, 6vw, 4rem); height: 0; margin-top: calc(var(--c) / 2); border-top: 1px solid var(--accent); opacity: 0.6; }
+.steps .body { display: grid; gap: 0.3rem; min-width: 0; padding-bottom: 0.2rem; }
+.steps .txt {
+  display: block; margin-top: calc(var(--c) / 2 - 0.62em); font-family: var(--display); font-weight: 500; font-size: clamp(1.25rem, 3vw, 2.1rem);
+  letter-spacing: -0.02em; line-height: 1.1; color: var(--accent); opacity: 0.66; transition: opacity 0.4s var(--ease); overflow-wrap: anywhere;
+}
+.steps .det { color: var(--ink); font-size: 0.98rem; line-height: 1.35; }
+.steps .per { color: var(--muted); font-size: 0.85rem; }
 .steps li.is-active .num { background: var(--fill); color: var(--on-fill); }
 .steps li.is-active .txt { opacity: 1; }
+/* filo tratteggiato che collega un cerchio al successivo */
+.steps.is-line li:not(:last-child)::after {
+  content: ""; position: absolute; left: calc(var(--c) / 2 - 0.75px); top: var(--c); height: calc(100% - var(--c) + var(--gap));
+  border-left: 1.5px dotted var(--accent); opacity: 0.55;
+}
+/* a scalini: ogni passo si sposta un po' più a destra */
+.steps.is-stairs li { align-items: center; margin-left: calc((var(--n) - 1) * clamp(0rem, 7vw, 6rem)); }
+.steps.is-stairs .line { margin-top: 0; }
+.steps.is-stairs .txt { margin-top: 0; }
 
 /* ===== Elenco con anno ===== */
 .voci { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: clamp(1.5rem, 5vw, 4rem); align-items: start; }
@@ -322,6 +343,7 @@ article time { color: var(--muted); font-size: 0.82rem; }
 .voci-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.6rem; }
 .voce { display: grid; gap: 0.2rem; }
 .voce-label { font-size: 0.82rem; color: var(--muted); }
+.voce-det { font-size: 0.92rem; color: var(--soft); line-height: 1.4; }
 .voce-title { font-family: var(--display); font-weight: 500; font-size: clamp(1.25rem, 2.8vw, 2rem); letter-spacing: -0.02em; line-height: 1.15; color: var(--accent); }
 a.voce:hover .voce-title { text-decoration: underline; text-underline-offset: 0.2em; }
 
@@ -494,7 +516,8 @@ html[data-theme="light"] .theme-toggle .moon { display: block; }
   .pager .next { grid-column: 1; text-align: left; }
   .hero-bottom, .hero-bottom:not(:has(.portrait)) { grid-template-columns: 1fr; }
   .portrait { width: 9rem; }
-  .steps li { margin-left: calc((var(--n) - 1) * 1.2rem); gap: 0.8rem; }
+  .steps li { gap: 0.8rem; }
+  .steps.is-stairs li { margin-left: calc((var(--n) - 1) * 1.2rem); }
   .steps .line { flex-basis: 1rem; }
   .fig, .fig.w-25, .fig.w-50, .fig.w-75, .fig.w-100, .fig.a-left, .fig.a-right, .fig.a-center { float: none; width: 100%; min-width: 0; margin: 1.4rem 0; }
 }

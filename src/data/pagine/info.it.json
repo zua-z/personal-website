@@ -1,0 +1,68 @@
+{
+  "testo__testo": "Sono un business analyst con base a Milano. Da settembre 2025 lavoro in Warner Bros. Discovery, dopo due anni come business analyst in Impresoft Univerce. Il mio percorso è iniziato nel mondo del lusso e della moda, con uno stage in operations planning. Ho studiato Management Pubblico all'Università degli Studi di Milano e ho completato l'International Master in Luxury Management alla Sole 24 Ore Business School.",
+  "esperienza__titolo": "Esperienza",
+  "esperienza__voci": [
+    {
+      "testo": "Business Analyst",
+      "dettaglio": "Warner Bros. Discovery, tempo pieno",
+      "periodo": "set 2025 – Presente, Milano"
+    },
+    {
+      "testo": "Business Analyst",
+      "dettaglio": "Impresoft Univerce, tempo pieno",
+      "periodo": "ott 2023 – set 2025, Milano"
+    },
+    {
+      "testo": "Operations Planner",
+      "dettaglio": "La DoubleJ, stage",
+      "periodo": "mag 2023 – ott 2023, Milano"
+    }
+  ],
+  "formazione__titolo": "Formazione",
+  "formazione__voci": [
+    {
+      "etichetta": "nov 2022 – nov 2023",
+      "titolo": "International Master in Luxury Management",
+      "dettaglio": "Sole 24 Ore Business School. Borsa di studio per merito."
+    },
+    {
+      "etichetta": "set 2018 – ott 2021",
+      "titolo": "Laurea triennale in Management Pubblico",
+      "dettaglio": "Università degli Studi di Milano. Votazione 109/110. Tesi: Leadership and organizational changes in times of crisis."
+    }
+  ],
+  "certificazioni__titolo": "Licenze e certificazioni",
+  "certificazioni__bottone_testo": "Vedi il profilo LinkedIn",
+  "certificazioni__voci": [
+    {
+      "etichetta": "mar 2025",
+      "titolo": "Solution Planning Fundamentals",
+      "dettaglio": "Shopify"
+    },
+    {
+      "etichetta": "gen 2025",
+      "titolo": "AWS Certified Cloud Practitioner",
+      "dettaglio": "Amazon Web Services (AWS), valida fino a gen 2028"
+    },
+    {
+      "etichetta": "ott 2024",
+      "titolo": "SQL - MySQL for Data Analytics and Business Intelligence",
+      "dettaglio": "365 Careers"
+    },
+    {
+      "etichetta": "mag 2023",
+      "titolo": "Management of Fashion and Luxury Companies",
+      "dettaglio": "Coursera"
+    },
+    {
+      "etichetta": "gen 2023",
+      "titolo": "Excel Advance Course",
+      "dettaglio": "Sole 24 Ore Business School"
+    },
+    {
+      "etichetta": "giu 2022",
+      "titolo": "IELTS 7.0",
+      "dettaglio": "British Council, valida fino a giu 2024"
+    }
+  ]
+}

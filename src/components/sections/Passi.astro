@@ -1,16 +1,23 @@
 ---
+// Mappa ad albero: cerchi collegati da un filo tratteggiato. Tutto il contenuto viene dai dati del pannello.
 const { data } = Astro.props;
 const voci = (Array.isArray(data.voci) ? data.voci : []).filter((v: any) => v && String(v.testo ?? '').trim());
+const linea = data.disposizione !== 'scalini';
+const punti = data.marcatore === 'punti';
 ---
 {voci.length > 0 && (
   <section class="block steps-block">
     {data.titolo && <h2 class="block-title big">{data.titolo}</h2>}
-    <ol class="steps" data-steps>
+    <ol class={`steps ${linea ? 'is-line' : 'is-stairs'}${punti ? ' is-dots' : ''}`} data-steps>
       {voci.map((v: any, i: number) => (
         <li style={`--n:${i + 1}`} class={i === 0 ? 'is-active' : ''}>
-          <span class="num">{i + 1}</span>
+          <span class="num">{punti ? '' : i + 1}</span>
           <span class="line" aria-hidden="true"></span>
-          <span class="txt">{v.testo}</span>
+          <span class="body">
+            <span class="txt">{v.testo}</span>
+            {v.dettaglio && <span class="det">{v.dettaglio}</span>}
+            {v.periodo && <span class="per">{v.periodo}</span>}
+          </span>
         </li>
       ))}
     </ol>

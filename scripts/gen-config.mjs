@@ -99,12 +99,16 @@ const TIPI = {
     ],
   },
   passi: {
-    nome: 'Passi numerati',
+    nome: 'Mappa ad albero (passi collegati)',
     contenuto: () => [
       F('Titolo (facoltativo)', 'titolo', 'string', { i18n: T }),
+      F('Disposizione', 'disposizione', 'select', { default: 'linea', i18n: D,
+        options: [{ label: 'In linea, con filo tratteggiato', value: 'linea' }, { label: 'A scalini', value: 'scalini' }] }),
+      F('Segno nei cerchi', 'marcatore', 'select', { default: 'numeri', i18n: D,
+        options: [{ label: 'Numeri 1, 2, 3', value: 'numeri' }, { label: 'Pallini (senza numeri)', value: 'punti' }] }),
       { label: 'Passi', name: 'voci', widget: 'list', required: false, i18n: T, summary: '{{fields.testo}}',
-        hint: 'Usalo solo per una vera sequenza (un percorso, un metodo). Trascina per cambiare l\'ordine: la numerazione è automatica.',
-        fields: [F('Testo del passo', 'testo', 'string')] },
+        hint: "Per esempio un percorso o le esperienze di lavoro. Trascina per cambiare l'ordine: i numeri sono automatici.",
+        fields: [F('Titolo del passo', 'testo', 'string'), F('Riga di dettaglio (facoltativa)', 'dettaglio', 'string'), F('Periodo o data (facoltativo)', 'periodo', 'string')] },
     ],
     label: () => [],
   },
@@ -117,7 +121,7 @@ const TIPI = {
       F('Link del pulsante', 'bottone_link', 'string', { i18n: D, hint: LINK_HINT }),
       { label: 'Voci', name: 'voci', widget: 'list', required: false, i18n: T, summary: '{{fields.titolo}}',
         hint: 'Per esempio premi, esperienze, certificazioni: una riga piccola (anno o etichetta) e un titolo.',
-        fields: [F('Etichetta (es. anno)', 'etichetta', 'string'), F('Titolo', 'titolo', 'string'), F('Link (facoltativo)', 'link', 'string', { hint: LINK_HINT })] },
+        fields: [F('Etichetta (es. anno)', 'etichetta', 'string'), F('Titolo', 'titolo', 'string'), F('Riga di dettaglio (facoltativa)', 'dettaglio', 'string'), F('Link (facoltativo)', 'link', 'string', { hint: LINK_HINT })] },
     ],
     label: () => [],
   },
@@ -316,13 +320,13 @@ function check(cfg) {
   return problems;
 }
 
-export function buildConfig(rawStruttura, siteUrl) {
+export function buildConfig(rawStruttura, siteUrl, cms = {}) {
   const pages = normalizeStruttura(rawStruttura);
-  const url = (siteUrl || 'https://personal-website.zuanazzienrico.workers.dev').replace(/\/+$/, '');
+  const url = (siteUrl || '').replace(/\/+$/, '');
   return {
-    backend: { name: 'github', repo: 'zua-z/personal-website', branch: 'main' },
-    site_url: url,
-    display_url: url,
+    // repository e ramo vengono da cms.config.json; l'indirizzo del sito da Testi > Impostazioni > Sito
+    backend: { name: 'github', repo: cms.repo, branch: cms.branch || 'main' },
+    ...(url ? { site_url: url, display_url: url } : {}),
     i18n: { structure: 'multiple_files', locales: ['en', 'it'], default_locale: 'en', omit_default_locale_from_file_path: true, initial_locales: 'all' },
     media_folder: 'public/images/uploads',
     public_folder: '/images/uploads',
@@ -335,8 +339,10 @@ export function buildConfig(rawStruttura, siteUrl) {
 
 function main() {
   try {
+    const cms = readJson('cms.config.json', {});
+    if (!cms.repo) throw new Error('manca "repo" in cms.config.json');
     const sito = readJson('src/data/sito.json', {});
-    const cfg = buildConfig(readJson('src/data/struttura.json', DEFAULT_STRUTTURA), typeof sito.indirizzo_sito === 'string' && /^https?:\/\//.test(sito.indirizzo_sito.trim()) ? sito.indirizzo_sito.trim() : '');
+    const cfg = buildConfig(readJson('src/data/struttura.json', DEFAULT_STRUTTURA), typeof sito.indirizzo_sito === 'string' && /^https?:\/\//.test(sito.indirizzo_sito.trim()) ? sito.indirizzo_sito.trim() : '', cms);
     const problems = check(cfg);
     if (problems.length) throw new Error(problems.join('; '));
     const header = '# Generato da scripts/gen-config.mjs a partire da src/data/struttura.json: non modificare a mano.\n';

@@ -5,8 +5,6 @@
     "repo": "zua-z/personal-website",
     "branch": "main"
   },
-  "site_url": "https://personal-website.zuanazzienrico.workers.dev",
-  "display_url": "https://personal-website.zuanazzienrico.workers.dev",
   "i18n": {
     "structure": "multiple_files",
     "locales": [
@@ -838,7 +836,7 @@
           "field_groups": [
             {
               "name": "testo",
-              "label": "Testo (Testo)",
+              "label": "Descrizione (Testo)",
               "fields": [
                 {
                   "label": "Titolo (facoltativo)",
@@ -879,6 +877,226 @@
                   },
                   "i18n": true,
                   "hint": "Incolla qui il codice HTML (iframe, video, tabelle, link...). Viene inserito così com'è."
+                }
+              ]
+            },
+            {
+              "name": "esperienza",
+              "label": "Esperienza (mappa ad albero) (Mappa ad albero (passi collegati))",
+              "fields": [
+                {
+                  "label": "Titolo (facoltativo)",
+                  "name": "esperienza__titolo",
+                  "widget": "string",
+                  "required": false,
+                  "i18n": true
+                },
+                {
+                  "label": "Disposizione",
+                  "name": "esperienza__disposizione",
+                  "widget": "select",
+                  "required": false,
+                  "default": "linea",
+                  "i18n": "duplicate",
+                  "options": [
+                    {
+                      "label": "In linea, con filo tratteggiato",
+                      "value": "linea"
+                    },
+                    {
+                      "label": "A scalini",
+                      "value": "scalini"
+                    }
+                  ]
+                },
+                {
+                  "label": "Segno nei cerchi",
+                  "name": "esperienza__marcatore",
+                  "widget": "select",
+                  "required": false,
+                  "default": "numeri",
+                  "i18n": "duplicate",
+                  "options": [
+                    {
+                      "label": "Numeri 1, 2, 3",
+                      "value": "numeri"
+                    },
+                    {
+                      "label": "Pallini (senza numeri)",
+                      "value": "punti"
+                    }
+                  ]
+                },
+                {
+                  "label": "Passi",
+                  "name": "esperienza__voci",
+                  "widget": "list",
+                  "required": false,
+                  "i18n": true,
+                  "summary": "{{fields.testo}}",
+                  "hint": "Per esempio un percorso o le esperienze di lavoro. Trascina per cambiare l'ordine: i numeri sono automatici.",
+                  "fields": [
+                    {
+                      "label": "Titolo del passo",
+                      "name": "testo",
+                      "widget": "string",
+                      "required": false
+                    },
+                    {
+                      "label": "Riga di dettaglio (facoltativa)",
+                      "name": "dettaglio",
+                      "widget": "string",
+                      "required": false
+                    },
+                    {
+                      "label": "Periodo o data (facoltativo)",
+                      "name": "periodo",
+                      "widget": "string",
+                      "required": false
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "formazione",
+              "label": "Formazione (Elenco con titolo e voci)",
+              "fields": [
+                {
+                  "label": "Titolo",
+                  "name": "formazione__titolo",
+                  "widget": "string",
+                  "required": false,
+                  "i18n": true
+                },
+                {
+                  "label": "Testo di accompagnamento",
+                  "name": "formazione__testo",
+                  "widget": "text",
+                  "required": false,
+                  "i18n": true
+                },
+                {
+                  "label": "Testo del pulsante (facoltativo)",
+                  "name": "formazione__bottone_testo",
+                  "widget": "string",
+                  "required": false,
+                  "i18n": true
+                },
+                {
+                  "label": "Link del pulsante",
+                  "name": "formazione__bottone_link",
+                  "widget": "string",
+                  "required": false,
+                  "i18n": "duplicate",
+                  "hint": "Scrivi il link completo, per esempio https://www.linkedin.com/in/tuo-nome"
+                },
+                {
+                  "label": "Voci",
+                  "name": "formazione__voci",
+                  "widget": "list",
+                  "required": false,
+                  "i18n": true,
+                  "summary": "{{fields.titolo}}",
+                  "hint": "Per esempio premi, esperienze, certificazioni: una riga piccola (anno o etichetta) e un titolo.",
+                  "fields": [
+                    {
+                      "label": "Etichetta (es. anno)",
+                      "name": "etichetta",
+                      "widget": "string",
+                      "required": false
+                    },
+                    {
+                      "label": "Titolo",
+                      "name": "titolo",
+                      "widget": "string",
+                      "required": false
+                    },
+                    {
+                      "label": "Riga di dettaglio (facoltativa)",
+                      "name": "dettaglio",
+                      "widget": "string",
+                      "required": false
+                    },
+                    {
+                      "label": "Link (facoltativo)",
+                      "name": "link",
+                      "widget": "string",
+                      "required": false,
+                      "hint": "Scrivi il link completo, per esempio https://www.linkedin.com/in/tuo-nome"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "certificazioni",
+              "label": "Licenze e certificazioni (Elenco con titolo e voci)",
+              "fields": [
+                {
+                  "label": "Titolo",
+                  "name": "certificazioni__titolo",
+                  "widget": "string",
+                  "required": false,
+                  "i18n": true
+                },
+                {
+                  "label": "Testo di accompagnamento",
+                  "name": "certificazioni__testo",
+                  "widget": "text",
+                  "required": false,
+                  "i18n": true
+                },
+                {
+                  "label": "Testo del pulsante (facoltativo)",
+                  "name": "certificazioni__bottone_testo",
+                  "widget": "string",
+                  "required": false,
+                  "i18n": true
+                },
+                {
+                  "label": "Link del pulsante",
+                  "name": "certificazioni__bottone_link",
+                  "widget": "string",
+                  "required": false,
+                  "i18n": "duplicate",
+                  "hint": "Scrivi il link completo, per esempio https://www.linkedin.com/in/tuo-nome"
+                },
+                {
+                  "label": "Voci",
+                  "name": "certificazioni__voci",
+                  "widget": "list",
+                  "required": false,
+                  "i18n": true,
+                  "summary": "{{fields.titolo}}",
+                  "hint": "Per esempio premi, esperienze, certificazioni: una riga piccola (anno o etichetta) e un titolo.",
+                  "fields": [
+                    {
+                      "label": "Etichetta (es. anno)",
+                      "name": "etichetta",
+                      "widget": "string",
+                      "required": false
+                    },
+                    {
+                      "label": "Titolo",
+                      "name": "titolo",
+                      "widget": "string",
+                      "required": false
+                    },
+                    {
+                      "label": "Riga di dettaglio (facoltativa)",
+                      "name": "dettaglio",
+                      "widget": "string",
+                      "required": false
+                    },
+                    {
+                      "label": "Link (facoltativo)",
+                      "name": "link",
+                      "widget": "string",
+                      "required": false,
+                      "hint": "Scrivi il link completo, per esempio https://www.linkedin.com/in/tuo-nome"
+                    }
+                  ]
                 }
               ]
             }
@@ -1176,7 +1394,7 @@
                   "value": "riquadri"
                 },
                 {
-                  "label": "Passi numerati",
+                  "label": "Mappa ad albero (passi collegati)",
                   "value": "passi"
                 },
                 {

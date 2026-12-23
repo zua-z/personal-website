@@ -27,6 +27,7 @@ const btn = normalizeUrl(data.bottone_link);
             <Tag class="voce" href={href || undefined} target={href && isExternal(href) ? '_blank' : undefined} rel={href ? 'noopener noreferrer' : undefined} data-hover={href ? '' : undefined}>
               {v.etichetta && <span class="voce-label">{v.etichetta}</span>}
               <span class="voce-title">{v.titolo}</span>
+              {v.dettaglio && <span class="voce-det">{v.dettaglio}</span>}
             </Tag>
           </li>
         );

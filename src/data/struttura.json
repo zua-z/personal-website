@@ -1,32 +1,27 @@
 [
   {
-    "nome": "Home",
     "id": "home",
-    "nel_menu": true,
-    "mostra_titolo": true,
+    "nome": "Home",
+    "nel_menu": false,
     "sezioni": [
       {
-        "nome": "Presentazione",
         "id": "presentazione",
-        "visibile": true,
+        "nome": "Presentazione",
         "tipo": "presentazione"
       },
       {
-        "nome": "Testo sotto la presentazione",
         "id": "intro",
-        "visibile": true,
+        "nome": "Testo sotto la presentazione",
         "tipo": "testo"
       },
       {
-        "nome": "Riquadri ultimi articoli",
         "id": "riquadri",
-        "visibile": true,
+        "nome": "Riquadri ultimi articoli",
         "tipo": "riquadri"
       },
       {
-        "nome": "Testo in fondo",
         "id": "chiusura",
-        "visibile": true,
+        "nome": "Testo in fondo",
         "tipo": "testo"
       }
     ]
@@ -38,8 +33,23 @@
     "sezioni": [
       {
         "id": "testo",
-        "nome": "Testo",
+        "nome": "Descrizione",
         "tipo": "testo"
+      },
+      {
+        "id": "esperienza",
+        "nome": "Esperienza (mappa ad albero)",
+        "tipo": "passi"
+      },
+      {
+        "id": "formazione",
+        "nome": "Formazione",
+        "tipo": "voci"
+      },
+      {
+        "id": "certificazioni",
+        "nome": "Licenze e certificazioni",
+        "tipo": "voci"
       }
     ]
   },
