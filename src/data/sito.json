@@ -2,18 +2,47 @@
   "titolo_sito": "Enrico Zuanazzi",
   "monogramma": "EZ",
   "descrizione": "Personal Website Enrico Zuanazzi",
+  "footer": {
+    "usa_html": false,
+    "testo": ""
+  },
   "hero": {
     "nome": "Enrico Zuanazzi",
     "ruolo": "Business Analyst",
     "citta": "Milan",
+    "bio_usa_html": false,
     "bio": [
       "Hi there!\nI’m Enrico and this is my personal space a little bit outside of the radar.\n\n\nI'm a business analyst with solid experience in project management too. I started my career in luxury and fashion projects, always on IT side, and I recently moved into media sector with Warner Bros. Discovery.\n\n\nThis little showcase is where I'd like to share the projects I'm working on, including some that have little to do with my day job.",
       "If you're curious about anything, get in touch. I'm always up for a chat! 😊"
     ]
   },
+  "blocco_alto": {
+    "usa_html": false,
+    "testo": ""
+  },
+  "riquadri": {
+    "mostra": true,
+    "titolo": "Latest Articles",
+    "quantita": 3,
+    "visibili": 3,
+    "autoplay": true,
+    "intervallo": 5,
+    "mostra_elenco": true
+  },
+  "blocco_basso": {
+    "usa_html": false,
+    "testo": ""
+  },
   "contatti": {
     "email": "zuanazzienrico@gmail.com",
-    "linkedin": "enrico-zuanazzi"
+    "linkedin": "enrico-zuanazzi",
+    "altri_link": []
+  },
+  "aspetto": {
+    "tema_predefinito": "scuro",
+    "mostra_pulsante_tema": true,
+    "cursore_personalizzato": true,
+    "alone_mouse": true
   },
   "testi": {
     "menu_info": "Info",
@@ -25,6 +54,15 @@
     "vedi_tutti": "Vedi tutti",
     "titolo_pagina_articoli": "Articoli",
     "nessun_articolo": "Ancora nessun articolo.",
-    "torna_articoli": "Tutti gli articoli"
+    "torna_articoli": "Tutti gli articoli",
+    "cerca_placeholder": "",
+    "filtro_tutti": "",
+    "nessun_risultato": "",
+    "min_lettura": "",
+    "articolo_precedente": "",
+    "articolo_successivo": "",
+    "cambia_tema": "",
+    "slider_prev": "",
+    "slider_next": ""
   }
 }
