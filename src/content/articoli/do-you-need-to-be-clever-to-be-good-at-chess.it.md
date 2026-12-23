@@ -1,7 +1,7 @@
 ---
 title: Devi essere intelligente per essere bravo a scacchi?
 date: 2025-02-15
-description: Gli scacchi sono ampiamente associati a una grande intelligenza, ma è davvero vero? Esiste un legame tra i giocatori di scacchi e livelli di QI più elevati? Approfondiamo l'argomento!
+description: Gli scacchi sono ampiamente associati a una grande intelligenza, ma è davvero così? Esiste un legame tra i giocatori di scacchi e livelli di QI più elevati? Approfondiamo l'argomento!
 usa_html: false
 image: /images/uploads/pasted-image-1798033922580.webp
 image_alt: ''
