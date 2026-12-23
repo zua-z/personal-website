@@ -1,16 +1,24 @@
 ---
-title: Benvenuto nel sito
+title: New Position at Warner Bros Discovery
 date: 2026-12-20
-description: Un primo articolo di prova, da modificare o cancellare.
+description: |-
+  A new adventure at Warner Bros. Discovery has officially started for me on September 1st 2025!
+
+  Can't wait to see what's next!
+usa_html: false
+image: /images/uploads/hTrIf9kxPLqcNYuqr5hNckhau8.png.webp
+image_alt: ''
+image_in_article: true
+tags: []
 draft: false
 ---
 
-Questo è un articolo di esempio. Puoi modificarlo o cancellarlo dal pannello `/admin`.
+A new adventure at Warner Bros. Discovery officially started for me on September 1st, 2025! 
 
-## Come si scrive
+After building my career in IT software projects for the luxury and fashion world, stepping into the media industry feels like opening a brand new chapter.
 
-Il testo è in formato Markdown, ma dal pannello usi una barra degli strumenti come in un normale editor: **grassetto**, *corsivo*, elenchi, link e immagini.
+Everything is new: the people, the products, the pace. I'm curious about all of it, and ready to learn as much as I can along the way.
 
-- Scrivi nel pannello di sinistra
-- Guarda l'anteprima a destra
-- Premi **Pubblica** quando sei pronto
+A heartfelt thank you to everyone who has supported me so far, and to those who have already made me feel welcome.
+
+Can't wait to see what's next!
