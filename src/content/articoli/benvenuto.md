@@ -1,6 +1,6 @@
 ---
 title: Shopify Solutions Planning Foundamentals
-date: 2025-12-23
+date: 2025-05-01
 description: ''
 usa_html: false
 image: /images/uploads/ZrjOdNO930FPvP0A3UpkQNF1CFE.jpg.avif
