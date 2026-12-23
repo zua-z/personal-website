@@ -68,5 +68,20 @@
       "titolo": "IELTS 7.0",
       "dettaglio": "British Council, valid until Jun 2024"
     }
-  ]
+  ],
+  "foto__titolo": "Beyond the desk",
+  "foto__testo": "Outside of work: chess games, and sunsets worth stopping for.",
+  "foto__voci": [
+    {
+      "immagine": "/images/uploads/tramonto.webp",
+      "alt": "Silhouette of a man in a cap holding up a phone against a sunset over the sea",
+      "didascalia": "Golden hour"
+    },
+    {
+      "immagine": "/images/uploads/scacchi.webp",
+      "alt": "Two people playing a chess game at a table in a café",
+      "didascalia": "Over the board"
+    }
+  ],
+  "foto__lato_foto": "sinistra"
 }

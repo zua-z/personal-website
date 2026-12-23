@@ -17,7 +17,6 @@
   },
   "media_folder": "public/images/uploads",
   "public_folder": "/images/uploads",
-  "locale": "it",
   "media_libraries": {
     "all": {
       "slugify_filename": true,
@@ -55,10 +54,21 @@
         "fields": [
           "title",
           "date",
+          "categoria",
           "draft"
         ]
       },
       "view_filters": [
+        {
+          "label": "Solo lavoro",
+          "field": "categoria",
+          "pattern": "lavoro"
+        },
+        {
+          "label": "Solo Altro",
+          "field": "categoria",
+          "pattern": "altro"
+        },
         {
           "label": "Bozze",
           "field": "draft",
@@ -230,6 +240,25 @@
               "hint": "Parole chiave per filtrare gli articoli (es. scacchi, finanza)."
             },
             {
+              "label": "Categoria",
+              "name": "categoria",
+              "widget": "select",
+              "required": false,
+              "default": "lavoro",
+              "i18n": "duplicate",
+              "hint": "Lavoro compare in Articoli, Altro compare nella pagina Altro (progetti non legati al lavoro). Lo slider in home mescola entrambi per data.",
+              "options": [
+                {
+                  "label": "Lavoro (work)",
+                  "value": "lavoro"
+                },
+                {
+                  "label": "Altro (other)",
+                  "value": "altro"
+                }
+              ]
+            },
+            {
               "label": "Bozza (non pubblicare)",
               "name": "draft",
               "widget": "boolean",
@@ -352,6 +381,20 @@
                   "i18n": true
                 },
                 {
+                  "label": "Link in fondo a un articolo di Altro",
+                  "name": "generali__torna_altro",
+                  "widget": "string",
+                  "required": false,
+                  "i18n": true
+                },
+                {
+                  "label": "Etichetta \"Altro\" sulle card e negli elenchi",
+                  "name": "generali__categoria_altro",
+                  "widget": "string",
+                  "required": false,
+                  "i18n": true
+                },
+                {
                   "label": "Menu (descrizione per screen reader)",
                   "name": "generali__menu_aria",
                   "widget": "string",
@@ -424,78 +467,6 @@
               ]
             },
             {
-              "name": "pagine",
-              "label": "Pagine e menu",
-              "fields": [
-                {
-                  "label": "Home · Voce di menu",
-                  "name": "pagine__home__menu",
-                  "widget": "string",
-                  "required": false,
-                  "i18n": true
-                },
-                {
-                  "label": "Home · Titolo della pagina",
-                  "name": "pagine__home__titolo",
-                  "widget": "string",
-                  "required": false,
-                  "i18n": true
-                },
-                {
-                  "label": "Home · Descrizione per i motori di ricerca",
-                  "name": "pagine__home__descrizione",
-                  "widget": "text",
-                  "required": false,
-                  "i18n": true,
-                  "hint": "Una o due frasi: compaiono nei risultati di Google e nelle anteprime quando condividi la pagina."
-                },
-                {
-                  "label": "Info · Voce di menu",
-                  "name": "pagine__info__menu",
-                  "widget": "string",
-                  "required": false,
-                  "i18n": true
-                },
-                {
-                  "label": "Info · Titolo della pagina",
-                  "name": "pagine__info__titolo",
-                  "widget": "string",
-                  "required": false,
-                  "i18n": true
-                },
-                {
-                  "label": "Info · Descrizione per i motori di ricerca",
-                  "name": "pagine__info__descrizione",
-                  "widget": "text",
-                  "required": false,
-                  "i18n": true,
-                  "hint": "Una o due frasi: compaiono nei risultati di Google e nelle anteprime quando condividi la pagina."
-                },
-                {
-                  "label": "Articoli · Voce di menu",
-                  "name": "pagine__articoli__menu",
-                  "widget": "string",
-                  "required": false,
-                  "i18n": true
-                },
-                {
-                  "label": "Articoli · Titolo della pagina",
-                  "name": "pagine__articoli__titolo",
-                  "widget": "string",
-                  "required": false,
-                  "i18n": true
-                },
-                {
-                  "label": "Articoli · Descrizione per i motori di ricerca",
-                  "name": "pagine__articoli__descrizione",
-                  "widget": "text",
-                  "required": false,
-                  "i18n": true,
-                  "hint": "Una o due frasi: compaiono nei risultati di Google e nelle anteprime quando condividi la pagina."
-                }
-              ]
-            },
-            {
               "name": "sezioni",
               "label": "Sezioni",
               "fields": [
@@ -523,6 +494,36 @@
           "file": "src/data/pagine/home.{{locale}}.json",
           "i18n": true,
           "field_groups": [
+            {
+              "name": "pagina",
+              "label": "Pagina (titolo e menu)",
+              "fields": [
+                {
+                  "label": "Voce di menu",
+                  "name": "pagina__menu",
+                  "widget": "string",
+                  "required": false,
+                  "i18n": true,
+                  "hint": "Il nome che compare nel menu in alto e in basso."
+                },
+                {
+                  "label": "Titolo della pagina",
+                  "name": "pagina__titolo",
+                  "widget": "string",
+                  "required": false,
+                  "i18n": true,
+                  "hint": "Il titolo grande in cima alla pagina. Se è vuoto usa la voce di menu."
+                },
+                {
+                  "label": "Descrizione per i motori di ricerca",
+                  "name": "pagina__descrizione",
+                  "widget": "text",
+                  "required": false,
+                  "i18n": true,
+                  "hint": "Una o due frasi: compaiono nei risultati di Google e nelle anteprime quando condividi la pagina."
+                }
+              ]
+            },
             {
               "name": "presentazione",
               "label": "Presentazione (Presentazione)",
@@ -577,7 +578,48 @@
                   "widget": "image",
                   "required": false,
                   "i18n": "duplicate",
-                  "hint": "Compare accanto al testo di presentazione. Meglio una foto verticale (4:5)."
+                  "hint": "Compare accanto al testo di presentazione."
+                },
+                {
+                  "label": "Forma della foto",
+                  "name": "presentazione__foto_forma",
+                  "widget": "select",
+                  "required": false,
+                  "default": "rotonda",
+                  "i18n": "duplicate",
+                  "options": [
+                    {
+                      "label": "Rotonda",
+                      "value": "rotonda"
+                    },
+                    {
+                      "label": "Rettangolare (verticale)",
+                      "value": "rettangolare"
+                    }
+                  ]
+                },
+                {
+                  "label": "Punto da tenere al centro: orizzontale (0 = sinistra, 100 = destra)",
+                  "name": "presentazione__foto_x",
+                  "widget": "number",
+                  "required": false,
+                  "value_type": "int",
+                  "min": 0,
+                  "max": 100,
+                  "default": 50,
+                  "i18n": "duplicate",
+                  "hint": "Serve quando la foto viene ritagliata: sposta il taglio verso il soggetto."
+                },
+                {
+                  "label": "Punto da tenere al centro: verticale (0 = alto, 100 = basso)",
+                  "name": "presentazione__foto_y",
+                  "widget": "number",
+                  "required": false,
+                  "value_type": "int",
+                  "min": 0,
+                  "max": 100,
+                  "default": 50,
+                  "i18n": "duplicate"
                 },
                 {
                   "label": "Descrizione della foto (accessibilità)",
@@ -698,6 +740,46 @@
                   "max": 12,
                   "default": 3,
                   "i18n": "duplicate"
+                },
+                {
+                  "label": "Quali articoli",
+                  "name": "riquadri__categorie",
+                  "widget": "select",
+                  "required": false,
+                  "default": "tutte",
+                  "i18n": "duplicate",
+                  "options": [
+                    {
+                      "label": "Tutti, di lavoro e Altro (mix)",
+                      "value": "tutte"
+                    },
+                    {
+                      "label": "Solo articoli di lavoro",
+                      "value": "lavoro"
+                    },
+                    {
+                      "label": "Solo Altro",
+                      "value": "altro"
+                    }
+                  ]
+                },
+                {
+                  "label": "In che ordine",
+                  "name": "riquadri__ordine",
+                  "widget": "select",
+                  "required": false,
+                  "default": "data",
+                  "i18n": "duplicate",
+                  "options": [
+                    {
+                      "label": "I più recenti per data",
+                      "value": "data"
+                    },
+                    {
+                      "label": "Come ordinati nell'elenco Articoli",
+                      "value": "manuale"
+                    }
+                  ]
                 },
                 {
                   "label": "Formato delle immagini",
@@ -829,11 +911,41 @@
           ]
         },
         {
-          "label": "Contenuti · Info",
+          "label": "Contenuti · Chi sono (About)",
           "name": "contenuti_info",
           "file": "src/data/pagine/info.{{locale}}.json",
           "i18n": true,
           "field_groups": [
+            {
+              "name": "pagina",
+              "label": "Pagina (titolo e menu)",
+              "fields": [
+                {
+                  "label": "Voce di menu",
+                  "name": "pagina__menu",
+                  "widget": "string",
+                  "required": false,
+                  "i18n": true,
+                  "hint": "Il nome che compare nel menu in alto e in basso."
+                },
+                {
+                  "label": "Titolo della pagina",
+                  "name": "pagina__titolo",
+                  "widget": "string",
+                  "required": false,
+                  "i18n": true,
+                  "hint": "Il titolo grande in cima alla pagina. Se è vuoto usa la voce di menu."
+                },
+                {
+                  "label": "Descrizione per i motori di ricerca",
+                  "name": "pagina__descrizione",
+                  "widget": "text",
+                  "required": false,
+                  "i18n": true,
+                  "hint": "Una o due frasi: compaiono nei risultati di Google e nelle anteprime quando condividi la pagina."
+                }
+              ]
+            },
             {
               "name": "testo",
               "label": "Descrizione (Testo)",
@@ -953,6 +1065,81 @@
                       "name": "periodo",
                       "widget": "string",
                       "required": false
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "foto",
+              "label": "Foto (fuori dal lavoro) (Foto in composizione)",
+              "fields": [
+                {
+                  "label": "Titolo (facoltativo)",
+                  "name": "foto__titolo",
+                  "widget": "string",
+                  "required": false,
+                  "i18n": true
+                },
+                {
+                  "label": "Testo breve (facoltativo)",
+                  "name": "foto__testo",
+                  "widget": "text",
+                  "required": false,
+                  "i18n": true
+                },
+                {
+                  "label": "Dove sta la foto quadrata",
+                  "name": "foto__lato_foto",
+                  "widget": "select",
+                  "required": false,
+                  "default": "destra",
+                  "i18n": "duplicate",
+                  "hint": "Scegli il lato in cui la foto quadrata copre in parte quella larga, così non nasconde il soggetto.",
+                  "options": [
+                    {
+                      "label": "A destra",
+                      "value": "destra"
+                    },
+                    {
+                      "label": "A sinistra",
+                      "value": "sinistra"
+                    }
+                  ]
+                },
+                {
+                  "label": "Foto",
+                  "name": "foto__voci",
+                  "widget": "list",
+                  "required": false,
+                  "i18n": true,
+                  "summary": "{{fields.didascalia}}",
+                  "hint": "Le foto si dispongono a coppie: la prima è larga, la seconda è quadrata e la copre in parte. Dalla terza in poi si ripete, specchiato.",
+                  "fields": [
+                    {
+                      "label": "Foto",
+                      "name": "immagine",
+                      "widget": "image",
+                      "required": false
+                    },
+                    {
+                      "label": "Descrizione (accessibilità)",
+                      "name": "alt",
+                      "widget": "string",
+                      "required": false
+                    },
+                    {
+                      "label": "Didascalia (facoltativa)",
+                      "name": "didascalia",
+                      "widget": "string",
+                      "required": false
+                    },
+                    {
+                      "label": "Link (facoltativo)",
+                      "name": "link",
+                      "widget": "string",
+                      "required": false,
+                      "hint": "Scrivi il link completo, per esempio https://www.linkedin.com/in/tuo-nome"
                     }
                   ]
                 }
@@ -1097,6 +1284,82 @@
                       "hint": "Scrivi il link completo, per esempio https://www.linkedin.com/in/tuo-nome"
                     }
                   ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Contenuti · Articoli",
+          "name": "contenuti_articoli",
+          "file": "src/data/pagine/articoli.{{locale}}.json",
+          "i18n": true,
+          "field_groups": [
+            {
+              "name": "pagina",
+              "label": "Pagina (titolo e menu)",
+              "fields": [
+                {
+                  "label": "Voce di menu",
+                  "name": "pagina__menu",
+                  "widget": "string",
+                  "required": false,
+                  "i18n": true,
+                  "hint": "Il nome che compare nel menu in alto e in basso."
+                },
+                {
+                  "label": "Titolo della pagina",
+                  "name": "pagina__titolo",
+                  "widget": "string",
+                  "required": false,
+                  "i18n": true,
+                  "hint": "Il titolo grande in cima alla pagina. Se è vuoto usa la voce di menu."
+                },
+                {
+                  "label": "Descrizione per i motori di ricerca",
+                  "name": "pagina__descrizione",
+                  "widget": "text",
+                  "required": false,
+                  "i18n": true,
+                  "hint": "Una o due frasi: compaiono nei risultati di Google e nelle anteprime quando condividi la pagina."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Contenuti · Altro (Other)",
+          "name": "contenuti_other",
+          "file": "src/data/pagine/other.{{locale}}.json",
+          "i18n": true,
+          "field_groups": [
+            {
+              "name": "pagina",
+              "label": "Pagina (titolo e menu)",
+              "fields": [
+                {
+                  "label": "Voce di menu",
+                  "name": "pagina__menu",
+                  "widget": "string",
+                  "required": false,
+                  "i18n": true,
+                  "hint": "Il nome che compare nel menu in alto e in basso."
+                },
+                {
+                  "label": "Titolo della pagina",
+                  "name": "pagina__titolo",
+                  "widget": "string",
+                  "required": false,
+                  "i18n": true,
+                  "hint": "Il titolo grande in cima alla pagina. Se è vuoto usa la voce di menu."
+                },
+                {
+                  "label": "Descrizione per i motori di ricerca",
+                  "name": "pagina__descrizione",
+                  "widget": "text",
+                  "required": false,
+                  "i18n": true,
+                  "hint": "Una o due frasi: compaiono nei risultati di Google e nelle anteprime quando condividi la pagina."
                 }
               ]
             }
@@ -1311,6 +1574,7 @@
       "label_singular": "Pagina",
       "file": "src/data/struttura.json",
       "summary": "{{nome}}",
+      "identifier_field": "nome",
       "fields": [
         {
           "label": "Nome della pagina",
@@ -1332,6 +1596,32 @@
           "widget": "boolean",
           "required": false,
           "default": true
+        },
+        {
+          "label": "Elenco di articoli nella pagina",
+          "name": "categoria_articoli",
+          "widget": "select",
+          "required": false,
+          "default": "nessuna",
+          "hint": "Per le pagine Articoli e Altro è già impostato. Qui puoi mostrare l'elenco con ricerca e filtri anche in un'altra pagina.",
+          "options": [
+            {
+              "label": "Nessun elenco",
+              "value": "nessuna"
+            },
+            {
+              "label": "Articoli di lavoro",
+              "value": "lavoro"
+            },
+            {
+              "label": "Altro",
+              "value": "altro"
+            },
+            {
+              "label": "Tutti gli articoli",
+              "value": "tutte"
+            }
+          ]
         },
         {
           "label": "Mostra il titolo della pagina in alto",
@@ -1396,6 +1686,10 @@
                 {
                   "label": "Mappa ad albero (passi collegati)",
                   "value": "passi"
+                },
+                {
+                  "label": "Foto in composizione",
+                  "value": "collage"
                 },
                 {
                   "label": "Elenco con titolo e voci",

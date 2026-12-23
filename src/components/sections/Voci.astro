@@ -1,7 +1,7 @@
 ---
 import Arrow from '../Arrow.astro';
 import { renderMd } from '../../lib/pages';
-import { normalizeUrl, isExternal } from '../../lib/url';
+import { normalizeUrl, isExternal, brandStyle } from '../../lib/url';
 const { data } = Astro.props;
 const voci = (Array.isArray(data.voci) ? data.voci : []).filter((v: any) => v && String(v.titolo ?? '').trim());
 const body = renderMd(String(data.testo ?? ''));
@@ -13,7 +13,7 @@ const btn = normalizeUrl(data.bottone_link);
       {data.titolo && <h2 class="block-title big">{data.titolo}</h2>}
       {body && <div class="prose-lite small" set:html={body} />}
       {btn && data.bottone_testo && (
-        <a class="pill" href={btn} target={isExternal(btn) ? '_blank' : undefined} rel="noopener noreferrer" data-hover>
+        <a class={`pill${brandStyle(btn) ? ' pill-brand' : ''}`} style={brandStyle(btn) || undefined} href={btn} target={isExternal(btn) ? '_blank' : undefined} rel="noopener noreferrer" data-hover>
           <span>{data.bottone_testo}</span><span class="arr"><Arrow /></span>
         </a>
       )}

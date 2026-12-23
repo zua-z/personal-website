@@ -1,0 +1,9 @@
+Stato del pannello (generato a ogni pubblicazione)
+Data: 2026-12-23T14:42:28.498Z
+
+Home (/home/): Presentazione [presentazione], Testo sotto la presentazione [testo], Riquadri ultimi articoli [riquadri], Testo in fondo [testo]
+Chi sono (About) (/info/): Descrizione [testo], Esperienza (mappa ad albero) [passi], Foto (fuori dal lavoro) [collage], Formazione [voci], Licenze e certificazioni [voci]
+Articoli (/articoli/): nessuna sezione
+Altro (Other) (/other/): nessuna sezione
+
+Moduli in Testi: Label, Contenuti · Home, Contenuti · Chi sono (About), Contenuti · Articoli, Contenuti · Altro (Other), Impostazioni del sito

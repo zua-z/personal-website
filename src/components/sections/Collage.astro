@@ -1,0 +1,35 @@
+---
+// Foto in composizione: a coppie, una larga e una quadrata che si sovrappongono. Tutto viene dai dati del pannello.
+import { normalizeUrl, isExternal } from '../../lib/url';
+const { data } = Astro.props;
+const foto = (Array.isArray(data.voci) ? data.voci : []).filter((v: any) => v && v.immagine);
+const specchia = data.lato_foto === 'sinistra'; // la foto quadrata sta a sinistra della prima coppia
+const coppie: any[][] = [];
+for (let i = 0; i < foto.length; i += 2) coppie.push(foto.slice(i, i + 2));
+---
+{foto.length > 0 && (
+  <section class="block collage">
+    {(data.titolo || data.testo) && (
+      <div class="collage-intro">
+        {data.titolo && <h2 class="block-title big">{data.titolo}</h2>}
+        {data.testo && <p class="collage-text">{data.testo}</p>}
+      </div>
+    )}
+    <div class="collage-shots">
+      {coppie.map((coppia, p) => (
+        <div class={`shots${(p % 2 === 1) !== specchia ? ' is-mirror' : ''}${coppia.length === 1 ? ' is-single' : ''}`}>
+          {coppia.map((v: any, i: number) => {
+            const href = normalizeUrl(v.link);
+            const Tag = href ? 'a' : 'figure';
+            return (
+              <Tag class={`shot ${i === 0 ? 'shot-wide' : 'shot-square'}`} href={href || undefined} target={href && isExternal(href) ? '_blank' : undefined} rel={href ? 'noopener noreferrer' : undefined} data-hover={href ? '' : undefined}>
+                <img src={v.immagine} alt={v.alt ?? ''} loading="lazy" decoding="async" />
+                {v.didascalia && <span class="shot-cap">{v.didascalia}</span>}
+              </Tag>
+            );
+          })}
+        </div>
+      ))}
+    </div>
+  </section>
+)}

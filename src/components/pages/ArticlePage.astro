@@ -13,7 +13,7 @@ const minuti = Math.max(1, Math.round(words / 200));
 const other = otherLang(lang);
 const alt = {
   [lang]: paths.article(lang, post.slug),
-  [other]: hasOther ? paths.article(other, post.slug) : paths.articles(other),
+  [other]: hasOther ? paths.article(other, post.slug) : paths.page(other, post.categoria === 'altro' ? 'other' : 'articoli'),
 } as Record<Lang, string>;
 ---
 <Base title={d.title} description={d.description} lang={lang} alt={alt} width="narrow">
@@ -51,5 +51,5 @@ const alt = {
       </a>
     ) : <span></span>}
   </nav>
-  <a class="back" href={paths.articles(lang)}>{TEXTS.torna_articoli}</a>
+  <a class="back" href={paths.page(lang, post.categoria === 'altro' ? 'other' : 'articoli')}>{post.categoria === 'altro' ? TEXTS.torna_altro : TEXTS.torna_articoli}</a>
 </Base>

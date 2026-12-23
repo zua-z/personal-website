@@ -1,7 +1,7 @@
 ---
 import { getSite } from '../site.config';
 import { paths, LOCALE_TAG, type Lang } from '../lib/i18n';
-const { posts, lang = 'en', labels = {}, config } = Astro.props as { posts: any[]; lang?: Lang; labels?: Record<string, string>; config: { visibili: number; autoplay: boolean; intervallo: number; imgStyle?: string } };
+const { posts, lang = 'en', labels = {}, config, mix = false } = Astro.props as { posts: any[]; lang?: Lang; mix?: boolean; labels?: Record<string, string>; config: { visibili: number; autoplay: boolean; intervallo: number; imgStyle?: string } };
 const { TEXTS } = getSite(lang);
 const fmt = new Intl.DateTimeFormat(LOCALE_TAG[lang], { month: 'short', year: 'numeric' });
 ---
@@ -35,7 +35,12 @@ const fmt = new Intl.DateTimeFormat(LOCALE_TAG[lang], { month: 'short', year: 'n
             </div>
             <div class="info">
               <strong>{p.data.title}</strong>
-              {p.data.date && <span>{fmt.format(p.data.date)}</span>}
+              {(p.data.date || (mix && p.categoria === 'altro')) && (
+                <span class="acard-meta">
+                  {p.data.date && <span>{fmt.format(p.data.date)}</span>}
+                  {mix && p.categoria === 'altro' && <span class="cat-chip">{TEXTS.categoria_altro}</span>}
+                </span>
+              )}
             </div>
           </a>
         </li>

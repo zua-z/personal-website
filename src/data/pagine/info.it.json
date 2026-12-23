@@ -64,5 +64,19 @@
       "titolo": "IELTS 7.0",
       "dettaglio": "British Council, valida fino a giu 2024"
     }
+  ],
+  "foto__titolo": "Fuori dalla scrivania",
+  "foto__testo": "Fuori dal lavoro: partite a scacchi e tramonti per cui vale la pena fermarsi.",
+  "foto__voci": [
+    {
+      "immagine": "/images/uploads/tramonto.webp",
+      "alt": "Sagoma di un uomo con il cappellino che tiene in mano un telefono contro un tramonto sul mare",
+      "didascalia": "Ora d'oro"
+    },
+    {
+      "immagine": "/images/uploads/scacchi.webp",
+      "alt": "Due persone che giocano una partita a scacchi a un tavolo in un locale",
+      "didascalia": "Una partita a scacchi"
+    }
   ]
 }

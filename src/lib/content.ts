@@ -11,7 +11,10 @@ const humanize = (slug: string) => slug.replace(/[-_]+/g, ' ').replace(/^./, (c)
 
 // Ordine: gli articoli già posizionati nel pannello (trascinandoli) vanno in base alla loro posizione.
 // Quelli senza posizione, per esempio i nuovi, stanno in alto, dal più recente.
-export async function getArticles(lang: Lang) {
+export type Categoria = 'lavoro' | 'altro';
+export const categoriaOf = (data: { categoria?: string }): Categoria => (data.categoria === 'altro' ? 'altro' : 'lavoro');
+
+export async function getArticles(lang: Lang, opts: { categoria?: string; ordine?: string } = {}) {
   const all = await getCollection('articoli');
   // la posizione si legge dalla versione inglese, se c'è, altrimenti da quella italiana
   const orderOf = new Map<string, number>();
@@ -21,6 +24,9 @@ export async function getArticles(lang: Lang) {
     if (o === undefined) continue;
     if (l === 'en' || !orderOf.has(slug)) orderOf.set(slug, o);
   }
+  // la categoria si legge dalla versione inglese, se c'è: così la traduzione resta nella stessa pagina
+  const catOfSlug = new Map<string, Categoria>();
+  for (const e of all) { const { slug, lang: l } = splitId(e.id); if (l === 'en') catOfSlug.set(slug, categoriaOf(e.data)); }
   const list = all
     .filter((e) => !e.data.draft && splitId(e.id).lang === lang)
     .map((entry) => {
@@ -30,12 +36,16 @@ export async function getArticles(lang: Lang) {
         slug,
         lang,
         order: orderOf.get(slug),
+        categoria: catOfSlug.get(slug) ?? categoriaOf(entry.data),
         data: { ...entry.data, title: entry.data.title || humanize(slug) },
       };
     });
+  const filtered = opts.categoria === 'lavoro' || opts.categoria === 'altro' ? list.filter((p) => p.categoria === opts.categoria) : list;
   const time = (d?: Date) => (d ? d.valueOf() : 0);
-  const unordered = list.filter((p) => p.order === undefined).sort((a, b) => time(b.data.date) - time(a.data.date));
-  const ordered = list.filter((p) => p.order !== undefined).sort((a, b) => a.order! - b.order!);
+  // "data": sempre i più recenti per primi, mescolando le categorie
+  if (opts.ordine === 'data') return [...filtered].sort((a, b) => time(b.data.date) - time(a.data.date));
+  const unordered = filtered.filter((p) => p.order === undefined).sort((a, b) => time(b.data.date) - time(a.data.date));
+  const ordered = filtered.filter((p) => p.order !== undefined).sort((a, b) => a.order! - b.order!);
   return [...unordered, ...ordered];
 }
 export type Post = Awaited<ReturnType<typeof getArticles>>[number];

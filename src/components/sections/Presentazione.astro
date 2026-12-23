@@ -1,11 +1,14 @@
 ---
 import Arrow from '../Arrow.astro';
 import { renderMd } from '../../lib/pages';
-import { normalizeUrl, isExternal } from '../../lib/url';
+import { normalizeUrl, isExternal, brandStyle } from '../../lib/url';
 const { data, links, texts } = Astro.props;
 const words = String(data.nome ?? '').split(/\s+/).filter(Boolean);
 const size = ['piccolo', 'grande'].includes(data.dimensione) ? (data.dimensione === 'piccolo' ? 's' : 'l') : 'm';
 const bio = data.usa_html ? String(data.html ?? '') : renderMd(String(data.testo ?? ''));
+const clamp100 = (v: any, d = 50) => (Number.isFinite(Number(v)) && v !== '' && v !== null && v !== undefined ? Math.min(100, Math.max(0, Number(v))) : d);
+const round = data.foto_forma !== 'rettangolare';
+const focus = `${clamp100(data.foto_x)}% ${clamp100(data.foto_y)}%`;
 const contact = links?.email ? normalizeUrl(links.email) : '';
 const socials = [
   ...(links?.linkedin ? [{ etichetta: texts.menu_linkedin, url: links.linkedin }] : []),
@@ -34,8 +37,8 @@ const socials = [
 
   <div class="hero-bottom">
     {data.foto && (
-      <figure class="portrait" style="--i:2">
-        <img src={data.foto} alt={data.foto_alt ?? ''} loading="eager" />
+      <figure class={`portrait${round ? ' is-round' : ''}`} style="--i:2">
+        <img src={data.foto} alt={data.foto_alt ?? ''} loading="eager" style={`object-position:${focus}`} />
       </figure>
     )}
     <div class="hero-bio" style="--i:3">
@@ -47,7 +50,7 @@ const socials = [
         <p class="social-label">{texts.social}</p>
         <div class="pills">
           {socials.map((l, i) => (
-            <a class={`pill ${i === 0 ? 'pill-solid' : ''}`} href={l.url} target={isExternal(l.url) ? '_blank' : undefined} rel="noopener noreferrer" data-hover>
+            <a class={`pill ${brandStyle(l.url) ? 'pill-brand' : i === 0 ? 'pill-solid' : ''}`} style={brandStyle(l.url) || undefined} href={l.url} target={isExternal(l.url) ? '_blank' : undefined} rel="noopener noreferrer" data-hover>
               <span>{l.etichetta}</span><span class="arr"><Arrow /></span>
             </a>
           ))}

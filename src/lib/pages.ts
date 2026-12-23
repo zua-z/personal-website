@@ -4,7 +4,7 @@ import { normalizeStruttura, keyOf, DEFAULT_STRUTTURA } from './structure.mjs';
 import type { Lang } from './i18n';
 
 export type Section = { id: string; nome: string; tipo: string; visibile?: boolean };
-export type PageDef = { id: string; nome: string; nel_menu: boolean; mostra_titolo?: boolean; sezioni: Section[] };
+export type PageDef = { id: string; nome: string; nel_menu: boolean; mostra_titolo?: boolean; categoria_articoli?: string; sezioni: Section[] };
 
 const files = import.meta.glob('../data/**/*.json', { eager: true, import: 'default' }) as Record<string, any>;
 export const file = (name: string) => files[`../data/${name}`];
@@ -37,6 +37,13 @@ export const sectionKey = (s: Section) => keyOf(s.id);
 
 export function renderMd(md?: string): string {
   return md ? (marked.parse(md, { async: false }) as string) : '';
+}
+
+// Dati di una pagina nella sola lingua richiesta (senza ripiego sull'inglese): servono per le etichette
+export function rawPageData(pageId: string, lang: Lang): Record<string, any> {
+  const k = keyOf(pageId);
+  const suffix = lang === 'it' ? '.it' : '';
+  return file(`pagine/${pageId}${suffix}.json`) ?? file(`pagine/${k}${suffix}.json`) ?? {};
 }
 
 // ---- Contenuti per pagina (src/data/pagine/<pagina>.json = inglese, <pagina>.it.json = italiano)

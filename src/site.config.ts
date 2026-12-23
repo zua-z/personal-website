@@ -4,7 +4,7 @@
 // nella lingua giusta.
 import { normalizeUrl } from './lib/url';
 import { paths, type Lang } from './lib/i18n';
-import { STRUTTURA, file, merge, pageData, group, sectionKey, type PageDef, type Section } from './lib/pages';
+import { STRUTTURA, file, merge, pageData, rawPageData, group, sectionKey, type PageDef, type Section } from './lib/pages';
 
 // Testi segnaposto in italiano delle versioni precedenti: se sono ancora nel file inglese vengono ignorati.
 const LEGACY_IT = new Set([
@@ -38,6 +38,7 @@ const DEFAULT_TEXTS: Record<Lang, Record<string, string>> = {
     cambia_tema: 'Toggle light/dark theme', slider_prev: 'Previous', slider_next: 'Next',
     lingua: 'Language', link_esterni: 'External links', altri_articoli: 'More articles',
     cta_contatti: "Let's talk", contattami: 'Get in touch', social: 'Social media', leggi: 'Read more',
+    menu_altro: 'Other', torna_altro: 'Back to Other', categoria_altro: 'Other',
     menu_aria: 'Menu', non_trovata_titolo: 'Page not found', non_trovata_testo: 'The page you are looking for does not exist or has moved.', torna_home: 'Back to home',
   },
   it: {
@@ -48,7 +49,8 @@ const DEFAULT_TEXTS: Record<Lang, Record<string, string>> = {
     min_lettura: 'min di lettura', articolo_precedente: 'Articolo precedente', articolo_successivo: 'Articolo successivo',
     cambia_tema: 'Cambia tema chiaro/scuro', slider_prev: 'Precedente', slider_next: 'Successivo',
     lingua: 'Lingua', link_esterni: 'Link esterni', altri_articoli: 'Altri articoli',
-    cta_contatti: 'Parliamone', contattami: 'Contattami', social: 'Social', leggi: 'Leggi',
+    cta_contatti: "Let's talk", contattami: 'Contattami', social: 'Social', leggi: 'Leggi',
+    menu_altro: 'Altro', torna_altro: 'Torna ad Altro', categoria_altro: 'Altro',
     menu_aria: 'Menu', non_trovata_titolo: 'Pagina non trovata', non_trovata_testo: 'La pagina che cerchi non esiste o è stata spostata.', torna_home: 'Torna alla home',
   },
 };
@@ -71,10 +73,12 @@ export function pageLabels(lang: Lang, page: PageDef): { menu: string; titolo: s
   let titolo = '';
   if (page.id === 'info') menu = g.menu_info;
   if (page.id === 'articoli') { menu = g.menu_articoli; titolo = g.titolo_pagina_articoli; }
+  if (page.id === 'other') menu = g.menu_altro;
   if (page.id === 'home') menu = g.footer_home;
-  const own = group(LAB[lang], `pagine__${keyOf(page.id)}`);
-  menu = str(own.menu, menu);
-  return { menu, titolo: str(own.titolo, titolo || menu), descrizione: str(own.descrizione) };
+  // 1) modulo "Contenuti" della pagina (solo la lingua richiesta), 2) vecchio gruppo "Pagine e menu" di Label
+  const own = { ...group(LAB[lang], `pagine__${keyOf(page.id)}`), ...filled(group(rawPageData(page.id, lang), 'pagina')) };
+  const menuFinal = str(own.menu, menu);
+  return { menu: menuFinal, titolo: str(own.titolo, titolo || menuFinal), descrizione: str(own.descrizione) };
 }
 
 export function sectionLabels(lang: Lang, page: PageDef, sec: Section): Record<string, string> {

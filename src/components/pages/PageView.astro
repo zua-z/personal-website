@@ -10,12 +10,13 @@ import Passi from '../sections/Passi.astro';
 import Voci from '../sections/Voci.astro';
 import Cta from '../sections/Cta.astro';
 import Galleria from '../sections/Galleria.astro';
+import Collage from '../sections/Collage.astro';
 import { getSite, pageLabels, sectionData, sectionLabels } from '../../site.config';
 import { getPage } from '../../lib/pages';
 import { getArticles, getLegacyInfo } from '../../lib/content';
 import { paths, type Lang } from '../../lib/i18n';
 
-const { lang, pageId, listing = false } = Astro.props as { lang: Lang; pageId: string; listing?: boolean };
+const { lang, pageId } = Astro.props as { lang: Lang; pageId: string };
 const page = getPage(pageId);
 const { TEXTS, LINKS } = getSite(lang);
 const legacyInfo = pageId === 'info' ? await getLegacyInfo(lang) : undefined;
@@ -26,7 +27,9 @@ const items = page
 const alt = { en: paths.page('en', pageId), it: paths.page('it', pageId) };
 
 // Elenco articoli con ricerca e filtri (solo per la pagina "articoli")
-const articoli = listing ? await getArticles(lang) : [];
+const cat = page && page.categoria_articoli && page.categoria_articoli !== 'nessuna' ? page.categoria_articoli : '';
+const listing = !!cat;
+const articoli = listing ? await getArticles(lang, { categoria: cat === 'tutte' ? undefined : cat }) : [];
 const tags = [...new Set(articoli.flatMap((a) => a.data.tags))].sort((a, b) => a.localeCompare(b, lang));
 ---
 <Base title={pageId === 'home' ? undefined : labels.titolo} description={labels.descrizione || undefined} lang={lang} alt={alt}>
@@ -48,6 +51,7 @@ const tags = [...new Set(articoli.flatMap((a) => a.data.tags))].sort((a, b) => a
     : sec.tipo === 'voci' ? <Voci data={data} />
     : sec.tipo === 'cta' ? <Cta data={data} links={LINKS} texts={TEXTS} />
     : sec.tipo === 'galleria' ? <Galleria data={data} />
+    : sec.tipo === 'collage' ? <Collage data={data} />
     : sec.tipo === 'elenco' ? <Elenco data={data} labels={labels} lang={lang} />
     : null
   )}
@@ -66,7 +70,7 @@ const tags = [...new Set(articoli.flatMap((a) => a.data.tags))].sort((a, b) => a
         </div>
       )}
       <div data-reveal>
-        <PostRows posts={articoli} lang={lang} />
+        <PostRows posts={articoli} lang={lang} showCat={cat === 'tutte'} />
       </div>
       <p class="empty" data-empty hidden>{TEXTS.nessun_risultato}</p>
     </div>

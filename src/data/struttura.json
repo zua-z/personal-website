@@ -28,7 +28,7 @@
   },
   {
     "id": "info",
-    "nome": "Info",
+    "nome": "Chi sono (About)",
     "nel_menu": true,
     "sezioni": [
       {
@@ -40,6 +40,11 @@
         "id": "esperienza",
         "nome": "Esperienza (mappa ad albero)",
         "tipo": "passi"
+      },
+      {
+        "id": "foto",
+        "nome": "Foto (fuori dal lavoro)",
+        "tipo": "collage"
       },
       {
         "id": "formazione",
@@ -57,6 +62,14 @@
     "id": "articoli",
     "nome": "Articoli",
     "nel_menu": true,
+    "sezioni": [],
+    "categoria_articoli": "lavoro"
+  },
+  {
+    "id": "other",
+    "nome": "Altro (Other)",
+    "nel_menu": true,
+    "categoria_articoli": "altro",
     "sezioni": []
   }
 ]

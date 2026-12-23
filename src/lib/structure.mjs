@@ -1,7 +1,7 @@
 // Struttura delle pagine: condivisa tra il sito e lo script che genera il pannello.
 // I dati vengono da src/data/struttura.json (modificabile dal pannello, collezione "Struttura").
 
-export const SECTION_TYPES = ['presentazione', 'testo', 'immagine', 'riquadri', 'elenco', 'passi', 'voci', 'cta', 'galleria'];
+export const SECTION_TYPES = ['presentazione', 'testo', 'immagine', 'riquadri', 'elenco', 'passi', 'voci', 'cta', 'galleria', 'collage'];
 
 export const DEFAULT_STRUTTURA = [
   {
@@ -14,8 +14,10 @@ export const DEFAULT_STRUTTURA = [
     ],
   },
   { id: 'info', nome: 'Info', nel_menu: true, sezioni: [{ id: 'testo', nome: 'Testo', tipo: 'testo' }] },
-  { id: 'articoli', nome: 'Articoli', nel_menu: true, sezioni: [] },
+  { id: 'articoli', nome: 'Articoli', nel_menu: true, categoria_articoli: 'lavoro', sezioni: [] },
+  { id: 'other', nome: 'Altro (Other)', nel_menu: true, categoria_articoli: 'altro', sezioni: [] },
 ];
+export const CATEGORIE_ELENCO = ['nessuna', 'lavoro', 'altro', 'tutte'];
 
 // "Il mio testo!" -> "il-mio-testo"
 export function slugify(v) {
@@ -49,7 +51,8 @@ export function normalizeStruttura(raw) {
       secKeys.add(keyOf(sid));
       sezioni.push({ id: sid, nome: s.nome || sid, tipo: s.tipo, visibile: !(s.visibile === false || s.visibile === 'false') });
     }
-    pages.push({ id, nome: p.nome || id, nel_menu: id !== 'home' && (p.nel_menu === true || p.nel_menu === 'true'), mostra_titolo: !(p.mostra_titolo === false || p.mostra_titolo === 'false'), sezioni });
+    pages.push({ id, nome: p.nome || id, nel_menu: id !== 'home' && (p.nel_menu === true || p.nel_menu === 'true'), mostra_titolo: !(p.mostra_titolo === false || p.mostra_titolo === 'false'),
+      categoria_articoli: CATEGORIE_ELENCO.includes(p.categoria_articoli) ? p.categoria_articoli : id === 'articoli' ? 'lavoro' : id === 'other' ? 'altro' : 'nessuna', sezioni });
   }
   return pages.length ? pages : DEFAULT_STRUTTURA;
 }

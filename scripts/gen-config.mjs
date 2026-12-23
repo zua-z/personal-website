@@ -48,7 +48,10 @@ const TIPI = {
       F('Dimensione del nome', 'dimensione', 'select', { default: 'medio', i18n: D,
         options: [{ label: 'Piccolo', value: 'piccolo' }, { label: 'Medio (consigliato)', value: 'medio' }, { label: 'Grande', value: 'grande' }] }),
       F('Città', 'citta', 'string', { i18n: T }),
-      F('Foto (facoltativa)', 'foto', 'image', { i18n: D, hint: 'Compare accanto al testo di presentazione. Meglio una foto verticale (4:5).' }),
+      F('Foto (facoltativa)', 'foto', 'image', { i18n: D, hint: 'Compare accanto al testo di presentazione.' }),
+      F('Forma della foto', 'foto_forma', 'select', { default: 'rotonda', i18n: D, options: [{ label: 'Rotonda', value: 'rotonda' }, { label: 'Rettangolare (verticale)', value: 'rettangolare' }] }),
+      F('Punto da tenere al centro: orizzontale (0 = sinistra, 100 = destra)', 'foto_x', 'number', { value_type: 'int', min: 0, max: 100, default: 50, i18n: D, hint: 'Serve quando la foto viene ritagliata: sposta il taglio verso il soggetto.' }),
+      F('Punto da tenere al centro: verticale (0 = alto, 100 = basso)', 'foto_y', 'number', { value_type: 'int', min: 0, max: 100, default: 50, i18n: D }),
       F('Descrizione della foto (accessibilità)', 'foto_alt', 'string', { i18n: T }),
       switchF('usa_html', 'Scrivi la presentazione in HTML'),
       testoF('testo', 'usa_html', 'Testo di presentazione'),
@@ -85,6 +88,8 @@ const TIPI = {
       F('Aspetto', 'stile', 'select', { default: 'cards', i18n: D,
         options: [{ label: 'Card (la più recente è piena di arancione)', value: 'cards' }, { label: 'Slider con le immagini di copertina', value: 'slider' }] }),
       F('Quanti articoli mostrare', 'quantita', 'number', { value_type: 'int', min: 1, max: 12, default: 3, i18n: D }),
+      F('Quali articoli', 'categorie', 'select', { default: 'tutte', i18n: D, options: [{ label: 'Tutti, di lavoro e Altro (mix)', value: 'tutte' }, { label: 'Solo articoli di lavoro', value: 'lavoro' }, { label: 'Solo Altro', value: 'altro' }] }),
+      F('In che ordine', 'ordine', 'select', { default: 'data', i18n: D, options: [{ label: 'I più recenti per data', value: 'data' }, { label: "Come ordinati nell'elenco Articoli", value: 'manuale' }] }),
       F('Formato delle immagini', 'formato_immagini', 'select', { default: '16-9', i18n: D, hint: 'Un formato più largo rende le immagini più basse.',
         options: [{ label: 'Panoramico 16:9 (consigliato)', value: '16-9' }, { label: 'Largo 3:2', value: '3-2' }, { label: 'Classico 4:3', value: '4-3' }, { label: 'Quadrato 1:1', value: '1-1' }] }),
       F('Come stanno nel riquadro', 'adattamento_immagini', 'select', { default: 'cover', i18n: D,
@@ -109,6 +114,19 @@ const TIPI = {
       { label: 'Passi', name: 'voci', widget: 'list', required: false, i18n: T, summary: '{{fields.testo}}',
         hint: "Per esempio un percorso o le esperienze di lavoro. Trascina per cambiare l'ordine: i numeri sono automatici.",
         fields: [F('Titolo del passo', 'testo', 'string'), F('Riga di dettaglio (facoltativa)', 'dettaglio', 'string'), F('Periodo o data (facoltativo)', 'periodo', 'string')] },
+    ],
+    label: () => [],
+  },
+  collage: {
+    nome: 'Foto in composizione',
+    contenuto: () => [
+      F('Titolo (facoltativo)', 'titolo', 'string', { i18n: T }),
+      F('Testo breve (facoltativo)', 'testo', 'text', { i18n: T }),
+      F('Dove sta la foto quadrata', 'lato_foto', 'select', { default: 'destra', i18n: D, hint: 'Scegli il lato in cui la foto quadrata copre in parte quella larga, così non nasconde il soggetto.',
+        options: [{ label: 'A destra', value: 'destra' }, { label: 'A sinistra', value: 'sinistra' }] }),
+      { label: 'Foto', name: 'voci', widget: 'list', required: false, i18n: T, summary: '{{fields.didascalia}}',
+        hint: 'Le foto si dispongono a coppie: la prima è larga, la seconda è quadrata e la copre in parte. Dalla terza in poi si ripete, specchiato.',
+        fields: [F('Foto', 'immagine', 'image'), F('Descrizione (accessibilità)', 'alt', 'string'), F('Didascalia (facoltativa)', 'didascalia', 'string'), F('Link (facoltativo)', 'link', 'string', { hint: LINK_HINT })] },
     ],
     label: () => [],
   },
@@ -146,7 +164,11 @@ const TIPI = {
   },
   elenco: {
     nome: 'Elenco ultimi articoli',
-    contenuto: () => [F('Quanti articoli mostrare', 'quantita', 'number', { value_type: 'int', min: 1, max: 30, default: 5, i18n: D })],
+    contenuto: () => [
+      F('Quanti articoli mostrare', 'quantita', 'number', { value_type: 'int', min: 1, max: 30, default: 5, i18n: D }),
+      F('Quali articoli', 'categorie', 'select', { default: 'tutte', i18n: D, options: [{ label: 'Tutti, di lavoro e Altro (mix)', value: 'tutte' }, { label: 'Solo articoli di lavoro', value: 'lavoro' }, { label: 'Solo Altro', value: 'altro' }] }),
+      F('In che ordine', 'ordine', 'select', { default: 'data', i18n: D, options: [{ label: 'I più recenti per data', value: 'data' }, { label: "Come ordinati nell'elenco Articoli", value: 'manuale' }] }),
+    ],
     label: () => [
       F('Titolo della sezione', 'titolo', 'string', { i18n: T }),
       F('Testo del link "vedi tutti"', 'vedi_tutti', 'string', { i18n: T }),
@@ -161,8 +183,10 @@ const articoli = {
   create: true, delete: true, duplicate: true, reorder: true, extension: 'md', slug: '{{slug}}',
   summary: '{{title}}', sortable_fields: ['date', 'title'], preview_path: 'articles/{{slug}}',
   i18n: T,
-  bulk_edit: { fields: ['title', 'date', 'draft'] },
+  bulk_edit: { fields: ['title', 'date', 'categoria', 'draft'] },
   view_filters: [
+    { label: 'Solo lavoro', field: 'categoria', pattern: 'lavoro' },
+    { label: 'Solo Altro', field: 'categoria', pattern: 'altro' },
     { label: 'Bozze', field: 'draft', pattern: true },
     { label: 'Pubblicati', field: 'draft', pattern: false },
     { label: 'Con immagine', field: 'image', pattern: '.+' },
@@ -187,6 +211,8 @@ const articoli = {
     ] },
     { name: 'pubblicazione', label: 'Etichette e pubblicazione', fields: [
       F('Etichette', 'tags', 'list', { default: [], i18n: T, hint: 'Parole chiave per filtrare gli articoli (es. scacchi, finanza).' }),
+      F('Categoria', 'categoria', 'select', { default: 'lavoro', i18n: D, hint: 'Lavoro compare in Articoli, Altro compare nella pagina Altro (progetti non legati al lavoro). Lo slider in home mescola entrambi per data.',
+        options: [{ label: 'Lavoro (work)', value: 'lavoro' }, { label: 'Altro (other)', value: 'altro' }] }),
       F('Bozza (non pubblicare)', 'draft', 'boolean', { default: false, i18n: D, hint: "Se attivo, l'articolo non compare sul sito." }),
       F("Posizione", 'order', 'number', { value_type: 'int', min: 1, i18n: D,
         hint: "Si imposta trascinando gli articoli nell'elenco (pulsante Riordina). L'ordine scelto è quello mostrato sul sito. Gli articoli senza posizione, per esempio i nuovi, compaiono in alto." }),
@@ -197,11 +223,13 @@ const articoli = {
 // ---------- struttura delle pagine (un elenco di pagine, ognuna con le sue sezioni)
 const struttura = {
   name: 'struttura', label: 'Struttura', label_singular: 'Pagina', file: 'src/data/struttura.json',
-  summary: '{{nome}}',
+  summary: '{{nome}}', identifier_field: 'nome',
   fields: [
     F('Nome della pagina', 'nome', 'string', { hint: 'Nome interno, visibile solo nel pannello. Titolo e voce di menu si scrivono in Testi › Label.' }),
     F('Indirizzo (id)', 'id', 'string', { hint: "Minuscole, numeri e trattini, per esempio progetti (diventa /progetti/). Se è vuoto si ricava dal nome. Non cambiarlo dopo aver scritto i contenuti e non modificare home, info e articoli." }),
     F('Mostra nel menu', 'nel_menu', 'boolean', { default: true }),
+    F('Elenco di articoli nella pagina', 'categoria_articoli', 'select', { default: 'nessuna', hint: "Per le pagine Articoli e Altro è già impostato. Qui puoi mostrare l'elenco con ricerca e filtri anche in un'altra pagina.",
+      options: [{ label: 'Nessun elenco', value: 'nessuna' }, { label: 'Articoli di lavoro', value: 'lavoro' }, { label: 'Altro', value: 'altro' }, { label: 'Tutti gli articoli', value: 'tutte' }] }),
     F('Mostra il titolo della pagina in alto', 'mostra_titolo', 'boolean', { default: true, hint: 'Disattivalo se la prima sezione ha già un suo titolo grande.' }),
     { label: 'Sezioni della pagina', name: 'sezioni', widget: 'list', required: false,
       summary: '{{fields.nome}} ({{fields.tipo}})',
@@ -223,7 +251,7 @@ const GENERALI = [
   ['cerca_placeholder', 'Elenco articoli - testo nel campo di ricerca'], ['filtro_tutti', 'Elenco articoli - filtro "tutti"'],
   ['nessun_risultato', 'Elenco articoli - nessun risultato di ricerca'], ['min_lettura', 'Articolo - "min di lettura"'],
   ['articolo_precedente', "Articolo - link all'articolo precedente"], ['articolo_successivo', "Articolo - link all'articolo successivo"],
-  ['cta_contatti', 'Pulsante in alto (contatto)'], ['menu_aria', 'Menu (descrizione per screen reader)'],
+  ['cta_contatti', 'Pulsante in alto (contatto)'], ['torna_altro', 'Link in fondo a un articolo di Altro'], ['categoria_altro', 'Etichetta "Altro" sulle card e negli elenchi'], ['menu_aria', 'Menu (descrizione per screen reader)'],
   ['non_trovata_titolo', 'Pagina non trovata - titolo'], ['non_trovata_testo', 'Pagina non trovata - testo'], ['torna_home', 'Pagina non trovata - link alla home'], ['contattami', 'Home - invito a contattarti'], ['social', 'Home - titolo dei link social'], ['leggi', 'Card articolo - testo "leggi"'],
   ['cambia_tema', 'Pulsante tema (accessibilità)'], ['slider_prev', 'Riquadri - freccia indietro (accessibilità)'], ['slider_next', 'Riquadri - freccia avanti (accessibilità)'],
 ];
@@ -234,9 +262,6 @@ function buildTesti(pages) {
   // Label
   const groups = [
     { name: 'generali', label: 'Generali', fields: pref('generali__', GENERALI.map(([n, l]) => F(l, n, 'string', { i18n: T }))) },
-    { name: 'pagine', label: 'Pagine e menu', fields: pages.flatMap((p) =>
-      pref(`pagine__${keyOf(p.id)}__`, [F('Voce di menu', 'menu', 'string', { i18n: T }), F('Titolo della pagina', 'titolo', 'string', { i18n: T }),
-        F('Descrizione per i motori di ricerca', 'descrizione', 'text', { i18n: T, hint: 'Una o due frasi: compaiono nei risultati di Google e nelle anteprime quando condividi la pagina.' })], `${p.nome} · `)) },
   ];
   const sezioniLabel = [];
   for (const p of pages) for (const s of p.sezioni) {
@@ -248,10 +273,14 @@ function buildTesti(pages) {
 
   // Contenuti, uno per pagina; ogni sezione è una scheda
   for (const p of pages) {
-    const field_groups = p.sezioni.map((s) => ({
+    const paginaGroup = { name: 'pagina', label: 'Pagina (titolo e menu)', fields: pref('pagina__', [
+      F('Voce di menu', 'menu', 'string', { i18n: T, hint: 'Il nome che compare nel menu in alto e in basso.' }),
+      F('Titolo della pagina', 'titolo', 'string', { i18n: T, hint: 'Il titolo grande in cima alla pagina. Se è vuoto usa la voce di menu.' }),
+      F('Descrizione per i motori di ricerca', 'descrizione', 'text', { i18n: T, hint: 'Una o due frasi: compaiono nei risultati di Google e nelle anteprime quando condividi la pagina.' }),
+    ]) };
+    const field_groups = [paginaGroup, ...p.sezioni.map((s) => ({
       name: keyOf(s.id), label: `${s.nome} (${TIPI[s.tipo].nome})`, fields: pref(`${keyOf(s.id)}__`, TIPI[s.tipo].contenuto()),
-    }));
-    if (!field_groups.length) continue;
+    }))];
     files.push({ label: `Contenuti · ${p.nome}`, name: `contenuti_${keyOf(p.id)}`, file: `src/data/pagine/${p.id}.{{locale}}.json`, i18n: T, field_groups });
   }
 
@@ -330,7 +359,6 @@ export function buildConfig(rawStruttura, siteUrl, cms = {}) {
     i18n: { structure: 'multiple_files', locales: ['en', 'it'], default_locale: 'en', omit_default_locale_from_file_path: true, initial_locales: 'all' },
     media_folder: 'public/images/uploads',
     public_folder: '/images/uploads',
-    locale: 'it',
     media_libraries: { all: { slugify_filename: true, max_file_size: 15728640,
       transformations: { raster_image: { format: 'webp', quality: 85, width: 1920, height: 1920 } } } },
     collections: [articoli, buildTesti(pages), struttura],
@@ -348,6 +376,11 @@ function main() {
     const header = '# Generato da scripts/gen-config.mjs a partire da src/data/struttura.json: non modificare a mano.\n';
     fs.mkdirSync(path.dirname(OUT), { recursive: true });
     fs.writeFileSync(OUT, header + JSON.stringify(cfg, null, 2) + '\n');
+    const pagine = normalizeStruttura(readJson('src/data/struttura.json', DEFAULT_STRUTTURA));
+    const stato = ['Stato del pannello (generato a ogni pubblicazione)', `Data: ${new Date().toISOString()}`, '',
+      ...pagine.map((p) => `${p.nome} (/${p.id}/): ${p.sezioni.map((s) => `${s.nome} [${s.tipo}]${s.visibile === false ? ' nascosta' : ''}`).join(', ') || 'nessuna sezione'}`),
+      '', 'Moduli in Testi: ' + cfg.collections[1].files.map((f) => f.label).join(', ')].join('\n');
+    fs.writeFileSync(path.join(path.dirname(OUT), 'stato.txt'), stato + '\n');
     console.log(`[gen-config] pannello generato (${cfg.collections[1].files.length} file in Testi)`);
   } catch (e) {
     console.warn('[gen-config] configurazione non aggiornata, resta quella precedente:', e.message);

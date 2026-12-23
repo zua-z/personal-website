@@ -2,7 +2,7 @@
 import Arrow from './Arrow.astro';
 import { getSite } from '../site.config';
 import { paths, LOCALE_TAG, type Lang } from '../lib/i18n';
-const { posts, lang = 'en' } = Astro.props as { posts: any[]; lang?: Lang };
+const { posts, lang = 'en', showCat = false } = Astro.props as { posts: any[]; lang?: Lang; showCat?: boolean };
 const { TEXTS } = getSite(lang);
 const fmt = new Intl.DateTimeFormat(LOCALE_TAG[lang], { month: 'short', year: 'numeric' });
 ---
@@ -20,7 +20,7 @@ const fmt = new Intl.DateTimeFormat(LOCALE_TAG[lang], { month: 'short', year: 'n
           {p.data.date ? <time datetime={p.data.date.toISOString()}>{fmt.format(p.data.date)}</time> : <span></span>}
           <span class="t">
             {p.data.title}
-            {p.data.tags.length > 0 && <span class="tags">{p.data.tags.join(', ')}</span>}
+            {(p.data.tags.length > 0 || (showCat && p.categoria === 'altro')) && <span class="tags">{[...(showCat && p.categoria === 'altro' ? [TEXTS.categoria_altro] : []), ...p.data.tags].join(', ')}</span>}
           </span>
           <span class="arrow" aria-hidden="true"><Arrow /></span>
         </a>
