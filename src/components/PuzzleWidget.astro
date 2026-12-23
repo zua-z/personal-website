@@ -50,7 +50,8 @@ const labels = { ...LABELS[lang], _lang: lang === 'it' ? 'it-IT' : 'en-GB' };
 </div>
 
 <style is:global>
-  .pz { position: fixed; right: max(1rem, env(safe-area-inset-right)); bottom: max(1rem, env(safe-area-inset-bottom)); z-index: 40; display: flex; flex-direction: column; align-items: flex-end; gap: 0.7rem; }
+  .pz { position: fixed; right: max(1rem, env(safe-area-inset-right)); bottom: max(1rem, env(safe-area-inset-bottom)); z-index: 40; display: flex; flex-direction: column; align-items: flex-end; gap: 0.7rem; pointer-events: none; }
+  .pz-fab, .pz[data-open] .pz-panel { pointer-events: auto; }
   .pz-fab {
     display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.4rem 1.1rem 0.4rem 0.6rem; cursor: pointer;
     background: var(--fill); color: var(--on-fill); border: 0; border-radius: 999px; font-family: var(--display); font-size: 0.82rem; font-weight: 600;
