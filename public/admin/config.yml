@@ -2,120 +2,449 @@ backend:
   name: github
   repo: zua-z/personal-website
   branch: main
-
 media_folder: public/images/uploads
 public_folder: /images/uploads
-
 locale: it
-
 collections:
-  - name: articoli
-    label: Articoli
-    label_singular: Articolo
-    folder: src/content/articoli
-    create: true
-    extension: md
-    slug: "{{slug}}"
-    summary: "{{title}} ({{date}})"
-    sortable_fields: ["date", "title"]
+- name: articoli
+  label: Articoli
+  label_singular: Articolo
+  folder: src/content/articoli
+  create: true
+  extension: md
+  slug: '{{slug}}'
+  summary: '{{title}} ({{date}})'
+  sortable_fields:
+  - date
+  - title
+  field_groups:
+  - name: contenuto
+    label: Contenuto
     fields:
-      - { label: Titolo, name: title, widget: string }
-      - { label: Data di pubblicazione, name: date, widget: datetime, format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false }
-      - { label: Riassunto breve, name: description, widget: text, required: false, hint: "Appare nell'elenco degli articoli." }
-      - { label: Bozza (non pubblicare), name: draft, widget: boolean, default: false, hint: "Se attivo, l'articolo non compare sul sito." }
-      - { label: Etichette, name: tags, widget: list, required: false, default: [], hint: "Parole chiave per filtrare gli articoli (es. scacchi, finanza)." }
-      - { label: Testo, name: body, widget: markdown, hint: "Puoi scrivere anche tag HTML nel testo. Per codice lungo (incorporamenti, widget) usa il campo \"Blocco HTML\" qui sotto." }
-      - { label: Blocco HTML in fondo all'articolo, name: html, widget: text, required: false, hint: "Codice HTML libero (iframe, video, tabelle...). Viene inserito dopo il testo, così com'è." }
-
-  - name: impostazioni
-    label: Impostazioni del sito
-    files:
-      - label: Testi e dati del sito
-        name: sito
-        file: src/data/sito.json
+    - label: Titolo
+      name: title
+      widget: string
+    - label: Data di pubblicazione
+      name: date
+      widget: datetime
+      format: YYYY-MM-DD
+      date_format: YYYY-MM-DD
+      time_format: false
+    - label: Riassunto breve
+      name: description
+      widget: text
+      required: false
+      hint: Appare nell'elenco degli articoli e sotto il titolo.
+    - label: Scrivi l'articolo in HTML
+      name: usa_html
+      widget: boolean
+      default: false
+      hint: 'Interruttore: attivo = usa il codice HTML; spento = usa il testo normale. Salvando, il contenuto dell''altra modalità viene eliminato.'
+    - label: Testo
+      name: body
+      widget: markdown
+      condition:
+        field: usa_html
+        eq: false
+      hint: Testo normale con formattazione. Puoi usare anche tag HTML qui dentro.
+    - label: Codice HTML
+      name: html
+      widget: text
+      required: false
+      condition:
+        field: usa_html
+        eq: true
+      hint: Incolla qui il codice HTML (iframe, video, tabelle, link...). Viene inserito così com'è.
+  - name: immagine
+    label: Immagine
+    fields:
+    - label: Immagine di copertina
+      name: image
+      widget: image
+      required: false
+      hint: Compare nel riquadro in home e, se vuoi, in cima all'articolo. Formato consigliato 4:3, sotto i 300 KB.
+    - label: Descrizione dell'immagine (accessibilità)
+      name: image_alt
+      widget: string
+      required: false
+    - label: Mostra l'immagine anche dentro l'articolo
+      name: image_in_article
+      widget: boolean
+      default: true
+  - name: pubblicazione
+    label: Etichette e pubblicazione
+    fields:
+    - label: Etichette
+      name: tags
+      widget: list
+      required: false
+      default: []
+      hint: Parole chiave per filtrare gli articoli (es. scacchi, finanza).
+    - label: Bozza (non pubblicare)
+      name: draft
+      widget: boolean
+      default: false
+      hint: Se attivo, l'articolo non compare sul sito.
+- name: sito
+  label: Sito e pagine
+  files:
+  - label: Home e impostazioni
+    name: sito
+    file: src/data/sito.json
+    field_groups:
+    - name: generale
+      label: Generale
+      fields:
+      - label: Nome del sito
+        name: titolo_sito
+        widget: string
+        hint: Compare nel titolo della scheda del browser e nel piè di pagina.
+      - label: Monogramma (in alto a sinistra)
+        name: monogramma
+        widget: string
+        hint: Due o tre lettere, per esempio le tue iniziali.
+      - label: Descrizione del sito
+        name: descrizione
+        widget: text
+        hint: Usata dai motori di ricerca.
+      - label: Testo nel piè di pagina
+        name: footer
+        widget: object
+        collapsed: false
         fields:
-          - { label: Nome del sito, name: titolo_sito, widget: string, hint: "Compare nel titolo della scheda del browser e nel piè di pagina." }
-          - { label: Monogramma (in alto a sinistra), name: monogramma, widget: string, hint: "Due o tre lettere, per esempio le tue iniziali." }
-          - { label: Descrizione del sito, name: descrizione, widget: text, hint: "Usata dai motori di ricerca." }
-          - label: Presentazione in home page
-            name: hero
-            widget: object
-            fields:
-              - { label: Nome, name: nome, widget: string }
-              - { label: Ruolo o mestiere, name: ruolo, widget: string }
-              - { label: Città, name: citta, widget: string }
-              - label: Testo di presentazione
-                name: bio
-                widget: list
-                hint: "Un elemento per ogni paragrafo."
-                field: { label: Paragrafo, name: paragrafo, widget: text }
-          - { label: Blocco HTML sotto la presentazione, name: html_home_alto, widget: text, required: false, hint: "Codice HTML libero, mostrato in home subito dopo la presentazione." }
-          - label: Slider a riquadri (home)
-            name: slider
-            widget: object
-            collapsed: true
-            summary: "{{fields.titolo}}"
-            fields:
-              - { label: Mostra lo slider, name: mostra, widget: boolean, default: true }
-              - { label: Titolo della sezione, name: titolo, widget: string, default: Aggiornamenti }
-              - { label: Riquadri visibili contemporaneamente (computer), name: visibili, widget: number, value_type: int, min: 1, max: 5, default: 3 }
-              - { label: Scorrimento automatico, name: autoplay, widget: boolean, default: false }
-              - { label: Secondi tra uno scorrimento e l'altro, name: intervallo, widget: number, value_type: int, min: 2, max: 30, default: 5 }
-              - label: Riquadri
-                name: elementi
-                widget: list
-                summary: "{{fields.titolo}}"
-                hint: "Trascina per cambiare l'ordine. Le immagini migliori sono in formato 4:3 e sotto i 300 KB."
-                fields:
-                  - { label: Titolo, name: titolo, widget: string }
-                  - { label: Sottotitolo, name: sottotitolo, widget: string, required: false }
-                  - { label: Immagine, name: immagine, widget: image, required: false }
-                  - { label: Descrizione dell'immagine (accessibilità), name: alt, widget: string, required: false }
-                  - { label: Link (facoltativo), name: link, widget: string, required: false, hint: "Indirizzo completo (https://...) oppure interno (es. /articoli/nome/)." }
-          - { label: Blocco HTML in fondo alla home, name: html_home_basso, widget: text, required: false, hint: "Codice HTML libero, mostrato in fondo alla home." }
-          - label: Contatti
-            name: contatti
-            widget: object
-            fields:
-              - { label: Email, name: email, widget: string, required: false }
-              - { label: Indirizzo LinkedIn (lascia vuoto per nasconderlo), name: linkedin, widget: string, required: false }
-          - label: Aspetto ed effetti
-            name: aspetto
-            widget: object
-            collapsed: true
-            fields:
-              - { label: Tema iniziale, name: tema_predefinito, widget: select, options: [{ label: Scuro, value: scuro }, { label: Chiaro, value: chiaro }, { label: Come il dispositivo, value: sistema }], default: scuro, hint: "Chi usa il pulsante del tema vede la propria scelta." }
-              - { label: Mostra il pulsante per cambiare tema, name: mostra_pulsante_tema, widget: boolean, default: true }
-              - { label: Cursore circolare personalizzato, name: cursore_personalizzato, widget: boolean, default: true }
-              - { label: Alone arancione che segue il mouse, name: alone_mouse, widget: boolean, default: true }
-          - label: Altre scritte del sito
-            name: testi
-            widget: object
-            collapsed: true
-            fields:
-              - { label: Menu - Info, name: menu_info, widget: string }
-              - { label: Menu - Articoli, name: menu_articoli, widget: string }
-              - { label: Menu - LinkedIn, name: menu_linkedin, widget: string }
-              - { label: Menu - Email, name: menu_email, widget: string }
-              - { label: Piè di pagina - Home, name: footer_home, widget: string }
-              - { label: Home - titolo della sezione articoli, name: home_titolo_articoli, widget: string }
-              - { label: Home - link "Vedi tutti", name: vedi_tutti, widget: string }
-              - { label: Titolo della pagina elenco articoli, name: titolo_pagina_articoli, widget: string }
-              - { label: Messaggio quando non ci sono articoli, name: nessun_articolo, widget: string }
-              - { label: Link in fondo all'articolo, name: torna_articoli, widget: string }
-              - { label: Elenco articoli - testo nel campo di ricerca, name: cerca_placeholder, widget: string, required: false }
-              - { label: Elenco articoli - filtro "tutti", name: filtro_tutti, widget: string, required: false }
-              - { label: Elenco articoli - nessun risultato di ricerca, name: nessun_risultato, widget: string, required: false }
-              - { label: Articolo - "min di lettura", name: min_lettura, widget: string, required: false }
-              - { label: Articolo - link all'articolo precedente, name: articolo_precedente, widget: string, required: false }
-              - { label: Articolo - link all'articolo successivo, name: articolo_successivo, widget: string, required: false }
-              - { label: Descrizione del pulsante tema (accessibilità), name: cambia_tema, widget: string, required: false }
-              - { label: Slider - freccia indietro (accessibilità), name: slider_prev, widget: string, required: false }
-              - { label: Slider - freccia avanti (accessibilità), name: slider_next, widget: string, required: false }
-      - label: Pagina Info
-        name: info
-        file: src/content/pagine/info.md
+        - label: Passa a HTML
+          name: usa_html
+          widget: boolean
+          default: false
+          hint: 'Interruttore: attivo = usa il codice HTML; spento = usa il testo normale. Salvando, il contenuto dell''altra modalità viene eliminato.'
+        - label: Testo normale
+          name: testo
+          widget: text
+          required: false
+          condition:
+            field: usa_html
+            eq: false
+          hint: Una riga vuota separa i paragrafi.
+        - label: Codice HTML
+          name: html
+          widget: text
+          required: false
+          condition:
+            field: usa_html
+            eq: true
+          hint: Incolla qui il codice HTML (iframe, video, tabelle, link...). Viene inserito così com'è.
+        hint: 'Facoltativo: una nota o un avviso sotto i link in fondo a ogni pagina.'
+    - name: home
+      label: Home
+      fields:
+      - label: Presentazione
+        name: hero
+        widget: object
         fields:
-          - { label: Titolo, name: title, widget: string }
-          - { label: Testo, name: body, widget: markdown, hint: "Puoi scrivere anche tag HTML nel testo." }
-          - { label: Blocco HTML in fondo alla pagina, name: html, widget: text, required: false, hint: "Codice HTML libero, mostrato dopo il testo." }
+        - label: Nome
+          name: nome
+          widget: string
+        - label: Ruolo o mestiere
+          name: ruolo
+          widget: string
+        - label: Città
+          name: citta
+          widget: string
+        - label: Scrivi la presentazione in HTML
+          name: bio_usa_html
+          widget: boolean
+          default: false
+          hint: 'Interruttore: attivo = usa il codice HTML; spento = usa il testo normale. Salvando, il contenuto dell''altra modalità viene eliminato.'
+        - label: Testo di presentazione
+          name: bio
+          widget: list
+          hint: Un elemento per ogni paragrafo.
+          condition:
+            field: bio_usa_html
+            eq: false
+          field:
+            label: Paragrafo
+            name: paragrafo
+            widget: text
+        - label: Codice HTML
+          name: bio_html
+          widget: text
+          required: false
+          condition:
+            field: bio_usa_html
+            eq: true
+          hint: Incolla qui il codice HTML (iframe, video, tabelle, link...). Viene inserito così com'è.
+      - label: Blocco sotto la presentazione
+        name: blocco_alto
+        widget: object
+        collapsed: true
+        fields:
+        - label: Passa a HTML
+          name: usa_html
+          widget: boolean
+          default: false
+          hint: 'Interruttore: attivo = usa il codice HTML; spento = usa il testo normale. Salvando, il contenuto dell''altra modalità viene eliminato.'
+        - label: Testo normale
+          name: testo
+          widget: text
+          required: false
+          condition:
+            field: usa_html
+            eq: false
+          hint: Una riga vuota separa i paragrafi.
+        - label: Codice HTML
+          name: html
+          widget: text
+          required: false
+          condition:
+            field: usa_html
+            eq: true
+          hint: Incolla qui il codice HTML (iframe, video, tabelle, link...). Viene inserito così com'è.
+        hint: 'Facoltativo: testo o HTML mostrato subito dopo la presentazione.'
+      - label: Riquadri con gli ultimi articoli
+        name: riquadri
+        widget: object
+        collapsed: false
+        hint: I riquadri mostrano in automatico gli ultimi articoli. L'immagine si imposta in ogni articolo, nella scheda Immagine.
+        fields:
+        - label: Mostra i riquadri
+          name: mostra
+          widget: boolean
+          default: true
+        - label: Titolo della sezione
+          name: titolo
+          widget: string
+          default: Ultimi articoli
+        - label: Quanti articoli mostrare
+          name: quantita
+          widget: number
+          value_type: int
+          min: 1
+          max: 12
+          default: 3
+        - label: Riquadri visibili contemporaneamente (computer)
+          name: visibili
+          widget: number
+          value_type: int
+          min: 1
+          max: 5
+          default: 3
+        - label: Scorrimento automatico
+          name: autoplay
+          widget: boolean
+          default: false
+        - label: Secondi tra uno scorrimento e l'altro
+          name: intervallo
+          widget: number
+          value_type: int
+          min: 2
+          max: 30
+          default: 5
+          condition:
+            field: autoplay
+            eq: true
+        - label: Mostra anche l'elenco testuale degli ultimi articoli
+          name: mostra_elenco
+          widget: boolean
+          default: false
+          hint: Sotto i riquadri, con titoli e date.
+      - label: Blocco in fondo alla home
+        name: blocco_basso
+        widget: object
+        collapsed: true
+        fields:
+        - label: Passa a HTML
+          name: usa_html
+          widget: boolean
+          default: false
+          hint: 'Interruttore: attivo = usa il codice HTML; spento = usa il testo normale. Salvando, il contenuto dell''altra modalità viene eliminato.'
+        - label: Testo normale
+          name: testo
+          widget: text
+          required: false
+          condition:
+            field: usa_html
+            eq: false
+          hint: Una riga vuota separa i paragrafi.
+        - label: Codice HTML
+          name: html
+          widget: text
+          required: false
+          condition:
+            field: usa_html
+            eq: true
+          hint: Incolla qui il codice HTML (iframe, video, tabelle, link...). Viene inserito così com'è.
+        hint: 'Facoltativo: testo o HTML mostrato in fondo alla home.'
+    - name: contatti
+      label: Contatti e link
+      fields:
+      - label: Contatti e link esterni
+        name: contatti
+        widget: object
+        fields:
+        - label: Email
+          name: email
+          widget: string
+          required: false
+          hint: Scrivi l'indirizzo (nome@dominio.it) oppure un link mailto:.
+        - label: Link LinkedIn (lascia vuoto per nasconderlo)
+          name: linkedin
+          widget: string
+          required: false
+          hint: Scrivi il link completo, per esempio https://www.linkedin.com/in/tuo-nome
+        - label: Altri link esterni (in fondo alla pagina)
+          name: altri_link
+          widget: list
+          required: false
+          summary: '{{fields.etichetta}}'
+          hint: Instagram, GitHub, WhatsApp... Il link viene usato esattamente come lo scrivi.
+          fields:
+          - label: Etichetta
+            name: etichetta
+            widget: string
+          - label: Link
+            name: url
+            widget: string
+            hint: Scrivi il link completo, per esempio https://www.linkedin.com/in/tuo-nome
+    - name: aspetto
+      label: Aspetto ed effetti
+      fields:
+      - label: Aspetto ed effetti
+        name: aspetto
+        widget: object
+        fields:
+        - label: Tema iniziale
+          name: tema_predefinito
+          widget: select
+          options:
+          - label: Scuro
+            value: scuro
+          - label: Chiaro
+            value: chiaro
+          - label: Come il dispositivo
+            value: sistema
+          default: scuro
+          hint: Chi usa il pulsante del tema vede la propria scelta.
+        - label: Mostra il pulsante per cambiare tema
+          name: mostra_pulsante_tema
+          widget: boolean
+          default: true
+        - label: Cursore circolare personalizzato
+          name: cursore_personalizzato
+          widget: boolean
+          default: true
+        - label: Alone arancione che segue il mouse
+          name: alone_mouse
+          widget: boolean
+          default: true
+    - name: scritte
+      label: Menu e scritte
+      fields:
+      - label: Scritte del sito
+        name: testi
+        widget: object
+        hint: Se lasci un campo vuoto, il sito usa il testo di default.
+        fields:
+        - label: Menu - Info
+          name: menu_info
+          widget: string
+          required: false
+        - label: Menu - Articoli
+          name: menu_articoli
+          widget: string
+          required: false
+        - label: Menu - LinkedIn
+          name: menu_linkedin
+          widget: string
+          required: false
+        - label: Menu - Email
+          name: menu_email
+          widget: string
+          required: false
+        - label: Piè di pagina - Home
+          name: footer_home
+          widget: string
+          required: false
+        - label: Home - titolo dell'elenco articoli
+          name: home_titolo_articoli
+          widget: string
+          required: false
+        - label: Link "Vedi tutti"
+          name: vedi_tutti
+          widget: string
+          required: false
+        - label: Titolo della pagina elenco articoli
+          name: titolo_pagina_articoli
+          widget: string
+          required: false
+        - label: Messaggio quando non ci sono articoli
+          name: nessun_articolo
+          widget: string
+          required: false
+        - label: Link in fondo all'articolo
+          name: torna_articoli
+          widget: string
+          required: false
+        - label: Elenco articoli - testo nel campo di ricerca
+          name: cerca_placeholder
+          widget: string
+          required: false
+        - label: Elenco articoli - filtro "tutti"
+          name: filtro_tutti
+          widget: string
+          required: false
+        - label: Elenco articoli - nessun risultato di ricerca
+          name: nessun_risultato
+          widget: string
+          required: false
+        - label: Articolo - "min di lettura"
+          name: min_lettura
+          widget: string
+          required: false
+        - label: Articolo - link all'articolo precedente
+          name: articolo_precedente
+          widget: string
+          required: false
+        - label: Articolo - link all'articolo successivo
+          name: articolo_successivo
+          widget: string
+          required: false
+        - label: Pulsante tema (accessibilità)
+          name: cambia_tema
+          widget: string
+          required: false
+        - label: Riquadri - freccia indietro (accessibilità)
+          name: slider_prev
+          widget: string
+          required: false
+        - label: Riquadri - freccia avanti (accessibilità)
+          name: slider_next
+          widget: string
+          required: false
+  - label: Pagina Info
+    name: info
+    file: src/content/pagine/info.md
+    fields:
+    - label: Titolo
+      name: title
+      widget: string
+    - label: Scrivi la pagina in HTML
+      name: usa_html
+      widget: boolean
+      default: false
+      hint: 'Interruttore: attivo = usa il codice HTML; spento = usa il testo normale. Salvando, il contenuto dell''altra modalità viene eliminato.'
+    - label: Testo
+      name: body
+      widget: markdown
+      condition:
+        field: usa_html
+        eq: false
+      hint: Testo normale con formattazione. Puoi usare anche tag HTML qui dentro.
+    - label: Codice HTML
+      name: html
+      widget: text
+      required: false
+      condition:
+        field: usa_html
+        eq: true
+      hint: Incolla qui il codice HTML (iframe, video, tabelle, link...). Viene inserito così com'è.

@@ -189,10 +189,16 @@ article time { color: var(--muted); font-size: 0.8rem; }
 
 /* Footer */
 .site-footer { border-top: 1px solid var(--rule-strong); position: relative; z-index: 1; }
-.site-footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; padding-top: 1.5rem; padding-bottom: 2.5rem; font-size: 0.75rem; color: var(--muted); }
-.site-footer nav { display: flex; gap: 1.25rem; }
-.site-footer nav a { color: var(--accent); }
-.site-footer nav a:hover { color: var(--ink); }
+.site-footer .wrap { display: grid; gap: 0.9rem; padding-top: 1.5rem; padding-bottom: 2.5rem; font-size: 0.75rem; color: var(--muted); }
+.foot-main { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+.foot-links { display: flex; flex-wrap: wrap; gap: 0.4rem 1.25rem; }
+.foot-links a:hover { color: var(--accent); }
+.foot-text:empty { display: none; }
+.foot-text .html-block, .foot-text .plain-block { margin: 0; }
+.foot-text p { margin: 0 0 0.4rem; color: var(--muted); }
+.foot-main nav { display: flex; gap: 1.25rem; }
+.foot-main nav a { color: var(--accent); }
+.foot-main nav a:hover { color: var(--ink); }
 
 /* Pulsante tema */
 .theme-toggle {
@@ -256,6 +262,18 @@ html[data-fx-cursor="1"] .cursor.hot { background: var(--accent-soft); }
 .card .info strong { font-size: 0.88rem; font-weight: 600; color: var(--ink); line-height: 1.3; transition: color 0.2s var(--ease); }
 .card .info span { font-size: 0.75rem; color: var(--muted); line-height: 1.4; }
 .card:hover .info strong, .card:focus-visible .info strong { color: var(--accent); }
+
+/* Blocchi di testo normale e HTML */
+.plain-block { margin: 2.5rem 0; }
+.plain-block p { margin: 0 0 0.9rem; color: var(--soft); white-space: pre-line; max-width: 38rem; }
+.bio-html { color: var(--soft); max-width: 38rem; animation: rise 0.8s var(--ease) both; animation-delay: calc(var(--i, 3) * 90ms + 80ms); }
+.bio-html p { margin: 0 0 1rem; }
+.bio-html a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 0.2em; }
+.cover { margin: 0 0 2rem; }
+.cover img { width: 100%; height: auto; display: block; border-radius: 10px; border: 1px solid var(--rule-strong); }
+.slider-nav { align-items: center; }
+.slider-nav .all { font-size: 0.75rem; color: var(--muted); margin-right: 0.6rem; }
+.slider-nav .all:hover { color: var(--accent); }
 
 /* Blocchi HTML liberi */
 .html-block { margin: 2.5rem 0; }

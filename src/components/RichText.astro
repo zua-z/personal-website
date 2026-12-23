@@ -1,0 +1,10 @@
+---
+// Mostra un blocco che può essere testo normale oppure HTML, a seconda dell'interruttore del pannello.
+const { block } = Astro.props;
+const html = block?.usa_html ? String(block.html ?? '') : '';
+const paragrafi = !block?.usa_html && block?.testo
+  ? String(block.testo).split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean)
+  : [];
+---
+{html.trim() !== '' && <div class="html-block" set:html={html} />}
+{paragrafi.length > 0 && <div class="plain-block">{paragrafi.map((p) => <p>{p}</p>)}</div>}

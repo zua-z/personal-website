@@ -1,7 +1,6 @@
 ---
 import { getEntry, render } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import HtmlBlock from '../components/HtmlBlock.astro';
 
 const pagina = await getEntry('pagine', 'info');
 const { Content } = await render(pagina);
@@ -9,7 +8,8 @@ const { Content } = await render(pagina);
 <Base title={pagina.data.title}>
   <article>
     <h1 style="--i:0">{pagina.data.title}</h1>
-    <div class="prose" style="--i:1"><Content /></div>
-    <HtmlBlock html={pagina.data.html} />
+    {pagina.data.usa_html
+      ? <div class="prose html-block" style="--i:1" set:html={pagina.data.html ?? ''} />
+      : <div class="prose" style="--i:1"><Content /></div>}
   </article>
 </Base>

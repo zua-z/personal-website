@@ -2,7 +2,9 @@
 import '@fontsource-variable/inter';
 import '../styles/global.css';
 import { ClientRouter } from 'astro:transitions';
-import { SITE_TITLE, SITE_MONOGRAM, SITE_DESCRIPTION, LINKS, TEXTS, ASPETTO } from '../site.config';
+import RichText from '../components/RichText.astro';
+import { normalizeUrl, isExternal } from '../lib/url';
+import { SITE_TITLE, SITE_MONOGRAM, SITE_DESCRIPTION, LINKS, TEXTS, ASPETTO, BLOCKS } from '../site.config';
 const { title, description = SITE_DESCRIPTION } = Astro.props;
 const pageTitle = title ? `${title} · ${SITE_TITLE}` : SITE_TITLE;
 const path = Astro.url.pathname;
@@ -52,8 +54,10 @@ const is = (p: string) => (p === '/' ? path === '/' : path.startsWith(p));
         <nav class="site-nav">
           <a href="/info/" aria-current={is('/info') ? 'page' : undefined}>{TEXTS.menu_info}</a>
           <a href="/articoli/" aria-current={is('/articoli') ? 'page' : undefined}>{TEXTS.menu_articoli}</a>
-          {LINKS.linkedin && <a href={LINKS.linkedin} rel="noopener">{TEXTS.menu_linkedin}</a>}
-          {LINKS.email && <a href={`mailto:${LINKS.email}`}>{TEXTS.menu_email}</a>}
+          {LINKS.linkedin && (
+            <a href={LINKS.linkedin} target={isExternal(LINKS.linkedin) ? '_blank' : undefined} rel="noopener noreferrer">{TEXTS.menu_linkedin}</a>
+          )}
+          {LINKS.email && <a href={normalizeUrl(LINKS.email)}>{TEXTS.menu_email}</a>}
           {ASPETTO.mostra_pulsante_tema && (
             <button type="button" class="theme-toggle" data-theme-toggle data-hover aria-label={TEXTS.cambia_tema} title={TEXTS.cambia_tema}>
               <svg class="sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
@@ -73,12 +77,22 @@ const is = (p: string) => (p === '/' ? path === '/' : path.startsWith(p));
     </main>
     <footer class="site-footer">
       <div class="wrap">
-        <span>© {SITE_TITLE} | {new Date().getFullYear()}</span>
-        <nav>
-          <a href="/">{TEXTS.footer_home}</a>
-          <a href="/info/">{TEXTS.menu_info}</a>
-          <a href="/articoli/">{TEXTS.menu_articoli}</a>
-        </nav>
+        <div class="foot-main">
+          <span>© {SITE_TITLE} | {new Date().getFullYear()}</span>
+          <nav>
+            <a href="/">{TEXTS.footer_home}</a>
+            <a href="/info/">{TEXTS.menu_info}</a>
+            <a href="/articoli/">{TEXTS.menu_articoli}</a>
+          </nav>
+        </div>
+        {LINKS.altri.length > 0 && (
+          <nav class="foot-links" aria-label="Link esterni">
+            {LINKS.altri.map((l) => (
+              <a href={l.url} target={isExternal(l.url) ? '_blank' : undefined} rel="noopener noreferrer">{l.etichetta || l.url}</a>
+            ))}
+          </nav>
+        )}
+        <div class="foot-text"><RichText block={BLOCKS.footer} /></div>
       </div>
     </footer>
   </body>
