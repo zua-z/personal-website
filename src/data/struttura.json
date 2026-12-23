@@ -1,33 +1,27 @@
 [
   {
-    "nome": "Home",
     "id": "home",
+    "nome": "Home",
     "nel_menu": false,
-    "categoria_articoli": "tutte",
-    "mostra_titolo": true,
     "sezioni": [
       {
-        "nome": "Presentazione",
         "id": "presentazione",
-        "visibile": true,
+        "nome": "Presentazione",
         "tipo": "presentazione"
       },
       {
-        "nome": "Testo sotto la presentazione",
         "id": "intro",
-        "visibile": true,
+        "nome": "Testo sotto la presentazione",
         "tipo": "testo"
       },
       {
-        "nome": "Riquadri ultimi articoli",
         "id": "riquadri",
-        "visibile": true,
+        "nome": "Riquadri ultimi articoli",
         "tipo": "riquadri"
       },
       {
-        "nome": "Testo in fondo",
         "id": "chiusura",
-        "visibile": true,
+        "nome": "Testo in fondo",
         "tipo": "testo"
       }
     ]
@@ -46,11 +40,6 @@
         "id": "esperienza",
         "nome": "Esperienza (mappa ad albero)",
         "tipo": "passi"
-      },
-      {
-        "id": "foto",
-        "nome": "Foto (fuori dal lavoro)",
-        "tipo": "collage"
       },
       {
         "id": "formazione",

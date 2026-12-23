@@ -1,11 +1,16 @@
 ---
+import Shots from './Shots.astro';
 import { renderMd } from '../../lib/pages';
 const { data } = Astro.props;
 const body = data.usa_html ? String(data.html ?? '') : renderMd(String(data.testo ?? ''));
+const haFoto = (Array.isArray(data.foto) ? data.foto : []).some((v: any) => v && v.immagine);
 ---
-{(data.titolo || body.trim()) && (
-  <section class="block" data-reveal>
-    {data.titolo && <h2 class="block-title big">{data.titolo}</h2>}
-    {body.trim() && <div class="html-block prose-lite" set:html={body} />}
+{(data.titolo || body.trim() || haFoto) && (
+  <section class={`block${haFoto ? ' testo-foto' : ''}`} data-reveal>
+    <div class="testo-col">
+      {data.titolo && <h2 class="block-title big">{data.titolo}</h2>}
+      {body.trim() && <div class="html-block prose-lite" set:html={body} />}
+    </div>
+    {haFoto && <Shots voci={data.foto} specchia={data.lato_foto === 'sinistra'} />}
   </section>
 )}

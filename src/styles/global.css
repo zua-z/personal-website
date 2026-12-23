@@ -1,4 +1,4 @@
-/* ===== Colori (la palette del sito: nero, grigi caldi neutri e un solo accento arancione) ===== */
+/* ===== Colori (la palette del sito: nero, grigi caldi neutri e un solo accento verde acqua) ===== */
 :root {
   --outer: #070707;      /* bordo attorno alla cornice */
   --bg: #0d0d0d;         /* pannello */
@@ -8,13 +8,13 @@
   --ink: #fafafa;
   --soft: #c2c2c2;
   --muted: #9a9a9a;
-  --accent: #ed742e;     /* testo e linee in arancione */
-  --fill: #ed742e;       /* campiture piene in arancione */
+  --accent: #03a5b3;     /* testo e linee nel colore d'accento */
+  --fill: #03a5b3;       /* campiture piene nel colore d'accento */
   --on-fill: #0d0d0d;
   --on-accent: #0d0d0d;
   --header-bg: rgba(13, 13, 13, 0.78);
-  --glow: rgba(237, 116, 46, 0.11);
-  --accent-soft: rgba(237, 116, 46, 0.18);
+  --glow: rgba(3, 165, 179, 0.12);
+  --accent-soft: rgba(3, 165, 179, 0.18);
   --display: "Sora Variable", "Inter Variable", system-ui, sans-serif;
   --sans: "Inter Variable", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -32,11 +32,11 @@ html[data-theme="light"] {
   --ink: #0d0d0d;
   --soft: #3d3d3d;
   --muted: #6b6b6b;
-  --accent: #b84a12;
+  --accent: #027a85;
   --on-accent: #ffffff;
   --header-bg: rgba(250, 250, 250, 0.82);
-  --glow: rgba(237, 116, 46, 0.14);
-  --accent-soft: rgba(184, 74, 18, 0.16);
+  --glow: rgba(3, 165, 179, 0.14);
+  --accent-soft: rgba(2, 122, 133, 0.16);
 }
 
 * { box-sizing: border-box; }
@@ -218,7 +218,7 @@ html[data-fx-cursor="1"] .cursor.hot { background: var(--accent-soft); }
 .prose-lite blockquote { margin: 1.2rem 0; padding-left: 1.1rem; border-left: 2px solid var(--accent); color: var(--muted); }
 .block-fig { margin: 3rem auto; }
 
-/* ===== Card degli ultimi articoli (la prima, la più recente, è piena d'arancione) ===== */
+/* ===== Card degli ultimi articoli (la prima, la più recente, è piena di colore) ===== */
 .cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
 .acard { display: flex; }
 .acard-link {
@@ -376,6 +376,11 @@ a.tile:hover img { transform: scale(1.05); }
 .tile-bar .arr { display: grid; place-items: center; width: 1.9rem; height: 1.9rem; border: 1.5px solid #fff; border-radius: 50%; transition: transform 0.35s var(--ease), background-color 0.25s var(--ease), color 0.25s var(--ease); }
 a.tile:hover .arr { background: var(--fill); border-color: var(--fill); color: var(--on-fill); transform: rotate(45deg); }
 
+/* ===== Testo con foto a fianco ===== */
+.testo-foto { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; }
+.testo-foto .testo-col .prose-lite { max-width: none; }
+.testo-foto .shots { padding-bottom: clamp(2rem, 5vw, 3.5rem); }
+
 /* ===== Foto in composizione ===== */
 .collage { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: start; }
 .collage-intro { position: sticky; top: 6rem; }
@@ -514,7 +519,7 @@ html[data-theme="light"] .theme-toggle .moon { display: block; }
 
 /* ===== Schermi piccoli ===== */
 @media (max-width: 62rem) {
-  .collage { grid-template-columns: 1fr; }
+  .collage, .testo-foto { grid-template-columns: 1fr; }
   .collage-intro { position: static; }
   .cards, .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .cta { grid-template-columns: 1fr; justify-items: start; }
@@ -558,8 +563,12 @@ html[data-theme="light"] .theme-toggle .moon { display: block; }
   .rows time { grid-column: 1 / -1; }
   .pager { grid-template-columns: 1fr; }
   .pager .next { grid-column: 1; text-align: left; }
-  .hero-bottom, .hero-bottom:not(:has(.portrait)) { grid-template-columns: 1fr; }
-  .portrait { width: 9rem; }
+  /* la foto sta a destra, accanto al luogo e al testo: non più isolata sulla sua riga */
+  .hero-bottom, .hero-bottom:not(:has(.portrait)) { display: block; margin-top: 1.4rem; }
+  .portrait, .portrait.is-round { float: right; width: 7rem; margin: 0.7rem 0.7rem 0.6rem 1.3rem; shape-outside: circle(50%); }
+  .portrait:not(.is-round) { shape-outside: none; width: 7rem; margin: 0.2rem 0 0.6rem 1.1rem; }
+  .hero-bio { max-width: none; }
+  .hero-social { clear: both; padding-top: 1.2rem; }
   .steps li { gap: 0.8rem; }
   .steps.is-stairs li { margin-left: calc((var(--n) - 1) * 1.2rem); }
   .steps .line { flex-basis: 1rem; }

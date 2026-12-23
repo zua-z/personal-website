@@ -4,8 +4,8 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "dev": "node scripts/gen-config.mjs && astro dev",
-    "build": "node scripts/gen-config.mjs && astro build",
+    "dev": "node scripts/gen-config.mjs || echo 'Pannello non aggiornato'; astro dev",
+    "build": "node scripts/gen-config.mjs || echo 'Pannello non aggiornato: resta la configurazione precedente'; astro build",
     "preview": "astro preview"
   },
   "dependencies": {

@@ -52,6 +52,7 @@ export function normalizeStruttura(raw) {
       sezioni.push({ id: sid, nome: s.nome || sid, tipo: s.tipo, visibile: !(s.visibile === false || s.visibile === 'false') });
     }
     pages.push({ id, nome: p.nome || id, nel_menu: id !== 'home' && (p.nel_menu === true || p.nel_menu === 'true'), mostra_titolo: !(p.mostra_titolo === false || p.mostra_titolo === 'false'),
+      mostra_ricerca: p.mostra_ricerca === true || p.mostra_ricerca === 'true',
       categoria_articoli: CATEGORIE_ELENCO.includes(p.categoria_articoli) ? p.categoria_articoli : id === 'articoli' ? 'lavoro' : id === 'other' ? 'altro' : 'nessuna', sezioni });
   }
   return pages.length ? pages : DEFAULT_STRUTTURA;

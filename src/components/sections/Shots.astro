@@ -1,0 +1,26 @@
+---
+// Foto a coppie: la prima larga, la seconda quadrata che la copre in parte. Dalla terza in poi si ripete, specchiato.
+import { normalizeUrl, isExternal } from '../../lib/url';
+const { voci = [], specchia = false } = Astro.props;
+const foto = (Array.isArray(voci) ? voci : []).filter((v: any) => v && v.immagine);
+const coppie: any[][] = [];
+for (let i = 0; i < foto.length; i += 2) coppie.push(foto.slice(i, i + 2));
+---
+{foto.length > 0 && (
+  <div class="collage-shots">
+    {coppie.map((coppia, p) => (
+      <div class={`shots${(p % 2 === 1) !== specchia ? ' is-mirror' : ''}${coppia.length === 1 ? ' is-single' : ''}`}>
+        {coppia.map((v: any, i: number) => {
+          const href = normalizeUrl(v.link);
+          const Tag = href ? 'a' : 'figure';
+          return (
+            <Tag class={`shot ${i === 0 ? 'shot-wide' : 'shot-square'}`} href={href || undefined} target={href && isExternal(href) ? '_blank' : undefined} rel={href ? 'noopener noreferrer' : undefined} data-hover={href ? '' : undefined}>
+              <img src={v.immagine} alt={v.alt ?? ''} loading="lazy" decoding="async" />
+              {v.didascalia && <span class="shot-cap">{v.didascalia}</span>}
+            </Tag>
+          );
+        })}
+      </div>
+    ))}
+  </div>
+)}

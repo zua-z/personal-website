@@ -44,7 +44,7 @@ const TIPI = {
     nome: 'Presentazione',
     contenuto: () => [
       F('Nome', 'nome', 'string', { i18n: D }),
-      F('Ruolo o mestiere', 'ruolo', 'string', { i18n: T, hint: 'Compare sotto il nome, in arancione e più piccolo.' }),
+      F('Ruolo o mestiere', 'ruolo', 'string', { i18n: T, hint: 'Compare sotto il nome, nel colore di accento e più piccolo.' }),
       F('Dimensione del nome', 'dimensione', 'select', { default: 'medio', i18n: D,
         options: [{ label: 'Piccolo', value: 'piccolo' }, { label: 'Medio (consigliato)', value: 'medio' }, { label: 'Grande', value: 'grande' }] }),
       F('Città', 'citta', 'string', { i18n: T }),
@@ -66,6 +66,11 @@ const TIPI = {
       switchF(),
       testoF('testo', 'usa_html', 'Testo', BODY_HINT),
       htmlF(),
+      F('Dove sta la foto quadrata (se ci sono foto)', 'lato_foto', 'select', { default: 'destra', i18n: D, hint: 'Scegli il lato in cui la foto quadrata copre in parte quella larga, così non nasconde il soggetto.',
+        options: [{ label: 'A destra', value: 'destra' }, { label: 'A sinistra', value: 'sinistra' }] }),
+      { label: 'Foto accanto al testo (facoltative)', name: 'foto', widget: 'list', required: false, i18n: T, summary: '{{fields.didascalia}}',
+        hint: 'Le foto stanno a fianco del testo, a coppie: la prima è larga, la seconda è quadrata e la copre in parte. Aggiungile e riordinale in inglese, poi in italiano usa "Copy from English".',
+        fields: [F('Foto', 'immagine', 'image', { i18n: D }), F('Descrizione (accessibilità)', 'alt', 'string', { i18n: T }), F('Didascalia (facoltativa)', 'didascalia', 'string', { i18n: T }), F('Link (facoltativo)', 'link', 'string', { i18n: D, hint: LINK_HINT })] },
     ],
     label: () => [],
   },
@@ -86,7 +91,7 @@ const TIPI = {
     nome: 'Riquadri ultimi articoli',
     contenuto: () => [
       F('Aspetto', 'stile', 'select', { default: 'cards', i18n: D,
-        options: [{ label: 'Card (la più recente è piena di arancione)', value: 'cards' }, { label: 'Slider con le immagini di copertina', value: 'slider' }] }),
+        options: [{ label: 'Card (la più recente è piena di colore)', value: 'cards' }, { label: 'Slider con le immagini di copertina', value: 'slider' }] }),
       F('Quanti articoli mostrare', 'quantita', 'number', { value_type: 'int', min: 1, max: 12, default: 3, i18n: D }),
       F('Quali articoli', 'categorie', 'select', { default: 'tutte', i18n: D, options: [{ label: 'Tutti, di lavoro e Altro (mix)', value: 'tutte' }, { label: 'Solo articoli di lavoro', value: 'lavoro' }, { label: 'Solo Altro', value: 'altro' }] }),
       F('In che ordine', 'ordine', 'select', { default: 'data', i18n: D, options: [{ label: 'I più recenti per data', value: 'data' }, { label: "Come ordinati nell'elenco Articoli", value: 'manuale' }] }),
@@ -146,7 +151,7 @@ const TIPI = {
   cta: {
     nome: 'Invito finale',
     contenuto: () => [
-      F('Frase', 'testo', 'markdown', { i18n: T, hint: 'Metti tra **doppi asterischi** le parole da colorare in arancione.' }),
+      F('Frase', 'testo', 'markdown', { i18n: T, hint: 'Metti tra **doppi asterischi** le parole da colorare nel colore di accento.' }),
       F('Testo del pulsante (facoltativo)', 'bottone_testo', 'string', { i18n: T, hint: "Se vuoto usa il testo di default di Label." }),
       F('Link del pulsante (facoltativo)', 'bottone_link', 'string', { i18n: D, hint: 'Se vuoto usa la tua email. ' + LINK_HINT }),
     ],
@@ -232,6 +237,7 @@ const struttura = {
     F('Mostra nel menu', 'nel_menu', 'boolean', { default: true }),
     F('Elenco di articoli nella pagina', 'categoria_articoli', 'select', { default: 'nessuna', hint: "Per le pagine Articoli e Altro è già impostato. Qui puoi mostrare l'elenco con ricerca e filtri anche in un'altra pagina.",
       options: [{ label: 'Nessun elenco', value: 'nessuna' }, { label: 'Articoli di lavoro', value: 'lavoro' }, { label: 'Altro', value: 'altro' }, { label: 'Tutti gli articoli', value: 'tutte' }] }),
+    F("Barra di ricerca nell'elenco articoli", 'mostra_ricerca', 'boolean', { default: false, hint: "Mostra la barra \"Cerca\" sopra l'elenco. I filtri per etichetta compaiono comunque se gli articoli hanno etichette." }),
     F('Mostra il titolo della pagina in alto', 'mostra_titolo', 'boolean', { default: true, hint: 'Disattivalo se la prima sezione ha già un suo titolo grande.' }),
     { label: 'Sezioni della pagina', name: 'sezioni', widget: 'list', required: false,
       summary: '{{fields.nome}} ({{fields.tipo}})',
@@ -309,8 +315,8 @@ function buildTesti(pages) {
         options: [{ label: 'Scuro', value: 'scuro' }, { label: 'Chiaro', value: 'chiaro' }, { label: 'Come il dispositivo', value: 'sistema' }] }),
       F('Mostra il pulsante per cambiare tema', 'mostra_pulsante_tema', 'boolean', { default: true, i18n: D }),
       F('Cursore circolare personalizzato', 'cursore_personalizzato', 'boolean', { default: true, i18n: D }),
-      F('Alone arancione che segue il mouse', 'alone_mouse', 'boolean', { default: true, i18n: D }),
-      F("Colore dell'accento", 'colore_accento', 'color', { i18n: D, hint: "Lascia vuoto per l'arancione originale. Scegli un colore vivace: sul tema chiaro viene scurito in automatico per restare leggibile." }),
+      F('Alone colorato che segue il mouse', 'alone_mouse', 'boolean', { default: true, i18n: D }),
+      F("Colore dell'accento", 'colore_accento', 'color', { i18n: D, hint: "Lascia vuoto per il colore predefinito (verde acqua #03a5b3). Scegli un colore vivace: sul tema chiaro viene scurito in automatico per restare leggibile." }),
     ]) },
   ] });
 

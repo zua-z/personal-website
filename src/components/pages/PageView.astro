@@ -58,9 +58,9 @@ const tags = [...new Set(articoli.flatMap((a) => a.data.tags))].sort((a, b) => a
 
   {page && listing && (
     <div data-filter-root>
-      {articoli.length > 0 && (
+      {articoli.length > 0 && (page.mostra_ricerca || tags.length > 0) && (
         <div class="filters" style="--i:1">
-          <input type="search" placeholder={TEXTS.cerca_placeholder} aria-label={TEXTS.cerca_placeholder} autocomplete="off" />
+          {page.mostra_ricerca && <input type="search" placeholder={TEXTS.cerca_placeholder} aria-label={TEXTS.cerca_placeholder} autocomplete="off" />}
           {tags.length > 0 && (
             <div class="chips" role="group">
               <button type="button" class="chip" data-chip="" aria-pressed="true">{TEXTS.filtro_tutti}</button>

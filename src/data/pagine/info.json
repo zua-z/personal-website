@@ -1,8 +1,4 @@
 {
-  "pagina__menu": "",
-  "pagina__titolo": "",
-  "pagina__descrizione": "",
-  "testo__titolo": "",
   "testo__usa_html": false,
   "testo__testo": "I'm a business analyst based in Milan. Since September 2025 I work at Warner Bros. Discovery, after two years as a business analyst at Impresoft Univerce. My path started in the luxury and fashion world, with an internship in operations planning. I studied Public Management at the Università degli Studi di Milano and completed an International Master in Luxury Management at Sole 24 Ore Business School.",
   "esperienza__titolo": "Experience",
@@ -25,81 +21,65 @@
       "periodo": "May 2023 – Oct 2023, Milan"
     }
   ],
-  "foto__titolo": "Out of Office",
-  "foto__testo": "",
-  "foto__lato_foto": "sinistra",
-  "foto__voci": [
-    {
-      "immagine": "/images/uploads/tramonto.webp",
-      "alt": "",
-      "didascalia": "",
-      "link": ""
-    },
-    {
-      "immagine": "/images/uploads/scacchi.webp",
-      "alt": "",
-      "didascalia": "",
-      "link": ""
-    }
-  ],
   "formazione__titolo": "Education",
-  "formazione__testo": "",
-  "formazione__bottone_testo": "",
-  "formazione__bottone_link": "",
   "formazione__voci": [
     {
       "etichetta": "Nov 2022 – Nov 2023",
       "titolo": "International Master in Luxury Management",
-      "dettaglio": "Sole 24 Ore Business School. Merit scholarship.",
-      "link": ""
+      "dettaglio": "Sole 24 Ore Business School. Merit scholarship."
     },
     {
       "etichetta": "Sep 2018 – Oct 2021",
       "titolo": "Bachelor's degree in Public Management",
-      "dettaglio": "Università degli Studi di Milano. Grade 109/110. Thesis: Leadership and organizational changes in times of crisis.",
-      "link": ""
+      "dettaglio": "Università degli Studi di Milano. Grade 109/110. Thesis: Leadership and organizational changes in times of crisis."
     }
   ],
   "certificazioni__titolo": "Licenses and certifications",
-  "certificazioni__testo": "",
   "certificazioni__bottone_testo": "View my LinkedIn profile",
   "certificazioni__bottone_link": "https://www.linkedin.com/in/enrico-zuanazzi",
   "certificazioni__voci": [
     {
       "etichetta": "Mar 2025",
       "titolo": "Solution Planning Fundamentals",
-      "dettaglio": "Shopify",
-      "link": ""
+      "dettaglio": "Shopify"
     },
     {
       "etichetta": "Jan 2025",
       "titolo": "AWS Certified Cloud Practitioner",
-      "dettaglio": "Amazon Web Services (AWS), valid until Jan 2028",
-      "link": ""
+      "dettaglio": "Amazon Web Services (AWS), valid until Jan 2028"
     },
     {
       "etichetta": "Oct 2024",
       "titolo": "SQL - MySQL for Data Analytics and Business Intelligence",
-      "dettaglio": "365 Careers",
-      "link": ""
+      "dettaglio": "365 Careers"
     },
     {
       "etichetta": "May 2023",
       "titolo": "Management of Fashion and Luxury Companies",
-      "dettaglio": "Coursera",
-      "link": ""
+      "dettaglio": "Coursera"
     },
     {
       "etichetta": "Jan 2023",
       "titolo": "Excel Advance Course",
-      "dettaglio": "Sole 24 Ore Business School",
-      "link": ""
+      "dettaglio": "Sole 24 Ore Business School"
     },
     {
       "etichetta": "Jun 2022",
       "titolo": "IELTS 7.0",
-      "dettaglio": "British Council, valid until Jun 2024",
-      "link": ""
+      "dettaglio": "British Council, valid until Jun 2024"
     }
-  ]
+  ],
+  "testo__foto": [
+    {
+      "immagine": "/images/uploads/tramonto.webp",
+      "alt": "Silhouette of a man in a cap holding up a phone against a sunset over the sea",
+      "didascalia": "Golden hour"
+    },
+    {
+      "immagine": "/images/uploads/scacchi.webp",
+      "alt": "Two people playing a chess game at a table in a café",
+      "didascalia": "Over the board"
+    }
+  ],
+  "testo__lato_foto": "sinistra"
 }

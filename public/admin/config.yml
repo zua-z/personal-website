@@ -560,7 +560,7 @@
                   "widget": "string",
                   "required": false,
                   "i18n": true,
-                  "hint": "Compare sotto il nome, in arancione e più piccolo."
+                  "hint": "Compare sotto il nome, nel colore di accento e più piccolo."
                 },
                 {
                   "label": "Dimensione del nome",
@@ -724,6 +724,65 @@
                   },
                   "i18n": true,
                   "hint": "Incolla qui il codice HTML (iframe, video, tabelle, link...). Viene inserito così com'è."
+                },
+                {
+                  "label": "Dove sta la foto quadrata (se ci sono foto)",
+                  "name": "intro__lato_foto",
+                  "widget": "select",
+                  "required": false,
+                  "default": "destra",
+                  "i18n": "duplicate",
+                  "hint": "Scegli il lato in cui la foto quadrata copre in parte quella larga, così non nasconde il soggetto.",
+                  "options": [
+                    {
+                      "label": "A destra",
+                      "value": "destra"
+                    },
+                    {
+                      "label": "A sinistra",
+                      "value": "sinistra"
+                    }
+                  ]
+                },
+                {
+                  "label": "Foto accanto al testo (facoltative)",
+                  "name": "intro__foto",
+                  "widget": "list",
+                  "required": false,
+                  "i18n": true,
+                  "summary": "{{fields.didascalia}}",
+                  "hint": "Le foto stanno a fianco del testo, a coppie: la prima è larga, la seconda è quadrata e la copre in parte. Aggiungile e riordinale in inglese, poi in italiano usa \"Copy from English\".",
+                  "fields": [
+                    {
+                      "label": "Foto",
+                      "name": "immagine",
+                      "widget": "image",
+                      "required": false,
+                      "i18n": "duplicate"
+                    },
+                    {
+                      "label": "Descrizione (accessibilità)",
+                      "name": "alt",
+                      "widget": "string",
+                      "required": false,
+                      "i18n": true
+                    },
+                    {
+                      "label": "Didascalia (facoltativa)",
+                      "name": "didascalia",
+                      "widget": "string",
+                      "required": false,
+                      "i18n": true
+                    },
+                    {
+                      "label": "Link (facoltativo)",
+                      "name": "link",
+                      "widget": "string",
+                      "required": false,
+                      "i18n": "duplicate",
+                      "hint": "Scrivi il link completo, per esempio https://www.linkedin.com/in/tuo-nome"
+                    }
+                  ]
                 }
               ]
             },
@@ -740,7 +799,7 @@
                   "i18n": "duplicate",
                   "options": [
                     {
-                      "label": "Card (la più recente è piena di arancione)",
+                      "label": "Card (la più recente è piena di colore)",
                       "value": "cards"
                     },
                     {
@@ -929,6 +988,65 @@
                   },
                   "i18n": true,
                   "hint": "Incolla qui il codice HTML (iframe, video, tabelle, link...). Viene inserito così com'è."
+                },
+                {
+                  "label": "Dove sta la foto quadrata (se ci sono foto)",
+                  "name": "chiusura__lato_foto",
+                  "widget": "select",
+                  "required": false,
+                  "default": "destra",
+                  "i18n": "duplicate",
+                  "hint": "Scegli il lato in cui la foto quadrata copre in parte quella larga, così non nasconde il soggetto.",
+                  "options": [
+                    {
+                      "label": "A destra",
+                      "value": "destra"
+                    },
+                    {
+                      "label": "A sinistra",
+                      "value": "sinistra"
+                    }
+                  ]
+                },
+                {
+                  "label": "Foto accanto al testo (facoltative)",
+                  "name": "chiusura__foto",
+                  "widget": "list",
+                  "required": false,
+                  "i18n": true,
+                  "summary": "{{fields.didascalia}}",
+                  "hint": "Le foto stanno a fianco del testo, a coppie: la prima è larga, la seconda è quadrata e la copre in parte. Aggiungile e riordinale in inglese, poi in italiano usa \"Copy from English\".",
+                  "fields": [
+                    {
+                      "label": "Foto",
+                      "name": "immagine",
+                      "widget": "image",
+                      "required": false,
+                      "i18n": "duplicate"
+                    },
+                    {
+                      "label": "Descrizione (accessibilità)",
+                      "name": "alt",
+                      "widget": "string",
+                      "required": false,
+                      "i18n": true
+                    },
+                    {
+                      "label": "Didascalia (facoltativa)",
+                      "name": "didascalia",
+                      "widget": "string",
+                      "required": false,
+                      "i18n": true
+                    },
+                    {
+                      "label": "Link (facoltativo)",
+                      "name": "link",
+                      "widget": "string",
+                      "required": false,
+                      "i18n": "duplicate",
+                      "hint": "Scrivi il link completo, per esempio https://www.linkedin.com/in/tuo-nome"
+                    }
+                  ]
                 }
               ]
             }
@@ -1013,6 +1131,65 @@
                   },
                   "i18n": true,
                   "hint": "Incolla qui il codice HTML (iframe, video, tabelle, link...). Viene inserito così com'è."
+                },
+                {
+                  "label": "Dove sta la foto quadrata (se ci sono foto)",
+                  "name": "testo__lato_foto",
+                  "widget": "select",
+                  "required": false,
+                  "default": "destra",
+                  "i18n": "duplicate",
+                  "hint": "Scegli il lato in cui la foto quadrata copre in parte quella larga, così non nasconde il soggetto.",
+                  "options": [
+                    {
+                      "label": "A destra",
+                      "value": "destra"
+                    },
+                    {
+                      "label": "A sinistra",
+                      "value": "sinistra"
+                    }
+                  ]
+                },
+                {
+                  "label": "Foto accanto al testo (facoltative)",
+                  "name": "testo__foto",
+                  "widget": "list",
+                  "required": false,
+                  "i18n": true,
+                  "summary": "{{fields.didascalia}}",
+                  "hint": "Le foto stanno a fianco del testo, a coppie: la prima è larga, la seconda è quadrata e la copre in parte. Aggiungile e riordinale in inglese, poi in italiano usa \"Copy from English\".",
+                  "fields": [
+                    {
+                      "label": "Foto",
+                      "name": "immagine",
+                      "widget": "image",
+                      "required": false,
+                      "i18n": "duplicate"
+                    },
+                    {
+                      "label": "Descrizione (accessibilità)",
+                      "name": "alt",
+                      "widget": "string",
+                      "required": false,
+                      "i18n": true
+                    },
+                    {
+                      "label": "Didascalia (facoltativa)",
+                      "name": "didascalia",
+                      "widget": "string",
+                      "required": false,
+                      "i18n": true
+                    },
+                    {
+                      "label": "Link (facoltativo)",
+                      "name": "link",
+                      "widget": "string",
+                      "required": false,
+                      "i18n": "duplicate",
+                      "hint": "Scrivi il link completo, per esempio https://www.linkedin.com/in/tuo-nome"
+                    }
+                  ]
                 }
               ]
             },
@@ -1092,85 +1269,6 @@
                       "widget": "string",
                       "required": false,
                       "i18n": true
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "name": "foto",
-              "label": "Foto (fuori dal lavoro) (Foto in composizione)",
-              "fields": [
-                {
-                  "label": "Titolo (facoltativo)",
-                  "name": "foto__titolo",
-                  "widget": "string",
-                  "required": false,
-                  "i18n": true
-                },
-                {
-                  "label": "Testo breve (facoltativo)",
-                  "name": "foto__testo",
-                  "widget": "text",
-                  "required": false,
-                  "i18n": true
-                },
-                {
-                  "label": "Dove sta la foto quadrata",
-                  "name": "foto__lato_foto",
-                  "widget": "select",
-                  "required": false,
-                  "default": "destra",
-                  "i18n": "duplicate",
-                  "hint": "Scegli il lato in cui la foto quadrata copre in parte quella larga, così non nasconde il soggetto.",
-                  "options": [
-                    {
-                      "label": "A destra",
-                      "value": "destra"
-                    },
-                    {
-                      "label": "A sinistra",
-                      "value": "sinistra"
-                    }
-                  ]
-                },
-                {
-                  "label": "Foto",
-                  "name": "foto__voci",
-                  "widget": "list",
-                  "required": false,
-                  "i18n": true,
-                  "summary": "{{fields.didascalia}}",
-                  "hint": "Le foto si dispongono a coppie: la prima è larga, la seconda è quadrata e la copre in parte. Dalla terza in poi si ripete, specchiato.",
-                  "fields": [
-                    {
-                      "label": "Foto",
-                      "name": "immagine",
-                      "widget": "image",
-                      "required": false,
-                      "i18n": "duplicate"
-                    },
-                    {
-                      "label": "Descrizione (accessibilità)",
-                      "name": "alt",
-                      "widget": "string",
-                      "required": false,
-                      "i18n": true
-                    },
-                    {
-                      "label": "Didascalia (facoltativa)",
-                      "name": "didascalia",
-                      "widget": "string",
-                      "required": false,
-                      "i18n": true
-                    },
-                    {
-                      "label": "Link (facoltativo)",
-                      "name": "link",
-                      "widget": "string",
-                      "required": false,
-                      "i18n": "duplicate",
-                      "hint": "Scrivi il link completo, per esempio https://www.linkedin.com/in/tuo-nome"
                     }
                   ]
                 }
@@ -1588,7 +1686,7 @@
                   "i18n": "duplicate"
                 },
                 {
-                  "label": "Alone arancione che segue il mouse",
+                  "label": "Alone colorato che segue il mouse",
                   "name": "aspetto__alone_mouse",
                   "widget": "boolean",
                   "required": false,
@@ -1601,7 +1699,7 @@
                   "widget": "color",
                   "required": false,
                   "i18n": "duplicate",
-                  "hint": "Lascia vuoto per l'arancione originale. Scegli un colore vivace: sul tema chiaro viene scurito in automatico per restare leggibile."
+                  "hint": "Lascia vuoto per il colore predefinito (verde acqua #03a5b3). Scegli un colore vivace: sul tema chiaro viene scurito in automatico per restare leggibile."
                 }
               ]
             }
@@ -1663,6 +1761,14 @@
               "value": "tutte"
             }
           ]
+        },
+        {
+          "label": "Barra di ricerca nell'elenco articoli",
+          "name": "mostra_ricerca",
+          "widget": "boolean",
+          "required": false,
+          "default": false,
+          "hint": "Mostra la barra \"Cerca\" sopra l'elenco. I filtri per etichetta compaiono comunque se gli articoli hanno etichette."
         },
         {
           "label": "Mostra il titolo della pagina in alto",
