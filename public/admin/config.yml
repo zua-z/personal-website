@@ -2,21 +2,57 @@ backend:
   name: github
   repo: zua-z/personal-website
   branch: main
+site_url: https://personal-website.zuanazzienrico.workers.dev
+display_url: https://personal-website.zuanazzienrico.workers.dev
 media_folder: public/images/uploads
 public_folder: /images/uploads
 locale: it
+media_libraries:
+  all:
+    slugify_filename: true
+    max_file_size: 15728640
+    transformations:
+      raster_image:
+        format: webp
+        quality: 85
+        width: 1920
+        height: 1920
 collections:
 - name: articoli
   label: Articoli
   label_singular: Articolo
   folder: src/content/articoli
   create: true
+  delete: true
+  duplicate: true
   extension: md
   slug: '{{slug}}'
   summary: '{{title}} ({{date}})'
   sortable_fields:
   - date
   - title
+  preview_path: articoli/{{slug}}
+  bulk_edit:
+    fields:
+    - title
+    - date
+    - draft
+  view_filters:
+  - label: Bozze
+    field: draft
+    pattern: true
+  - label: Pubblicati
+    field: draft
+    pattern: false
+  - label: Con immagine
+    field: image
+    pattern: .+
+  view_groups:
+  - label: Anno
+    field: date
+    pattern: \d{4}
+  - label: Bozze
+    field: draft
   field_groups:
   - name: contenuto
     label: Contenuto
@@ -46,7 +82,7 @@ collections:
       condition:
         field: usa_html
         eq: false
-      hint: Testo normale con formattazione. Puoi usare anche tag HTML qui dentro.
+      hint: 'Barra degli strumenti: grassetto, elenchi, link, tabelle, codice. Con il pulsante "Immagine con misura" scegli larghezza, posizione e didascalia. Puoi scrivere anche tag HTML.'
     - label: Codice HTML
       name: html
       widget: text
@@ -62,7 +98,17 @@ collections:
       name: image
       widget: image
       required: false
-      hint: Compare nel riquadro in home e, se vuoi, in cima all'articolo. Formato consigliato 4:3, sotto i 300 KB.
+      media_libraries:
+        all:
+          transformations:
+            raster_image:
+              format: webp
+              quality: 85
+              width: 1600
+              height: 1200
+              fit: aspect-crop
+      hint: Compare nel riquadro in home e, se vuoi, in cima all'articolo. Viene ridimensionata e ritagliata in automatico in formato 4:3 (max 1600 px). Per scegliere tu il ritaglio usa il pulsante Modifica
+        sull'immagine prima di caricarla.
     - label: Descrizione dell'immagine (accessibilità)
       name: image_alt
       widget: string
@@ -439,7 +485,7 @@ collections:
       condition:
         field: usa_html
         eq: false
-      hint: Testo normale con formattazione. Puoi usare anche tag HTML qui dentro.
+      hint: 'Barra degli strumenti: grassetto, elenchi, link, tabelle, codice. Con il pulsante "Immagine con misura" scegli larghezza, posizione e didascalia. Puoi scrivere anche tag HTML.'
     - label: Codice HTML
       name: html
       widget: text

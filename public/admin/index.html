@@ -7,15 +7,59 @@
     <title>Pannello di scrittura</title>
   </head>
   <body>
-    <!-- Sveltia CMS: sostituisce Decap CMS e legge lo stesso config.yml -->
+    <!-- Sveltia CMS: legge lo stesso config.yml di Decap -->
     <script src="https://unpkg.com/@sveltia/cms/dist/sveltia-cms.js"></script>
     <script>
-      // Anteprima con lo stile del sito (se il pannello la supporta, altrimenti viene ignorata)
+      // Anteprima con lo stile del sito (se il pannello non la supporta viene ignorata)
       try {
         if (window.CMS && typeof CMS.registerPreviewStyle === 'function') {
           CMS.registerPreviewStyle('/admin/preview.css');
         }
       } catch (e) {}
+    </script>
+    <script>
+// Componente "Immagine con misura": inserisce nel testo un'immagine con larghezza,
+// posizione e didascalia scelte dal pannello. Salva un blocco HTML su una sola riga.
+(function () {
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+  function unesc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&amp;/g, '&');
+  }
+  function build(o) {
+    var w = ['25', '50', '75', '100'].indexOf(String(o.width)) >= 0 ? String(o.width) : '100';
+    var a = ['left', 'center', 'right'].indexOf(o.align) >= 0 ? o.align : 'center';
+    var cap = o.caption ? '<figcaption>' + esc(o.caption) + '</figcaption>' : '';
+    return '<figure class="fig w-' + w + ' a-' + a + '"><img src="' + esc(o.src) + '" alt="' + esc(o.alt) + '" loading="lazy">' + cap + '</figure>';
+  }
+  var component = {
+    id: 'immagine_misura',
+    label: 'Immagine con misura',
+    fields: [
+      { name: 'src', label: 'Immagine', widget: 'image' },
+      { name: 'alt', label: 'Descrizione (accessibilità)', widget: 'string', required: false },
+      { name: 'width', label: 'Larghezza', widget: 'select', default: '100',
+        options: [{ label: '25% della colonna', value: '25' }, { label: '50%', value: '50' }, { label: '75%', value: '75' }, { label: '100%', value: '100' }] },
+      { name: 'align', label: 'Posizione', widget: 'select', default: 'center',
+        options: [{ label: 'Centro', value: 'center' }, { label: 'Sinistra (il testo scorre a destra)', value: 'left' }, { label: 'Destra (il testo scorre a sinistra)', value: 'right' }] },
+      { name: 'caption', label: 'Didascalia', widget: 'string', required: false },
+    ],
+    pattern: /^<figure class="fig w-(\d+) a-(left|center|right)"><img src="([^"]*)" alt="([^"]*)"(?: loading="lazy")?>(?:<figcaption>(.*?)<\/figcaption>)?<\/figure>$/,
+    fromBlock: function (m) {
+      return { width: m[1], align: m[2], src: unesc(m[3]), alt: unesc(m[4]), caption: unesc(m[5] || '') };
+    },
+    toBlock: build,
+    toPreview: build,
+  };
+  if (typeof module !== 'undefined') module.exports = { component: component, build: build };
+  else if (window.CMS && typeof window.CMS.registerEditorComponent === 'function') {
+    try { window.CMS.registerEditorComponent(component); } catch (e) { console.warn('Componente immagine non registrato', e); }
+  }
+})();
+
     </script>
   </body>
 </html>
