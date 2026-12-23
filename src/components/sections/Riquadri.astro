@@ -9,7 +9,9 @@ const quantita = Math.min(12, Math.max(1, Number(data.quantita) || 3));
 const posts = (await getArticles(lang, { categoria: data.categorie, ordine: data.ordine === 'manuale' ? 'manuale' : 'data' })).slice(0, quantita);
 const mix = !['lavoro', 'altro'].includes(data.categorie);
 const RATIOS: Record<string, string> = { '16-9': '16 / 9', '3-2': '3 / 2', '4-3': '4 / 3', '1-1': '1 / 1' };
-const imgStyle = `--img-ratio:${RATIOS[data.formato_immagini] ?? '16 / 9'};--img-fit:${data.adattamento_immagini === 'contain' ? 'contain' : 'cover'}`;
+// Se nel pannello non si sceglie nulla: le card usano scale-down (mai ingrandite), lo slider riempie il riquadro.
+const fit = ['cover', 'contain', 'scale-down'].includes(data.adattamento_immagini) ? data.adattamento_immagini : '';
+const imgStyle = `--img-ratio:${RATIOS[data.formato_immagini] ?? '16 / 9'}${fit ? `;--img-fit:${fit}` : ''}`;
 const config = {
   imgStyle,
   visibili: Math.min(5, Math.max(1, Number(data.visibili) || 3)),

@@ -813,9 +813,14 @@
                   "name": "riquadri__adattamento_immagini",
                   "widget": "select",
                   "required": false,
-                  "default": "cover",
+                  "default": "auto",
                   "i18n": "duplicate",
+                  "hint": "Con \"Automatico\" le card non ingrandiscono mai le immagini piccole e lo slider riempie il riquadro.",
                   "options": [
+                    {
+                      "label": "Automatico (card: mai ingrandite; slider: riempie)",
+                      "value": "auto"
+                    },
                     {
                       "label": "Riempiono il riquadro (ritagliate ai bordi)",
                       "value": "cover"
@@ -823,6 +828,10 @@
                     {
                       "label": "Si vedono per intero (senza ritaglio)",
                       "value": "contain"
+                    },
+                    {
+                      "label": "Mai ingrandite, ridotte solo se servono",
+                      "value": "scale-down"
                     }
                   ]
                 },
@@ -1052,19 +1061,22 @@
                       "label": "Titolo del passo",
                       "name": "testo",
                       "widget": "string",
-                      "required": false
+                      "required": false,
+                      "i18n": true
                     },
                     {
                       "label": "Riga di dettaglio (facoltativa)",
                       "name": "dettaglio",
                       "widget": "string",
-                      "required": false
+                      "required": false,
+                      "i18n": true
                     },
                     {
                       "label": "Periodo o data (facoltativo)",
                       "name": "periodo",
                       "widget": "string",
-                      "required": false
+                      "required": false,
+                      "i18n": true
                     }
                   ]
                 }
@@ -1120,25 +1132,29 @@
                       "label": "Foto",
                       "name": "immagine",
                       "widget": "image",
-                      "required": false
+                      "required": false,
+                      "i18n": "duplicate"
                     },
                     {
                       "label": "Descrizione (accessibilità)",
                       "name": "alt",
                       "widget": "string",
-                      "required": false
+                      "required": false,
+                      "i18n": true
                     },
                     {
                       "label": "Didascalia (facoltativa)",
                       "name": "didascalia",
                       "widget": "string",
-                      "required": false
+                      "required": false,
+                      "i18n": true
                     },
                     {
                       "label": "Link (facoltativo)",
                       "name": "link",
                       "widget": "string",
                       "required": false,
+                      "i18n": "duplicate",
                       "hint": "Scrivi il link completo, per esempio https://www.linkedin.com/in/tuo-nome"
                     }
                   ]
@@ -1191,25 +1207,29 @@
                       "label": "Etichetta (es. anno)",
                       "name": "etichetta",
                       "widget": "string",
-                      "required": false
+                      "required": false,
+                      "i18n": true
                     },
                     {
                       "label": "Titolo",
                       "name": "titolo",
                       "widget": "string",
-                      "required": false
+                      "required": false,
+                      "i18n": true
                     },
                     {
                       "label": "Riga di dettaglio (facoltativa)",
                       "name": "dettaglio",
                       "widget": "string",
-                      "required": false
+                      "required": false,
+                      "i18n": true
                     },
                     {
                       "label": "Link (facoltativo)",
                       "name": "link",
                       "widget": "string",
                       "required": false,
+                      "i18n": "duplicate",
                       "hint": "Scrivi il link completo, per esempio https://www.linkedin.com/in/tuo-nome"
                     }
                   ]
@@ -1262,25 +1282,29 @@
                       "label": "Etichetta (es. anno)",
                       "name": "etichetta",
                       "widget": "string",
-                      "required": false
+                      "required": false,
+                      "i18n": true
                     },
                     {
                       "label": "Titolo",
                       "name": "titolo",
                       "widget": "string",
-                      "required": false
+                      "required": false,
+                      "i18n": true
                     },
                     {
                       "label": "Riga di dettaglio (facoltativa)",
                       "name": "dettaglio",
                       "widget": "string",
-                      "required": false
+                      "required": false,
+                      "i18n": true
                     },
                     {
                       "label": "Link (facoltativo)",
                       "name": "link",
                       "widget": "string",
                       "required": false,
+                      "i18n": "duplicate",
                       "hint": "Scrivi il link completo, per esempio https://www.linkedin.com/in/tuo-nome"
                     }
                   ]
@@ -1490,13 +1514,15 @@
                       "label": "Etichetta",
                       "name": "etichetta",
                       "widget": "string",
-                      "required": false
+                      "required": false,
+                      "i18n": true
                     },
                     {
                       "label": "Link",
                       "name": "url",
                       "widget": "string",
                       "required": false,
+                      "i18n": "duplicate",
                       "hint": "Scrivi il link completo, per esempio https://www.linkedin.com/in/tuo-nome"
                     }
                   ]

@@ -229,7 +229,7 @@ html[data-fx-cursor="1"] .cursor.hot { background: var(--accent-soft); }
 .acard-link:hover { color: var(--ink); border-color: var(--accent); transform: translateY(-3px); }
 .acard:first-child .acard-link { background: var(--fill); border-color: var(--fill); color: var(--on-fill); }
 .acard:first-child .acard-link:hover { color: var(--on-fill); }
-.acard-img { width: 100%; aspect-ratio: var(--img-ratio, 16 / 9); object-fit: var(--img-fit, cover); border-radius: 14px; display: block; background: rgba(127, 127, 127, 0.12); }
+.acard-img { width: 100%; aspect-ratio: var(--img-ratio, 16 / 9); object-fit: var(--img-fit, scale-down); object-position: center; border-radius: 14px; display: block; background: rgba(127, 127, 127, 0.12); }
 .acard-ph { display: grid; place-items: center; font-family: var(--display); font-weight: 600; font-size: 2.6rem; color: var(--muted); background: rgba(127, 127, 127, 0.14); }
 .acard:first-child .acard-ph { background: rgba(0, 0, 0, 0.13); color: rgba(0, 0, 0, 0.45); }
 .acard-meta { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
