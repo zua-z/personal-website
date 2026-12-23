@@ -28,6 +28,7 @@
   "foto__titolo": "Ora d'aria",
   "foto__testo": "",
   "foto__lato_foto": "sinistra",
+  "foto__voci": [],
   "formazione__titolo": "Education",
   "formazione__testo": "",
   "formazione__bottone_testo": "",
@@ -36,12 +37,14 @@
     {
       "etichetta": "nov 2022 – nov 2023",
       "titolo": "International Master in Luxury Management",
-      "dettaglio": "Sole 24 Ore Business School. Borsa di studio per merito."
+      "dettaglio": "Sole 24 Ore Business School. Borsa di studio per merito.",
+      "link": ""
     },
     {
       "etichetta": "set 2018 – ott 2021",
       "titolo": "Laurea triennale in Management Pubblico",
-      "dettaglio": "Università degli Studi di Milano. Votazione 109/110. Tesi: Leadership and organizational changes in times of crisis."
+      "dettaglio": "Università degli Studi di Milano. Votazione 109/110. Tesi: Leadership and organizational changes in times of crisis.",
+      "link": ""
     }
   ],
   "certificazioni__titolo": "Licenses and certifications",
@@ -52,32 +55,38 @@
     {
       "etichetta": "mar 2025",
       "titolo": "Solution Planning Fundamentals",
-      "dettaglio": "Shopify"
+      "dettaglio": "Shopify",
+      "link": ""
     },
     {
       "etichetta": "gen 2025",
       "titolo": "AWS Certified Cloud Practitioner",
-      "dettaglio": "Amazon Web Services (AWS), valida fino a gen 2028"
+      "dettaglio": "Amazon Web Services (AWS), valida fino a gen 2028",
+      "link": ""
     },
     {
       "etichetta": "ott 2024",
       "titolo": "SQL - MySQL for Data Analytics and Business Intelligence",
-      "dettaglio": "365 Careers"
+      "dettaglio": "365 Careers",
+      "link": ""
     },
     {
       "etichetta": "mag 2023",
       "titolo": "Management of Fashion and Luxury Companies",
-      "dettaglio": "Coursera"
+      "dettaglio": "Coursera",
+      "link": ""
     },
     {
       "etichetta": "gen 2023",
       "titolo": "Excel Advance Course",
-      "dettaglio": "Sole 24 Ore Business School"
+      "dettaglio": "Sole 24 Ore Business School",
+      "link": ""
     },
     {
       "etichetta": "giu 2022",
       "titolo": "IELTS 7.0",
-      "dettaglio": "British Council, valida fino a giu 2024"
+      "dettaglio": "British Council, valida fino a giu 2024",
+      "link": ""
     }
   ]
 }
