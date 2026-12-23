@@ -216,7 +216,8 @@ function buildTesti(pages) {
     ]) },
   ] });
 
-  return { name: 'testi', label: 'Testi', files };
+  // Le lingue vanno attivate sia sulla collezione sia su ogni file (altrimenti non compaiono le schede English/Italiano)
+  return { name: 'testi', label: 'Testi', i18n: T, files };
 }
 
 // ---------- controlli: nessun nome duplicato tra campi "fratelli" (altrimenti il pannello non si apre)

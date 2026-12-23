@@ -234,6 +234,7 @@
     {
       "name": "testi",
       "label": "Testi",
+      "i18n": true,
       "files": [
         {
           "label": "Label",
