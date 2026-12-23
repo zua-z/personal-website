@@ -4,7 +4,7 @@
 // nella lingua giusta.
 import { normalizeUrl } from './lib/url';
 import { paths, type Lang } from './lib/i18n';
-import { STRUTTURA, file, merge, pageData, sectionKey, type PageDef, type Section } from './lib/pages';
+import { STRUTTURA, file, merge, pageData, group, sectionKey, type PageDef, type Section } from './lib/pages';
 
 // Testi segnaposto in italiano delle versioni precedenti: se sono ancora nel file inglese vengono ignorati.
 const LEGACY_IT = new Set([
@@ -57,7 +57,7 @@ const asBlock = (v: any): Block => (v && typeof v === 'object' ? v : {});
 // ---------- Label globali (testi fissi dell'interfaccia)
 function globalLabels(lang: Lang): Record<string, string> {
   const legacy = filled((lang === 'it' ? IT : EN).testi); // vecchio modulo "Altre scritte"
-  return { ...DEFAULT_TEXTS[lang], ...legacy, ...filled(LAB[lang].generali) };
+  return { ...DEFAULT_TEXTS[lang], ...legacy, ...filled(group(LAB[lang], 'generali')) };
 }
 
 // ---------- Label di pagina (menu e titolo) e di sezione
@@ -68,7 +68,7 @@ export function pageLabels(lang: Lang, page: PageDef): { menu: string; titolo: s
   if (page.id === 'info') menu = g.menu_info;
   if (page.id === 'articoli') { menu = g.menu_articoli; titolo = g.titolo_pagina_articoli; }
   if (page.id === 'home') menu = g.footer_home;
-  const own = LAB[lang].pagine?.[keyOf(page.id)] ?? {};
+  const own = group(LAB[lang], `pagine__${keyOf(page.id)}`);
   menu = str(own.menu, menu);
   return { menu, titolo: str(own.titolo, titolo || menu) };
 }
@@ -77,7 +77,7 @@ export function sectionLabels(lang: Lang, page: PageDef, sec: Section): Record<s
   const g = { ...DEFAULT_TEXTS[lang], ...filled((lang === 'it' ? IT : EN).testi) };
   const base: Record<string, string> =
     sec.tipo === 'riquadri' || sec.tipo === 'elenco' ? { titolo: g.home_titolo_articoli, vedi_tutti: g.vedi_tutti } : {};
-  const own = LAB[lang].sezioni?.[`${keyOf(page.id)}_${sectionKey(sec)}`] ?? {};
+  const own = group(LAB[lang], `sezioni__${keyOf(page.id)}_${sectionKey(sec)}`);
   return { ...base, ...filled(own) };
 }
 
@@ -98,18 +98,18 @@ export function legacySection(lang: Lang, page: PageDef, sec: Section, legacyInf
 }
 
 export function sectionData(lang: Lang, page: PageDef, sec: Section, legacyInfo?: any): Record<string, any> {
-  const own = pageData(page.id, lang)[sectionKey(sec)] ?? {};
+  const own = group(pageData(page.id, lang), sectionKey(sec));
   return merge(legacySection(lang, page, sec, legacyInfo), own);
 }
 
 export function getSite(lang: Lang) {
   const d: Record<string, any> = lang === 'it' ? merge(EN, IT) : EN;
-  const contatti = d.contatti ?? {};
+  const contatti = group(d, 'contatti');
   return {
     SITE_TITLE: str(d.titolo_sito, 'Your name'),
     SITE_MONOGRAM: str(d.monogramma, 'YN'),
     SITE_DESCRIPTION: str(d.descrizione),
-    BLOCKS: { footer: asBlock(d.footer) },
+    BLOCKS: { footer: asBlock(group(d, 'footer')) },
     LINKS: {
       email: str(contatti.email),
       linkedin: normalizeUrl(contatti.linkedin),
@@ -118,7 +118,7 @@ export function getSite(lang: Lang) {
         .filter((l: { url: string }) => l.url) as { etichetta: string; url: string }[],
     },
     TEXTS: globalLabels(lang),
-    ASPETTO: { ...DEFAULT_ASPETTO, ...(EN.aspetto ?? {}) } as typeof DEFAULT_ASPETTO,
+    ASPETTO: { ...DEFAULT_ASPETTO, ...group(EN, 'aspetto') } as typeof DEFAULT_ASPETTO,
     NAV: STRUTTURA.filter((p) => p.nel_menu).map((p) => ({ id: p.id, href: paths.page(lang, p.id), label: pageLabels(lang, p).menu })),
   };
 }

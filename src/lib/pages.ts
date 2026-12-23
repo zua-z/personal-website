@@ -20,6 +20,17 @@ export function merge(a: any, b: any): any {
   return isEmpty(b) ? a : b;
 }
 
+// Legge un gruppo di valori sia dalla forma piatta del pannello ("contatti__email") sia da quella annidata
+// delle versioni precedenti ("contatti": { "email": ... }).
+export function group(data: any, name: string): Record<string, any> {
+  const out: Record<string, any> = {};
+  const nested = data?.[name];
+  if (nested && typeof nested === 'object' && !Array.isArray(nested)) Object.assign(out, nested);
+  const prefix = name + '__';
+  for (const [k, v] of Object.entries(data ?? {})) if (k.startsWith(prefix)) out[k.slice(prefix.length)] = v;
+  return out;
+}
+
 export const STRUTTURA: PageDef[] = normalizeStruttura(file('struttura.json') ?? DEFAULT_STRUTTURA);
 export const getPage = (id: string) => STRUTTURA.find((p) => p.id === id);
 export const sectionKey = (s: Section) => keyOf(s.id);

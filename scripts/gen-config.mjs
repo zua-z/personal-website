@@ -18,9 +18,16 @@ function readJson(rel, fallback) {
 const T = true;
 const D = 'duplicate';
 const F = (label, name, widget = 'string', extra = {}) => ({ label, name, widget, required: false, ...extra });
-// I riquadri che raggruppano i campi NON vanno marcati come facoltativi: Sveltia li nasconderebbe dietro una casella "Add".
-// I campi dentro sono comunque tutti facoltativi.
-const obj = (label, name, fields, extra = {}) => ({ label, name, widget: 'object', i18n: T, collapsed: false, fields, ...extra });
+// Niente riquadri (widget "object"): Sveltia li tratta come obbligatori o li nasconde dietro una casella "Add".
+// I campi di una sezione sono invece campi semplici con un prefisso nel nome (es. presentazione__testo),
+// raggruppati in schede con "field_groups".
+const pref = (prefix, fields, labelPrefix = '') =>
+  fields.map((f) => ({
+    ...f,
+    name: prefix + f.name,
+    ...(labelPrefix ? { label: `${labelPrefix}${f.label}` } : {}),
+    ...(f.condition ? { condition: { ...f.condition, field: prefix + f.condition.field } } : {}),
+  }));
 
 const HTML_HINT = "Interruttore: attivo = usa il codice HTML; spento = usa il testo normale. Salvando, il contenuto dell'altra modalità viene eliminato.";
 const switchF = (name = 'usa_html', label = 'Passa a HTML') => F(label, name, 'boolean', { default: false, hint: HTML_HINT, i18n: D });
@@ -164,28 +171,25 @@ function buildTesti(pages) {
 
   // Label
   const groups = [
-    { name: 'generali', label: 'Generali', fields: [
-      obj('Testi fissi del sito', 'generali', GENERALI.map(([n, l]) => F(l, n, 'string', { i18n: T })),
-        { hint: 'Se lasci un campo vuoto, il sito usa il testo di default nella lingua giusta.' }),
-    ] },
-    { name: 'pagine', label: 'Pagine e menu', fields: [
-      obj('Titoli e voci di menu delle pagine', 'pagine', pages.map((p) =>
-        obj(p.nome, keyOf(p.id), [F('Voce di menu', 'menu', 'string', { i18n: T }), F('Titolo della pagina', 'titolo', 'string', { i18n: T })], { collapsed: true }))),
-    ] },
+    { name: 'generali', label: 'Generali', fields: pref('generali__', GENERALI.map(([n, l]) => F(l, n, 'string', { i18n: T }))) },
+    { name: 'pagine', label: 'Pagine e menu', fields: pages.flatMap((p) =>
+      pref(`pagine__${keyOf(p.id)}__`, [F('Voce di menu', 'menu', 'string', { i18n: T }), F('Titolo della pagina', 'titolo', 'string', { i18n: T })], `${p.nome} · `)) },
   ];
   const sezioniLabel = [];
   for (const p of pages) for (const s of p.sezioni) {
     const fields = TIPI[s.tipo].label();
-    if (fields.length) sezioniLabel.push(obj(`${p.nome} › ${s.nome}`, `${keyOf(p.id)}_${keyOf(s.id)}`, fields, { collapsed: true }));
+    if (fields.length) sezioniLabel.push(...pref(`sezioni__${keyOf(p.id)}_${keyOf(s.id)}__`, fields, `${p.nome} › ${s.nome} · `));
   }
-  if (sezioniLabel.length) groups.push({ name: 'sezioni', label: 'Sezioni', fields: [obj('Etichette delle sezioni', 'sezioni', sezioniLabel)] });
+  if (sezioniLabel.length) groups.push({ name: 'sezioni', label: 'Sezioni', fields: sezioniLabel });
   files.push({ label: 'Label', name: 'label', file: 'src/data/label.{{locale}}.json', i18n: T, field_groups: groups });
 
-  // Contenuti, uno per pagina
+  // Contenuti, uno per pagina; ogni sezione è una scheda
   for (const p of pages) {
-    const fields = p.sezioni.map((s) => obj(`${s.nome} (${TIPI[s.tipo].nome})`, keyOf(s.id), TIPI[s.tipo].contenuto()));
-    if (!fields.length) continue;
-    files.push({ label: `Contenuti · ${p.nome}`, name: `contenuti_${keyOf(p.id)}`, file: `src/data/pagine/${p.id}.{{locale}}.json`, i18n: T, fields });
+    const field_groups = p.sezioni.map((s) => ({
+      name: keyOf(s.id), label: `${s.nome} (${TIPI[s.tipo].nome})`, fields: pref(`${keyOf(s.id)}__`, TIPI[s.tipo].contenuto()),
+    }));
+    if (!field_groups.length) continue;
+    files.push({ label: `Contenuti · ${p.nome}`, name: `contenuti_${keyOf(p.id)}`, file: `src/data/pagine/${p.id}.{{locale}}.json`, i18n: T, field_groups });
   }
 
   // Impostazioni generali
@@ -194,27 +198,22 @@ function buildTesti(pages) {
       F('Nome del sito', 'titolo_sito', 'string', { i18n: D, hint: 'Compare nel titolo della scheda del browser e nel piè di pagina.' }),
       F('Monogramma (in alto a sinistra)', 'monogramma', 'string', { i18n: D, hint: 'Due o tre lettere, per esempio le tue iniziali.' }),
       F('Descrizione del sito', 'descrizione', 'text', { i18n: T, hint: 'Usata dai motori di ricerca.' }),
-      obj('Testo nel piè di pagina', 'footer', [switchF(), testoF('testo', 'usa_html', 'Testo normale'), htmlF()], { collapsed: true,
-        hint: 'Facoltativo: una nota o un avviso sotto i link in fondo a ogni pagina.' }),
+      ...pref('footer__', [switchF(), testoF('testo', 'usa_html', 'Testo normale'), htmlF()], 'Piè di pagina · '),
     ] },
-    { name: 'contatti', label: 'Contatti e link', fields: [
-      obj('Contatti e link esterni', 'contatti', [
-        F('Email', 'email', 'string', { i18n: D, hint: "Scrivi l'indirizzo (nome@dominio.it) oppure un link mailto:." }),
-        F('Link LinkedIn (lascia vuoto per nasconderlo)', 'linkedin', 'string', { i18n: D, hint: LINK_HINT }),
-        { label: 'Altri link esterni (in fondo alla pagina)', name: 'altri_link', widget: 'list', required: false, i18n: T,
-          summary: '{{fields.etichetta}}', hint: "Instagram, GitHub, WhatsApp... Il link viene usato esattamente come lo scrivi.",
-          fields: [F('Etichetta', 'etichetta', 'string'), F('Link', 'url', 'string', { hint: LINK_HINT })] },
-      ]),
-    ] },
-    { name: 'aspetto', label: 'Aspetto ed effetti', fields: [
-      obj('Aspetto ed effetti', 'aspetto', [
-        F('Tema iniziale', 'tema_predefinito', 'select', { i18n: D, default: 'scuro', hint: 'Chi usa il pulsante del tema vede la propria scelta.',
-          options: [{ label: 'Scuro', value: 'scuro' }, { label: 'Chiaro', value: 'chiaro' }, { label: 'Come il dispositivo', value: 'sistema' }] }),
-        F('Mostra il pulsante per cambiare tema', 'mostra_pulsante_tema', 'boolean', { default: true, i18n: D }),
-        F('Cursore circolare personalizzato', 'cursore_personalizzato', 'boolean', { default: true, i18n: D }),
-        F('Alone arancione che segue il mouse', 'alone_mouse', 'boolean', { default: true, i18n: D }),
-      ]),
-    ] },
+    { name: 'contatti', label: 'Contatti e link', fields: pref('contatti__', [
+      F('Email', 'email', 'string', { i18n: D, hint: "Scrivi l'indirizzo (nome@dominio.it) oppure un link mailto:." }),
+      F('Link LinkedIn (lascia vuoto per nasconderlo)', 'linkedin', 'string', { i18n: D, hint: LINK_HINT }),
+      { label: 'Altri link esterni (in fondo alla pagina)', name: 'altri_link', widget: 'list', required: false, i18n: T,
+        summary: '{{fields.etichetta}}', hint: "Instagram, GitHub, WhatsApp... Il link viene usato esattamente come lo scrivi.",
+        fields: [F('Etichetta', 'etichetta', 'string'), F('Link', 'url', 'string', { hint: LINK_HINT })] },
+    ]) },
+    { name: 'aspetto', label: 'Aspetto ed effetti', fields: pref('aspetto__', [
+      F('Tema iniziale', 'tema_predefinito', 'select', { i18n: D, default: 'scuro', hint: 'Chi usa il pulsante del tema vede la propria scelta.',
+        options: [{ label: 'Scuro', value: 'scuro' }, { label: 'Chiaro', value: 'chiaro' }, { label: 'Come il dispositivo', value: 'sistema' }] }),
+      F('Mostra il pulsante per cambiare tema', 'mostra_pulsante_tema', 'boolean', { default: true, i18n: D }),
+      F('Cursore circolare personalizzato', 'cursore_personalizzato', 'boolean', { default: true, i18n: D }),
+      F('Alone arancione che segue il mouse', 'alone_mouse', 'boolean', { default: true, i18n: D }),
+    ]) },
   ] });
 
   return { name: 'testi', label: 'Testi', files };
@@ -225,8 +224,12 @@ function check(cfg) {
   const problems = [];
   const walk = (fields, where) => {
     const seen = new Set();
+    // le condizioni devono puntare a un campo dello stesso livello (anche in un'altra scheda)
+    const names = new Set((fields || []).map((f) => f.name));
+    for (const f of fields || []) if (f.condition && !names.has(f.condition.field)) problems.push(`${where}.${f.name}: condizione su campo inesistente ${f.condition.field}`);
     for (const f of fields || []) {
       if (!f.name) problems.push(`${where}: campo senza nome`);
+      if (f.widget === 'object') problems.push(`${where}.${f.name}: i riquadri (object) non sono ammessi`);
       if (seen.has(f.name)) problems.push(`${where}: nome duplicato "${f.name}"`);
       seen.add(f.name);
       if (f.fields) walk(f.fields, `${where}.${f.name}`);
@@ -237,13 +240,13 @@ function check(cfg) {
     if (names.has(c.name)) problems.push(`collezione duplicata ${c.name}`);
     names.add(c.name);
     if (c.fields) walk(c.fields, c.name);
-    for (const g of c.field_groups || []) walk(g.fields, `${c.name}/${g.name}`);
+    if (c.field_groups) walk(c.field_groups.flatMap((g) => g.fields), c.name);
     const fnames = new Set();
     for (const f of c.files || []) {
       if (fnames.has(f.name)) problems.push(`${c.name}: file duplicato ${f.name}`);
       fnames.add(f.name);
       if (f.fields) walk(f.fields, `${c.name}/${f.name}`);
-      for (const g of f.field_groups || []) walk(g.fields, `${c.name}/${f.name}/${g.name}`);
+      if (f.field_groups) walk(f.field_groups.flatMap((g) => g.fields), `${c.name}/${f.name}`);
     }
   }
   return problems;

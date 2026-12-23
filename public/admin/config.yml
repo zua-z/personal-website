@@ -246,112 +246,102 @@
               "label": "Generali",
               "fields": [
                 {
-                  "label": "Testi fissi del sito",
-                  "name": "generali",
-                  "widget": "object",
-                  "i18n": true,
-                  "collapsed": false,
-                  "fields": [
-                    {
-                      "label": "Menu - LinkedIn",
-                      "name": "menu_linkedin",
-                      "widget": "string",
-                      "required": false,
-                      "i18n": true
-                    },
-                    {
-                      "label": "Menu - Email",
-                      "name": "menu_email",
-                      "widget": "string",
-                      "required": false,
-                      "i18n": true
-                    },
-                    {
-                      "label": "Piè di pagina - Home",
-                      "name": "footer_home",
-                      "widget": "string",
-                      "required": false,
-                      "i18n": true
-                    },
-                    {
-                      "label": "Messaggio quando non ci sono articoli",
-                      "name": "nessun_articolo",
-                      "widget": "string",
-                      "required": false,
-                      "i18n": true
-                    },
-                    {
-                      "label": "Link in fondo all'articolo",
-                      "name": "torna_articoli",
-                      "widget": "string",
-                      "required": false,
-                      "i18n": true
-                    },
-                    {
-                      "label": "Elenco articoli - testo nel campo di ricerca",
-                      "name": "cerca_placeholder",
-                      "widget": "string",
-                      "required": false,
-                      "i18n": true
-                    },
-                    {
-                      "label": "Elenco articoli - filtro \"tutti\"",
-                      "name": "filtro_tutti",
-                      "widget": "string",
-                      "required": false,
-                      "i18n": true
-                    },
-                    {
-                      "label": "Elenco articoli - nessun risultato di ricerca",
-                      "name": "nessun_risultato",
-                      "widget": "string",
-                      "required": false,
-                      "i18n": true
-                    },
-                    {
-                      "label": "Articolo - \"min di lettura\"",
-                      "name": "min_lettura",
-                      "widget": "string",
-                      "required": false,
-                      "i18n": true
-                    },
-                    {
-                      "label": "Articolo - link all'articolo precedente",
-                      "name": "articolo_precedente",
-                      "widget": "string",
-                      "required": false,
-                      "i18n": true
-                    },
-                    {
-                      "label": "Articolo - link all'articolo successivo",
-                      "name": "articolo_successivo",
-                      "widget": "string",
-                      "required": false,
-                      "i18n": true
-                    },
-                    {
-                      "label": "Pulsante tema (accessibilità)",
-                      "name": "cambia_tema",
-                      "widget": "string",
-                      "required": false,
-                      "i18n": true
-                    },
-                    {
-                      "label": "Riquadri - freccia indietro (accessibilità)",
-                      "name": "slider_prev",
-                      "widget": "string",
-                      "required": false,
-                      "i18n": true
-                    },
-                    {
-                      "label": "Riquadri - freccia avanti (accessibilità)",
-                      "name": "slider_next",
-                      "widget": "string",
-                      "required": false,
-                      "i18n": true
-                    }
-                  ],
-                  "hint": "Se lasci un campo vuoto, il sito usa il testo di default nella lingua giusta."
+                  "label": "Menu - LinkedIn",
+                  "name": "generali__menu_linkedin",
+                  "widget": "string",
+                  "required": false,
+                  "i18n": true
+                },
+                {
+                  "label": "Menu - Email",
+                  "name": "generali__menu_email",
+                  "widget": "string",
+                  "required": false,
+                  "i18n": true
+                },
+                {
+                  "label": "Piè di pagina - Home",
+                  "name": "generali__footer_home",
+                  "widget": "string",
+                  "required": false,
+                  "i18n": true
+                },
+                {
+                  "label": "Messaggio quando non ci sono articoli",
+                  "name": "generali__nessun_articolo",
+                  "widget": "string",
+                  "required": false,
+                  "i18n": true
+                },
+                {
+                  "label": "Link in fondo all'articolo",
+                  "name": "generali__torna_articoli",
+                  "widget": "string",
+                  "required": false,
+                  "i18n": true
+                },
+                {
+                  "label": "Elenco articoli - testo nel campo di ricerca",
+                  "name": "generali__cerca_placeholder",
+                  "widget": "string",
+                  "required": false,
+                  "i18n": true
+                },
+                {
+                  "label": "Elenco articoli - filtro \"tutti\"",
+                  "name": "generali__filtro_tutti",
+                  "widget": "string",
+                  "required": false,
+                  "i18n": true
+                },
+                {
+                  "label": "Elenco articoli - nessun risultato di ricerca",
+                  "name": "generali__nessun_risultato",
+                  "widget": "string",
+                  "required": false,
+                  "i18n": true
+                },
+                {
+                  "label": "Articolo - \"min di lettura\"",
+                  "name": "generali__min_lettura",
+                  "widget": "string",
+                  "required": false,
+                  "i18n": true
+                },
+                {
+                  "label": "Articolo - link all'articolo precedente",
+                  "name": "generali__articolo_precedente",
+                  "widget": "string",
+                  "required": false,
+                  "i18n": true
+                },
+                {
+                  "label": "Articolo - link all'articolo successivo",
+                  "name": "generali__articolo_successivo",
+                  "widget": "string",
+                  "required": false,
+                  "i18n": true
+                },
+                {
+                  "label": "Pulsante tema (accessibilità)",
+                  "name": "generali__cambia_tema",
+                  "widget": "string",
+                  "required": false,
+                  "i18n": true
+                },
+                {
+                  "label": "Riquadri - freccia indietro (accessibilità)",
+                  "name": "generali__slider_prev",
+                  "widget": "string",
+                  "required": false,
+                  "i18n": true
+                },
+                {
+                  "label": "Riquadri - freccia avanti (accessibilità)",
+                  "name": "generali__slider_next",
+                  "widget": "string",
+                  "required": false,
+                  "i18n": true
                 }
               ]
             },
@@ -360,82 +350,46 @@
               "label": "Pagine e menu",
               "fields": [
                 {
-                  "label": "Titoli e voci di menu delle pagine",
-                  "name": "pagine",
-                  "widget": "object",
-                  "i18n": true,
-                  "collapsed": false,
-                  "fields": [
-                    {
-                      "label": "Home",
-                      "name": "home",
-                      "widget": "object",
-                      "i18n": true,
-                      "collapsed": true,
-                      "fields": [
-                        {
-                          "label": "Voce di menu",
-                          "name": "menu",
-                          "widget": "string",
-                          "required": false,
-                          "i18n": true
-                        },
-                        {
-                          "label": "Titolo della pagina",
-                          "name": "titolo",
-                          "widget": "string",
-                          "required": false,
-                          "i18n": true
-                        }
-                      ]
-                    },
-                    {
-                      "label": "Info",
-                      "name": "info",
-                      "widget": "object",
-                      "i18n": true,
-                      "collapsed": true,
-                      "fields": [
-                        {
-                          "label": "Voce di menu",
-                          "name": "menu",
-                          "widget": "string",
-                          "required": false,
-                          "i18n": true
-                        },
-                        {
-                          "label": "Titolo della pagina",
-                          "name": "titolo",
-                          "widget": "string",
-                          "required": false,
-                          "i18n": true
-                        }
-                      ]
-                    },
-                    {
-                      "label": "Articoli",
-                      "name": "articoli",
-                      "widget": "object",
-                      "i18n": true,
-                      "collapsed": true,
-                      "fields": [
-                        {
-                          "label": "Voce di menu",
-                          "name": "menu",
-                          "widget": "string",
-                          "required": false,
-                          "i18n": true
-                        },
-                        {
-                          "label": "Titolo della pagina",
-                          "name": "titolo",
-                          "widget": "string",
-                          "required": false,
-                          "i18n": true
-                        }
-                      ]
-                    }
-                  ]
+                  "label": "Home · Voce di menu",
+                  "name": "pagine__home__menu",
+                  "widget": "string",
+                  "required": false,
+                  "i18n": true
+                },
+                {
+                  "label": "Home · Titolo della pagina",
+                  "name": "pagine__home__titolo",
+                  "widget": "string",
+                  "required": false,
+                  "i18n": true
+                },
+                {
+                  "label": "Info · Voce di menu",
+                  "name": "pagine__info__menu",
+                  "widget": "string",
+                  "required": false,
+                  "i18n": true
+                },
+                {
+                  "label": "Info · Titolo della pagina",
+                  "name": "pagine__info__titolo",
+                  "widget": "string",
+                  "required": false,
+                  "i18n": true
+                },
+                {
+                  "label": "Articoli · Voce di menu",
+                  "name": "pagine__articoli__menu",
+                  "widget": "string",
+                  "required": false,
+                  "i18n": true
+                },
+                {
+                  "label": "Articoli · Titolo della pagina",
+                  "name": "pagine__articoli__titolo",
+                  "widget": "string",
+                  "required": false,
+                  "i18n": true
                 }
               ]
             },
@@ -444,36 +398,18 @@
               "label": "Sezioni",
               "fields": [
                 {
-                  "label": "Etichette delle sezioni",
-                  "name": "sezioni",
-                  "widget": "object",
-                  "i18n": true,
-                  "collapsed": false,
-                  "fields": [
-                    {
-                      "label": "Home › Riquadri ultimi articoli",
-                      "name": "home_riquadri",
-                      "widget": "object",
-                      "i18n": true,
-                      "collapsed": true,
-                      "fields": [
-                        {
-                          "label": "Titolo della sezione",
-                          "name": "titolo",
-                          "widget": "string",
-                          "required": false,
-                          "i18n": true
-                        },
-                        {
-                          "label": "Testo del link \"vedi tutti\"",
-                          "name": "vedi_tutti",
-                          "widget": "string",
-                          "required": false,
-                          "i18n": true
-                        }
-                      ]
-                    }
-                  ]
+                  "label": "Home › Riquadri ultimi articoli · Titolo della sezione",
+                  "name": "sezioni__home_riquadri__titolo",
+                  "widget": "string",
+                  "required": false,
+                  "i18n": true
+                },
+                {
+                  "label": "Home › Riquadri ultimi articoli · Testo del link \"vedi tutti\"",
+                  "name": "sezioni__home_riquadri__vedi_tutti",
+                  "widget": "string",
+                  "required": false,
+                  "i18n": true
                 }
               ]
             }
@@ -484,38 +420,35 @@
           "name": "contenuti_home",
           "file": "src/data/pagine/home.{{locale}}.json",
           "i18n": true,
-          "fields": [
+          "field_groups": [
             {
-              "label": "Presentazione (Presentazione)",
               "name": "presentazione",
-              "widget": "object",
-              "i18n": true,
-              "collapsed": false,
+              "label": "Presentazione (Presentazione)",
               "fields": [
                 {
                   "label": "Nome",
-                  "name": "nome",
+                  "name": "presentazione__nome",
                   "widget": "string",
                   "required": false,
                   "i18n": "duplicate"
                 },
                 {
                   "label": "Ruolo o mestiere",
-                  "name": "ruolo",
+                  "name": "presentazione__ruolo",
                   "widget": "string",
                   "required": false,
                   "i18n": true
                 },
                 {
                   "label": "Città",
-                  "name": "citta",
+                  "name": "presentazione__citta",
                   "widget": "string",
                   "required": false,
                   "i18n": true
                 },
                 {
                   "label": "Scrivi la presentazione in HTML",
-                  "name": "usa_html",
+                  "name": "presentazione__usa_html",
                   "widget": "boolean",
                   "required": false,
                   "default": false,
@@ -524,22 +457,22 @@
                 },
                 {
                   "label": "Testo di presentazione",
-                  "name": "testo",
+                  "name": "presentazione__testo",
                   "widget": "markdown",
                   "required": false,
                   "condition": {
-                    "field": "usa_html",
+                    "field": "presentazione__usa_html",
                     "eq": false
                   },
                   "i18n": true
                 },
                 {
                   "label": "Codice HTML",
-                  "name": "html",
+                  "name": "presentazione__html",
                   "widget": "text",
                   "required": false,
                   "condition": {
-                    "field": "usa_html",
+                    "field": "presentazione__usa_html",
                     "eq": true
                   },
                   "i18n": true,
@@ -548,22 +481,19 @@
               ]
             },
             {
-              "label": "Testo sotto la presentazione (Testo)",
               "name": "intro",
-              "widget": "object",
-              "i18n": true,
-              "collapsed": false,
+              "label": "Testo sotto la presentazione (Testo)",
               "fields": [
                 {
                   "label": "Titolo (facoltativo)",
-                  "name": "titolo",
+                  "name": "intro__titolo",
                   "widget": "string",
                   "required": false,
                   "i18n": true
                 },
                 {
                   "label": "Passa a HTML",
-                  "name": "usa_html",
+                  "name": "intro__usa_html",
                   "widget": "boolean",
                   "required": false,
                   "default": false,
@@ -572,11 +502,11 @@
                 },
                 {
                   "label": "Testo",
-                  "name": "testo",
+                  "name": "intro__testo",
                   "widget": "markdown",
                   "required": false,
                   "condition": {
-                    "field": "usa_html",
+                    "field": "intro__usa_html",
                     "eq": false
                   },
                   "i18n": true,
@@ -584,11 +514,11 @@
                 },
                 {
                   "label": "Codice HTML",
-                  "name": "html",
+                  "name": "intro__html",
                   "widget": "text",
                   "required": false,
                   "condition": {
-                    "field": "usa_html",
+                    "field": "intro__usa_html",
                     "eq": true
                   },
                   "i18n": true,
@@ -597,15 +527,12 @@
               ]
             },
             {
-              "label": "Riquadri ultimi articoli (Riquadri ultimi articoli)",
               "name": "riquadri",
-              "widget": "object",
-              "i18n": true,
-              "collapsed": false,
+              "label": "Riquadri ultimi articoli (Riquadri ultimi articoli)",
               "fields": [
                 {
                   "label": "Quanti articoli mostrare",
-                  "name": "quantita",
+                  "name": "riquadri__quantita",
                   "widget": "number",
                   "required": false,
                   "value_type": "int",
@@ -616,7 +543,7 @@
                 },
                 {
                   "label": "Riquadri visibili contemporaneamente (computer)",
-                  "name": "visibili",
+                  "name": "riquadri__visibili",
                   "widget": "number",
                   "required": false,
                   "value_type": "int",
@@ -627,7 +554,7 @@
                 },
                 {
                   "label": "Scorrimento automatico",
-                  "name": "autoplay",
+                  "name": "riquadri__autoplay",
                   "widget": "boolean",
                   "required": false,
                   "default": false,
@@ -635,7 +562,7 @@
                 },
                 {
                   "label": "Secondi tra uno scorrimento e l'altro",
-                  "name": "intervallo",
+                  "name": "riquadri__intervallo",
                   "widget": "number",
                   "required": false,
                   "value_type": "int",
@@ -644,29 +571,26 @@
                   "default": 5,
                   "i18n": "duplicate",
                   "condition": {
-                    "field": "autoplay",
+                    "field": "riquadri__autoplay",
                     "eq": true
                   }
                 }
               ]
             },
             {
-              "label": "Testo in fondo (Testo)",
               "name": "chiusura",
-              "widget": "object",
-              "i18n": true,
-              "collapsed": false,
+              "label": "Testo in fondo (Testo)",
               "fields": [
                 {
                   "label": "Titolo (facoltativo)",
-                  "name": "titolo",
+                  "name": "chiusura__titolo",
                   "widget": "string",
                   "required": false,
                   "i18n": true
                 },
                 {
                   "label": "Passa a HTML",
-                  "name": "usa_html",
+                  "name": "chiusura__usa_html",
                   "widget": "boolean",
                   "required": false,
                   "default": false,
@@ -675,11 +599,11 @@
                 },
                 {
                   "label": "Testo",
-                  "name": "testo",
+                  "name": "chiusura__testo",
                   "widget": "markdown",
                   "required": false,
                   "condition": {
-                    "field": "usa_html",
+                    "field": "chiusura__usa_html",
                     "eq": false
                   },
                   "i18n": true,
@@ -687,11 +611,11 @@
                 },
                 {
                   "label": "Codice HTML",
-                  "name": "html",
+                  "name": "chiusura__html",
                   "widget": "text",
                   "required": false,
                   "condition": {
-                    "field": "usa_html",
+                    "field": "chiusura__usa_html",
                     "eq": true
                   },
                   "i18n": true,
@@ -706,24 +630,21 @@
           "name": "contenuti_info",
           "file": "src/data/pagine/info.{{locale}}.json",
           "i18n": true,
-          "fields": [
+          "field_groups": [
             {
-              "label": "Testo (Testo)",
               "name": "testo",
-              "widget": "object",
-              "i18n": true,
-              "collapsed": false,
+              "label": "Testo (Testo)",
               "fields": [
                 {
                   "label": "Titolo (facoltativo)",
-                  "name": "titolo",
+                  "name": "testo__titolo",
                   "widget": "string",
                   "required": false,
                   "i18n": true
                 },
                 {
                   "label": "Passa a HTML",
-                  "name": "usa_html",
+                  "name": "testo__usa_html",
                   "widget": "boolean",
                   "required": false,
                   "default": false,
@@ -732,11 +653,11 @@
                 },
                 {
                   "label": "Testo",
-                  "name": "testo",
+                  "name": "testo__testo",
                   "widget": "markdown",
                   "required": false,
                   "condition": {
-                    "field": "usa_html",
+                    "field": "testo__usa_html",
                     "eq": false
                   },
                   "i18n": true,
@@ -744,11 +665,11 @@
                 },
                 {
                   "label": "Codice HTML",
-                  "name": "html",
+                  "name": "testo__html",
                   "widget": "text",
                   "required": false,
                   "condition": {
-                    "field": "usa_html",
+                    "field": "testo__usa_html",
                     "eq": true
                   },
                   "i18n": true,
@@ -793,46 +714,36 @@
                   "hint": "Usata dai motori di ricerca."
                 },
                 {
-                  "label": "Testo nel piè di pagina",
-                  "name": "footer",
-                  "widget": "object",
+                  "label": "Piè di pagina · Passa a HTML",
+                  "name": "footer__usa_html",
+                  "widget": "boolean",
+                  "required": false,
+                  "default": false,
+                  "hint": "Interruttore: attivo = usa il codice HTML; spento = usa il testo normale. Salvando, il contenuto dell'altra modalità viene eliminato.",
+                  "i18n": "duplicate"
+                },
+                {
+                  "label": "Piè di pagina · Testo normale",
+                  "name": "footer__testo",
+                  "widget": "markdown",
+                  "required": false,
+                  "condition": {
+                    "field": "footer__usa_html",
+                    "eq": false
+                  },
+                  "i18n": true
+                },
+                {
+                  "label": "Piè di pagina · Codice HTML",
+                  "name": "footer__html",
+                  "widget": "text",
+                  "required": false,
+                  "condition": {
+                    "field": "footer__usa_html",
+                    "eq": true
+                  },
                   "i18n": true,
-                  "collapsed": true,
-                  "fields": [
-                    {
-                      "label": "Passa a HTML",
-                      "name": "usa_html",
-                      "widget": "boolean",
-                      "required": false,
-                      "default": false,
-                      "hint": "Interruttore: attivo = usa il codice HTML; spento = usa il testo normale. Salvando, il contenuto dell'altra modalità viene eliminato.",
-                      "i18n": "duplicate"
-                    },
-                    {
-                      "label": "Testo normale",
-                      "name": "testo",
-                      "widget": "markdown",
-                      "required": false,
-                      "condition": {
-                        "field": "usa_html",
-                        "eq": false
-                      },
-                      "i18n": true
-                    },
-                    {
-                      "label": "Codice HTML",
-                      "name": "html",
-                      "widget": "text",
-                      "required": false,
-                      "condition": {
-                        "field": "usa_html",
-                        "eq": true
-                      },
-                      "i18n": true,
-                      "hint": "Incolla qui il codice HTML (iframe, video, tabelle, link...). Viene inserito così com'è."
-                    }
-                  ],
-                  "hint": "Facoltativo: una nota o un avviso sotto i link in fondo a ogni pagina."
+                  "hint": "Incolla qui il codice HTML (iframe, video, tabelle, link...). Viene inserito così com'è."
                 }
               ]
             },
@@ -841,51 +752,42 @@
               "label": "Contatti e link",
               "fields": [
                 {
-                  "label": "Contatti e link esterni",
-                  "name": "contatti",
-                  "widget": "object",
+                  "label": "Email",
+                  "name": "contatti__email",
+                  "widget": "string",
+                  "required": false,
+                  "i18n": "duplicate",
+                  "hint": "Scrivi l'indirizzo (nome@dominio.it) oppure un link mailto:."
+                },
+                {
+                  "label": "Link LinkedIn (lascia vuoto per nasconderlo)",
+                  "name": "contatti__linkedin",
+                  "widget": "string",
+                  "required": false,
+                  "i18n": "duplicate",
+                  "hint": "Scrivi il link completo, per esempio https://www.linkedin.com/in/tuo-nome"
+                },
+                {
+                  "label": "Altri link esterni (in fondo alla pagina)",
+                  "name": "contatti__altri_link",
+                  "widget": "list",
+                  "required": false,
                   "i18n": true,
-                  "collapsed": false,
+                  "summary": "{{fields.etichetta}}",
+                  "hint": "Instagram, GitHub, WhatsApp... Il link viene usato esattamente come lo scrivi.",
                   "fields": [
                     {
-                      "label": "Email",
-                      "name": "email",
+                      "label": "Etichetta",
+                      "name": "etichetta",
                       "widget": "string",
-                      "required": false,
-                      "i18n": "duplicate",
-                      "hint": "Scrivi l'indirizzo (nome@dominio.it) oppure un link mailto:."
+                      "required": false
                     },
                     {
-                      "label": "Link LinkedIn (lascia vuoto per nasconderlo)",
-                      "name": "linkedin",
+                      "label": "Link",
+                      "name": "url",
                       "widget": "string",
                       "required": false,
-                      "i18n": "duplicate",
                       "hint": "Scrivi il link completo, per esempio https://www.linkedin.com/in/tuo-nome"
-                    },
-                    {
-                      "label": "Altri link esterni (in fondo alla pagina)",
-                      "name": "altri_link",
-                      "widget": "list",
-                      "required": false,
-                      "i18n": true,
-                      "summary": "{{fields.etichetta}}",
-                      "hint": "Instagram, GitHub, WhatsApp... Il link viene usato esattamente come lo scrivi.",
-                      "fields": [
-                        {
-                          "label": "Etichetta",
-                          "name": "etichetta",
-                          "widget": "string",
-                          "required": false
-                        },
-                        {
-                          "label": "Link",
-                          "name": "url",
-                          "widget": "string",
-                          "required": false,
-                          "hint": "Scrivi il link completo, per esempio https://www.linkedin.com/in/tuo-nome"
-                        }
-                      ]
                     }
                   ]
                 }
@@ -896,60 +798,51 @@
               "label": "Aspetto ed effetti",
               "fields": [
                 {
-                  "label": "Aspetto ed effetti",
-                  "name": "aspetto",
-                  "widget": "object",
-                  "i18n": true,
-                  "collapsed": false,
-                  "fields": [
+                  "label": "Tema iniziale",
+                  "name": "aspetto__tema_predefinito",
+                  "widget": "select",
+                  "required": false,
+                  "i18n": "duplicate",
+                  "default": "scuro",
+                  "hint": "Chi usa il pulsante del tema vede la propria scelta.",
+                  "options": [
                     {
-                      "label": "Tema iniziale",
-                      "name": "tema_predefinito",
-                      "widget": "select",
-                      "required": false,
-                      "i18n": "duplicate",
-                      "default": "scuro",
-                      "hint": "Chi usa il pulsante del tema vede la propria scelta.",
-                      "options": [
-                        {
-                          "label": "Scuro",
-                          "value": "scuro"
-                        },
-                        {
-                          "label": "Chiaro",
-                          "value": "chiaro"
-                        },
-                        {
-                          "label": "Come il dispositivo",
-                          "value": "sistema"
-                        }
-                      ]
+                      "label": "Scuro",
+                      "value": "scuro"
                     },
                     {
-                      "label": "Mostra il pulsante per cambiare tema",
-                      "name": "mostra_pulsante_tema",
-                      "widget": "boolean",
-                      "required": false,
-                      "default": true,
-                      "i18n": "duplicate"
+                      "label": "Chiaro",
+                      "value": "chiaro"
                     },
                     {
-                      "label": "Cursore circolare personalizzato",
-                      "name": "cursore_personalizzato",
-                      "widget": "boolean",
-                      "required": false,
-                      "default": true,
-                      "i18n": "duplicate"
-                    },
-                    {
-                      "label": "Alone arancione che segue il mouse",
-                      "name": "alone_mouse",
-                      "widget": "boolean",
-                      "required": false,
-                      "default": true,
-                      "i18n": "duplicate"
+                      "label": "Come il dispositivo",
+                      "value": "sistema"
                     }
                   ]
+                },
+                {
+                  "label": "Mostra il pulsante per cambiare tema",
+                  "name": "aspetto__mostra_pulsante_tema",
+                  "widget": "boolean",
+                  "required": false,
+                  "default": true,
+                  "i18n": "duplicate"
+                },
+                {
+                  "label": "Cursore circolare personalizzato",
+                  "name": "aspetto__cursore_personalizzato",
+                  "widget": "boolean",
+                  "required": false,
+                  "default": true,
+                  "i18n": "duplicate"
+                },
+                {
+                  "label": "Alone arancione che segue il mouse",
+                  "name": "aspetto__alone_mouse",
+                  "widget": "boolean",
+                  "required": false,
+                  "default": true,
+                  "i18n": "duplicate"
                 }
               ]
             }
