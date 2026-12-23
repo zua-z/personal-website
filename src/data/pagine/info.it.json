@@ -4,8 +4,8 @@
   "pagina__descrizione": "",
   "testo__titolo": "",
   "testo__usa_html": false,
-  "testo__testo": "Tra Milano e Verona, da settembre 2025 lavoro in Warner Bros Discovery, dopo due anni come business analyst in Impresoft Univerce. Il mio percorso è iniziato nel mondo del lusso e della moda, con uno stage in operations planning. Ho studiato Management Pubblico all'Università degli Studi di Milano e ho completato l'International Master in Luxury Management alla Sole 24 Ore Business School.",
-  "esperienza__titolo": "Esperienza",
+  "testo__testo": "I'm a business analyst based in Milan. Since September 2025 I work at Warner Bros. Discovery, after two years as a business analyst at Impresoft Univerce. My path started in the luxury and fashion world, with an internship in operations planning. I studied Public Management at the Università degli Studi di Milano and completed an International Master in Luxury Management at Sole 24 Ore Business School.",
+  "esperienza__titolo": "Experience",
   "esperienza__disposizione": "linea",
   "esperienza__marcatore": "numeri",
   "esperienza__voci": [
@@ -28,19 +28,7 @@
   "foto__titolo": "Ora d'aria",
   "foto__testo": "",
   "foto__lato_foto": "sinistra",
-  "foto__voci": [
-    {
-      "immagine": "/images/uploads/tramonto.webp",
-      "alt": "Sagoma di un uomo con il cappellino che tiene in mano un telefono contro un tramonto sul mare",
-      "didascalia": "Ora d'oro"
-    },
-    {
-      "immagine": "/images/uploads/scacchi.webp",
-      "alt": "Due persone che giocano una partita a scacchi a un tavolo in un locale",
-      "didascalia": "Una partita a scacchi"
-    }
-  ],
-  "formazione__titolo": "Formazione",
+  "formazione__titolo": "Education",
   "formazione__testo": "",
   "formazione__bottone_testo": "",
   "formazione__bottone_link": "",
@@ -56,9 +44,9 @@
       "dettaglio": "Università degli Studi di Milano. Votazione 109/110. Tesi: Leadership and organizational changes in times of crisis."
     }
   ],
-  "certificazioni__titolo": "Licenze e certificazioni",
+  "certificazioni__titolo": "Licenses and certifications",
   "certificazioni__testo": "",
-  "certificazioni__bottone_testo": "Vedi il profilo LinkedIn",
+  "certificazioni__bottone_testo": "View my LinkedIn profile",
   "certificazioni__bottone_link": "https://www.linkedin.com/in/enrico-zuanazzi",
   "certificazioni__voci": [
     {
