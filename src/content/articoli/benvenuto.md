@@ -7,6 +7,7 @@ image: /images/uploads/ZrjOdNO930FPvP0A3UpkQNF1CFE.jpg.avif
 image_alt: ''
 image_in_article: true
 tags: []
+categoria: lavoro
 draft: false
 ---
 

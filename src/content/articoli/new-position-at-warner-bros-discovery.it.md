@@ -10,6 +10,7 @@ image: /images/uploads/hTrIf9kxPLqcNYuqr5hNckhau8.png.webp
 image_alt: ''
 image_in_article: true
 tags: []
+categoria: lavoro
 draft: false
 ---
 
