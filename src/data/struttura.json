@@ -1,27 +1,32 @@
 [
   {
-    "id": "home",
     "nome": "Home",
-    "nel_menu": false,
+    "id": "home",
+    "nel_menu": true,
+    "mostra_titolo": true,
     "sezioni": [
       {
-        "id": "presentazione",
         "nome": "Presentazione",
+        "id": "presentazione",
+        "visibile": true,
         "tipo": "presentazione"
       },
       {
-        "id": "intro",
         "nome": "Testo sotto la presentazione",
+        "id": "intro",
+        "visibile": true,
         "tipo": "testo"
       },
       {
-        "id": "riquadri",
         "nome": "Riquadri ultimi articoli",
+        "id": "riquadri",
+        "visibile": true,
         "tipo": "riquadri"
       },
       {
-        "id": "chiusura",
         "nome": "Testo in fondo",
+        "id": "chiusura",
+        "visibile": true,
         "tipo": "testo"
       }
     ]
