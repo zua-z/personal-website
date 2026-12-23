@@ -1,0 +1,18 @@
+---
+const { data } = Astro.props;
+const voci = (Array.isArray(data.voci) ? data.voci : []).filter((v: any) => v && String(v.testo ?? '').trim());
+---
+{voci.length > 0 && (
+  <section class="block steps-block">
+    {data.titolo && <h2 class="block-title big">{data.titolo}</h2>}
+    <ol class="steps" data-steps>
+      {voci.map((v: any, i: number) => (
+        <li style={`--n:${i + 1}`} class={i === 0 ? 'is-active' : ''}>
+          <span class="num">{i + 1}</span>
+          <span class="line" aria-hidden="true"></span>
+          <span class="txt">{v.testo}</span>
+        </li>
+      ))}
+    </ol>
+  </section>
+)}

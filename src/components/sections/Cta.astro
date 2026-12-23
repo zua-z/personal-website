@@ -1,0 +1,20 @@
+---
+import Arrow from '../Arrow.astro';
+import { renderMd } from '../../lib/pages';
+import { normalizeUrl, isExternal } from '../../lib/url';
+const { data, links, texts } = Astro.props;
+const body = renderMd(String(data.testo ?? ''));
+const href = normalizeUrl(data.bottone_link) || (links?.email ? normalizeUrl(links.email) : '');
+const label = data.bottone_testo || texts.cta_contatti;
+---
+{(body || href) && (
+  <section class="block cta">
+    {body && <div class="cta-text" set:html={body} />}
+    {href && (
+      <a class="round-cta" href={href} target={isExternal(href) ? '_blank' : undefined} rel="noopener noreferrer" data-hover>
+        <span class="rc"><Arrow /></span>
+        <span class="rc-label">{label}</span>
+      </a>
+    )}
+  </section>
+)}

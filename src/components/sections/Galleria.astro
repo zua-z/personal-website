@@ -1,0 +1,30 @@
+---
+import Arrow from '../Arrow.astro';
+import { normalizeUrl, isExternal } from '../../lib/url';
+const { data } = Astro.props;
+const voci = (Array.isArray(data.voci) ? data.voci : []).filter((v: any) => v && v.immagine);
+---
+{voci.length > 0 && (
+  <section class="block">
+    {data.titolo && <h2 class="block-title big">{data.titolo}</h2>}
+    <ul class="gallery">
+      {voci.map((v: any) => {
+        const href = normalizeUrl(v.link);
+        const Tag = href ? 'a' : 'div';
+        return (
+          <li>
+            <Tag class="tile" href={href || undefined} target={href && isExternal(href) ? '_blank' : undefined} rel={href ? 'noopener noreferrer' : undefined} data-hover={href ? '' : undefined}>
+              <img src={v.immagine} alt={v.alt ?? ''} loading="lazy" decoding="async" />
+              {(v.etichetta || href) && (
+                <span class="tile-bar">
+                  <span>{v.etichetta}</span>
+                  {href && <span class="arr"><Arrow /></span>}
+                </span>
+              )}
+            </Tag>
+          </li>
+        );
+      })}
+    </ul>
+  </section>
+)}

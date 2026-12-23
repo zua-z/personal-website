@@ -46,6 +46,8 @@ const TIPI = {
       F('Nome', 'nome', 'string', { i18n: D }),
       F('Ruolo o mestiere', 'ruolo', 'string', { i18n: T }),
       F('Città', 'citta', 'string', { i18n: T }),
+      F('Foto (facoltativa)', 'foto', 'image', { i18n: D, hint: 'Compare accanto al testo di presentazione. Meglio una foto verticale (4:5).' }),
+      F('Descrizione della foto (accessibilità)', 'foto_alt', 'string', { i18n: T }),
       switchF('usa_html', 'Scrivi la presentazione in HTML'),
       testoF('testo', 'usa_html', 'Testo di presentazione'),
       htmlF(),
@@ -78,8 +80,10 @@ const TIPI = {
   riquadri: {
     nome: 'Riquadri ultimi articoli',
     contenuto: () => [
+      F('Aspetto', 'stile', 'select', { default: 'cards', i18n: D,
+        options: [{ label: 'Card (la più recente è piena di arancione)', value: 'cards' }, { label: 'Slider con le immagini di copertina', value: 'slider' }] }),
       F('Quanti articoli mostrare', 'quantita', 'number', { value_type: 'int', min: 1, max: 12, default: 3, i18n: D }),
-      F('Riquadri visibili contemporaneamente (computer)', 'visibili', 'number', { value_type: 'int', min: 1, max: 5, default: 3, i18n: D }),
+      F('Riquadri visibili contemporaneamente (solo slider, computer)', 'visibili', 'number', { value_type: 'int', min: 1, max: 5, default: 3, i18n: D }),
       F('Scorrimento automatico', 'autoplay', 'boolean', { default: false, i18n: D }),
       F("Secondi tra uno scorrimento e l'altro", 'intervallo', 'number', { value_type: 'int', min: 2, max: 30, default: 5, i18n: D, condition: { field: 'autoplay', eq: true } }),
     ],
@@ -87,6 +91,48 @@ const TIPI = {
       F('Titolo della sezione', 'titolo', 'string', { i18n: T }),
       F('Testo del link "vedi tutti"', 'vedi_tutti', 'string', { i18n: T }),
     ],
+  },
+  passi: {
+    nome: 'Passi numerati',
+    contenuto: () => [
+      F('Titolo (facoltativo)', 'titolo', 'string', { i18n: T }),
+      { label: 'Passi', name: 'voci', widget: 'list', required: false, i18n: T, summary: '{{fields.testo}}',
+        hint: 'Usalo solo per una vera sequenza (un percorso, un metodo). Trascina per cambiare l\'ordine: la numerazione è automatica.',
+        fields: [F('Testo del passo', 'testo', 'string')] },
+    ],
+    label: () => [],
+  },
+  voci: {
+    nome: 'Elenco con titolo e voci',
+    contenuto: () => [
+      F('Titolo', 'titolo', 'string', { i18n: T }),
+      F('Testo di accompagnamento', 'testo', 'text', { i18n: T }),
+      F('Testo del pulsante (facoltativo)', 'bottone_testo', 'string', { i18n: T }),
+      F('Link del pulsante', 'bottone_link', 'string', { i18n: D, hint: LINK_HINT }),
+      { label: 'Voci', name: 'voci', widget: 'list', required: false, i18n: T, summary: '{{fields.titolo}}',
+        hint: 'Per esempio premi, esperienze, certificazioni: una riga piccola (anno o etichetta) e un titolo.',
+        fields: [F('Etichetta (es. anno)', 'etichetta', 'string'), F('Titolo', 'titolo', 'string'), F('Link (facoltativo)', 'link', 'string', { hint: LINK_HINT })] },
+    ],
+    label: () => [],
+  },
+  cta: {
+    nome: 'Invito finale',
+    contenuto: () => [
+      F('Frase', 'testo', 'markdown', { i18n: T, hint: 'Metti tra **doppi asterischi** le parole da colorare in arancione.' }),
+      F('Testo del pulsante (facoltativo)', 'bottone_testo', 'string', { i18n: T, hint: "Se vuoto usa il testo di default di Label." }),
+      F('Link del pulsante (facoltativo)', 'bottone_link', 'string', { i18n: D, hint: 'Se vuoto usa la tua email. ' + LINK_HINT }),
+    ],
+    label: () => [],
+  },
+  galleria: {
+    nome: 'Galleria di immagini',
+    contenuto: () => [
+      F('Titolo (facoltativo)', 'titolo', 'string', { i18n: T }),
+      { label: 'Immagini', name: 'voci', widget: 'list', required: false, i18n: T, summary: '{{fields.etichetta}}',
+        hint: 'Trascina per cambiare l\'ordine. Il link è facoltativo.',
+        fields: [F('Immagine', 'immagine', 'image'), F('Etichetta', 'etichetta', 'string'), F('Descrizione (accessibilità)', 'alt', 'string'), F('Link (facoltativo)', 'link', 'string', { hint: LINK_HINT })] },
+    ],
+    label: () => [],
   },
   elenco: {
     nome: 'Elenco ultimi articoli',
@@ -144,12 +190,14 @@ const struttura = {
     F('Nome della pagina', 'nome', 'string', { hint: 'Nome interno, visibile solo nel pannello. Titolo e voce di menu si scrivono in Testi › Label.' }),
     F('Indirizzo (id)', 'id', 'string', { hint: "Minuscole, numeri e trattini, per esempio progetti (diventa /progetti/). Se è vuoto si ricava dal nome. Non cambiarlo dopo aver scritto i contenuti e non modificare home, info e articoli." }),
     F('Mostra nel menu', 'nel_menu', 'boolean', { default: true }),
+    F('Mostra il titolo della pagina in alto', 'mostra_titolo', 'boolean', { default: true, hint: 'Disattivalo se la prima sezione ha già un suo titolo grande.' }),
     { label: 'Sezioni della pagina', name: 'sezioni', widget: 'list', required: false,
-      summary: '{{fields.nome}} · {{fields.tipo}}',
+      summary: '{{fields.nome}} ({{fields.tipo}})',
       hint: 'Aggiungi, elimina o trascina le sezioni per comporre la pagina. Dopo la pubblicazione (1-2 minuti) ricarica il pannello: i campi della sezione compaiono in Testi › Contenuti e, se ha etichette, in Testi › Label.',
       fields: [
         F('Nome della sezione', 'nome', 'string'),
         F('Indirizzo interno (id)', 'id', 'string', { hint: 'Facoltativo: se è vuoto si ricava dal nome. Non cambiarlo dopo aver scritto i contenuti.' }),
+        F('Visibile sul sito', 'visibile', 'boolean', { default: true, hint: 'Spegnilo per nascondere la sezione senza cancellarla: i contenuti restano e puoi riaccenderla quando vuoi.' }),
         F('Tipo di sezione', 'tipo', 'select', { default: 'testo',
           options: Object.entries(TIPI).map(([value, t]) => ({ label: t.nome, value })) }),
       ] },
@@ -163,6 +211,8 @@ const GENERALI = [
   ['cerca_placeholder', 'Elenco articoli - testo nel campo di ricerca'], ['filtro_tutti', 'Elenco articoli - filtro "tutti"'],
   ['nessun_risultato', 'Elenco articoli - nessun risultato di ricerca'], ['min_lettura', 'Articolo - "min di lettura"'],
   ['articolo_precedente', "Articolo - link all'articolo precedente"], ['articolo_successivo', "Articolo - link all'articolo successivo"],
+  ['cta_contatti', 'Pulsante in alto (contatto)'], ['menu_aria', 'Menu (descrizione per screen reader)'],
+  ['non_trovata_titolo', 'Pagina non trovata - titolo'], ['non_trovata_testo', 'Pagina non trovata - testo'], ['torna_home', 'Pagina non trovata - link alla home'], ['contattami', 'Home - invito a contattarti'], ['social', 'Home - titolo dei link social'], ['leggi', 'Card articolo - testo "leggi"'],
   ['cambia_tema', 'Pulsante tema (accessibilità)'], ['slider_prev', 'Riquadri - freccia indietro (accessibilità)'], ['slider_next', 'Riquadri - freccia avanti (accessibilità)'],
 ];
 
@@ -173,7 +223,8 @@ function buildTesti(pages) {
   const groups = [
     { name: 'generali', label: 'Generali', fields: pref('generali__', GENERALI.map(([n, l]) => F(l, n, 'string', { i18n: T }))) },
     { name: 'pagine', label: 'Pagine e menu', fields: pages.flatMap((p) =>
-      pref(`pagine__${keyOf(p.id)}__`, [F('Voce di menu', 'menu', 'string', { i18n: T }), F('Titolo della pagina', 'titolo', 'string', { i18n: T })], `${p.nome} · `)) },
+      pref(`pagine__${keyOf(p.id)}__`, [F('Voce di menu', 'menu', 'string', { i18n: T }), F('Titolo della pagina', 'titolo', 'string', { i18n: T }),
+        F('Descrizione per i motori di ricerca', 'descrizione', 'text', { i18n: T, hint: 'Una o due frasi: compaiono nei risultati di Google e nelle anteprime quando condividi la pagina.' })], `${p.nome} · `)) },
   ];
   const sezioniLabel = [];
   for (const p of pages) for (const s of p.sezioni) {
@@ -197,7 +248,10 @@ function buildTesti(pages) {
     { name: 'sito', label: 'Sito', fields: [
       F('Nome del sito', 'titolo_sito', 'string', { i18n: D, hint: 'Compare nel titolo della scheda del browser e nel piè di pagina.' }),
       F('Monogramma (in alto a sinistra)', 'monogramma', 'string', { i18n: D, hint: 'Due o tre lettere, per esempio le tue iniziali.' }),
-      F('Descrizione del sito', 'descrizione', 'text', { i18n: T, hint: 'Usata dai motori di ricerca.' }),
+      F('Descrizione del sito', 'descrizione', 'text', { i18n: T, hint: 'Usata dai motori di ricerca quando una pagina non ha una descrizione sua (si imposta in Label › Pagine e menu).' }),
+      F('Indirizzo del sito', 'indirizzo_sito', 'string', { i18n: D, hint: 'Per esempio https://tuodominio.it (senza barra finale). Serve per le anteprime social e per i collegamenti del pannello. Dopo averlo cambiato, il pannello si aggiorna alla prossima pubblicazione.' }),
+      F('Icona della scheda (favicon)', 'favicon', 'image', { i18n: D, hint: 'Immagine quadrata (PNG o SVG), meglio almeno 64 x 64 px. Compare nella scheda del browser.' }),
+      F('Immagine per le anteprime social', 'immagine_social', 'image', { i18n: D, hint: "Compare quando condividi il sito su LinkedIn, WhatsApp e simili. Formato consigliato 1200 x 630 px. Richiede l'Indirizzo del sito qui sopra." }),
       ...pref('footer__', [switchF(), testoF('testo', 'usa_html', 'Testo normale'), htmlF()], 'Piè di pagina · '),
     ] },
     { name: 'contatti', label: 'Contatti e link', fields: pref('contatti__', [
@@ -213,6 +267,7 @@ function buildTesti(pages) {
       F('Mostra il pulsante per cambiare tema', 'mostra_pulsante_tema', 'boolean', { default: true, i18n: D }),
       F('Cursore circolare personalizzato', 'cursore_personalizzato', 'boolean', { default: true, i18n: D }),
       F('Alone arancione che segue il mouse', 'alone_mouse', 'boolean', { default: true, i18n: D }),
+      F("Colore dell'accento", 'colore_accento', 'color', { i18n: D, hint: "Lascia vuoto per l'arancione originale. Scegli un colore vivace: sul tema chiaro viene scurito in automatico per restare leggibile." }),
     ]) },
   ] });
 
@@ -253,12 +308,13 @@ function check(cfg) {
   return problems;
 }
 
-export function buildConfig(rawStruttura) {
+export function buildConfig(rawStruttura, siteUrl) {
   const pages = normalizeStruttura(rawStruttura);
+  const url = (siteUrl || 'https://personal-website.zuanazzienrico.workers.dev').replace(/\/+$/, '');
   return {
     backend: { name: 'github', repo: 'zua-z/personal-website', branch: 'main' },
-    site_url: 'https://personal-website.zuanazzienrico.workers.dev',
-    display_url: 'https://personal-website.zuanazzienrico.workers.dev',
+    site_url: url,
+    display_url: url,
     i18n: { structure: 'multiple_files', locales: ['en', 'it'], default_locale: 'en', omit_default_locale_from_file_path: true, initial_locales: 'all' },
     media_folder: 'public/images/uploads',
     public_folder: '/images/uploads',
@@ -271,7 +327,8 @@ export function buildConfig(rawStruttura) {
 
 function main() {
   try {
-    const cfg = buildConfig(readJson('src/data/struttura.json', DEFAULT_STRUTTURA));
+    const sito = readJson('src/data/sito.json', {});
+    const cfg = buildConfig(readJson('src/data/struttura.json', DEFAULT_STRUTTURA), typeof sito.indirizzo_sito === 'string' && /^https?:\/\//.test(sito.indirizzo_sito.trim()) ? sito.indirizzo_sito.trim() : '');
     const problems = check(cfg);
     if (problems.length) throw new Error(problems.join('; '));
     const header = '# Generato da scripts/gen-config.mjs a partire da src/data/struttura.json: non modificare a mano.\n';

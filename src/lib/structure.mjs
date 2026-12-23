@@ -1,7 +1,7 @@
 // Struttura delle pagine: condivisa tra il sito e lo script che genera il pannello.
 // I dati vengono da src/data/struttura.json (modificabile dal pannello, collezione "Struttura").
 
-export const SECTION_TYPES = ['presentazione', 'testo', 'immagine', 'riquadri', 'elenco'];
+export const SECTION_TYPES = ['presentazione', 'testo', 'immagine', 'riquadri', 'elenco', 'passi', 'voci', 'cta', 'galleria'];
 
 export const DEFAULT_STRUTTURA = [
   {
@@ -47,9 +47,9 @@ export function normalizeStruttura(raw) {
       let sbase = sid, m = 2;
       while (secKeys.has(keyOf(sid))) sid = `${sbase}-${m++}`;
       secKeys.add(keyOf(sid));
-      sezioni.push({ id: sid, nome: s.nome || sid, tipo: s.tipo });
+      sezioni.push({ id: sid, nome: s.nome || sid, tipo: s.tipo, visibile: !(s.visibile === false || s.visibile === 'false') });
     }
-    pages.push({ id, nome: p.nome || id, nel_menu: id !== 'home' && (p.nel_menu === true || p.nel_menu === 'true'), sezioni });
+    pages.push({ id, nome: p.nome || id, nel_menu: id !== 'home' && (p.nel_menu === true || p.nel_menu === 'true'), mostra_titolo: !(p.mostra_titolo === false || p.mostra_titolo === 'false'), sezioni });
   }
   return pages.length ? pages : DEFAULT_STRUTTURA;
 }

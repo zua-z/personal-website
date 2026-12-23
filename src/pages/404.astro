@@ -1,0 +1,16 @@
+---
+// Pagina "non trovata": testi modificabili da Testi > Label (in inglese e in italiano).
+import Base from '../layouts/Base.astro';
+import { getSite } from '../site.config';
+import { paths } from '../lib/i18n';
+const en = getSite('en').TEXTS;
+const it = getSite('it').TEXTS;
+---
+<Base title={en.non_trovata_titolo} lang="en" alt={{ en: paths.home('en'), it: paths.home('it') }}>
+  <section class="notfound">
+    <h1 class="page-title">{en.non_trovata_titolo}</h1>
+    <p class="prose-lite">{en.non_trovata_testo}</p>
+    <a class="pill" href={paths.home('en')} data-hover><span>{en.torna_home}</span></a>
+    <p class="prose-lite it-line" lang="it">{it.non_trovata_testo} <a href={paths.home('it')}>{it.torna_home}</a></p>
+  </section>
+</Base>

@@ -37,6 +37,8 @@ const DEFAULT_TEXTS: Record<Lang, Record<string, string>> = {
     min_lettura: 'min read', articolo_precedente: 'Previous article', articolo_successivo: 'Next article',
     cambia_tema: 'Toggle light/dark theme', slider_prev: 'Previous', slider_next: 'Next',
     lingua: 'Language', link_esterni: 'External links', altri_articoli: 'More articles',
+    cta_contatti: "Let's talk", contattami: 'Get in touch', social: 'Social media', leggi: 'Read more',
+    menu_aria: 'Menu', non_trovata_titolo: 'Page not found', non_trovata_testo: 'The page you are looking for does not exist or has moved.', torna_home: 'Back to home',
   },
   it: {
     menu_info: 'Chi sono', menu_articoli: 'Articoli', menu_linkedin: 'LinkedIn', menu_email: 'Email',
@@ -46,6 +48,8 @@ const DEFAULT_TEXTS: Record<Lang, Record<string, string>> = {
     min_lettura: 'min di lettura', articolo_precedente: 'Articolo precedente', articolo_successivo: 'Articolo successivo',
     cambia_tema: 'Cambia tema chiaro/scuro', slider_prev: 'Precedente', slider_next: 'Successivo',
     lingua: 'Lingua', link_esterni: 'Link esterni', altri_articoli: 'Altri articoli',
+    cta_contatti: 'Parliamone', contattami: 'Contattami', social: 'Social', leggi: 'Leggi',
+    menu_aria: 'Menu', non_trovata_titolo: 'Pagina non trovata', non_trovata_testo: 'La pagina che cerchi non esiste o è stata spostata.', torna_home: 'Torna alla home',
   },
 };
 
@@ -61,7 +65,7 @@ function globalLabels(lang: Lang): Record<string, string> {
 }
 
 // ---------- Label di pagina (menu e titolo) e di sezione
-export function pageLabels(lang: Lang, page: PageDef): { menu: string; titolo: string } {
+export function pageLabels(lang: Lang, page: PageDef): { menu: string; titolo: string; descrizione: string } {
   const g = { ...DEFAULT_TEXTS[lang], ...filled((lang === 'it' ? IT : EN).testi) };
   let menu = page.nome;
   let titolo = '';
@@ -70,7 +74,7 @@ export function pageLabels(lang: Lang, page: PageDef): { menu: string; titolo: s
   if (page.id === 'home') menu = g.footer_home;
   const own = group(LAB[lang], `pagine__${keyOf(page.id)}`);
   menu = str(own.menu, menu);
-  return { menu, titolo: str(own.titolo, titolo || menu) };
+  return { menu, titolo: str(own.titolo, titolo || menu), descrizione: str(own.descrizione) };
 }
 
 export function sectionLabels(lang: Lang, page: PageDef, sec: Section): Record<string, string> {
@@ -109,6 +113,10 @@ export function getSite(lang: Lang) {
     SITE_TITLE: str(d.titolo_sito, 'Your name'),
     SITE_MONOGRAM: str(d.monogramma, 'YN'),
     SITE_DESCRIPTION: str(d.descrizione),
+    FAVICON: str(EN.favicon),
+    SOCIAL_IMAGE: str(EN.immagine_social),
+    SITE_URL: str(EN.indirizzo_sito).replace(/\/+$/, ''),
+    ACCENT: str(group(EN, 'aspetto').colore_accento),
     BLOCKS: { footer: asBlock(group(d, 'footer')) },
     LINKS: {
       email: str(contatti.email),

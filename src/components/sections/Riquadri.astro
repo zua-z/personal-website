@@ -1,7 +1,10 @@
 ---
 import Slider from '../Slider.astro';
+import Arrow from '../Arrow.astro';
 import { getArticles } from '../../lib/content';
-const { data, labels, lang } = Astro.props;
+import { paths, LOCALE_TAG } from '../../lib/i18n';
+const { data, labels, lang, texts } = Astro.props;
+const stile = data.stile === 'slider' ? 'slider' : 'cards';
 const quantita = Math.min(12, Math.max(1, Number(data.quantita) || 3));
 const posts = (await getArticles(lang)).slice(0, quantita);
 const config = {
@@ -9,5 +12,34 @@ const config = {
   autoplay: !!data.autoplay,
   intervallo: Math.max(2, Number(data.intervallo) || 5),
 };
+const fmt = new Intl.DateTimeFormat(LOCALE_TAG[lang], { month: 'short', year: 'numeric' });
 ---
-<Slider posts={posts} lang={lang} labels={labels} config={config} />
+{stile === 'slider' ? (
+  <Slider posts={posts} lang={lang} labels={labels} config={config} />
+) : posts.length > 0 && (
+  <section class="section" aria-label={labels.titolo}>
+    <div class="section-head">
+      <h2>{labels.titolo}</h2>
+      {labels.vedi_tutti && (
+        <a class="pill" href={paths.articles(lang)} data-hover><span>{labels.vedi_tutti}</span><span class="arr"><Arrow /></span></a>
+      )}
+    </div>
+    <ul class="cards">
+      {posts.map((p) => (
+        <li class="acard">
+          <a class="acard-link" href={paths.article(lang, p.slug)} data-hover>
+            {p.data.image
+              ? <img class="acard-img" src={p.data.image} alt={p.data.image_alt ?? ''} loading="lazy" decoding="async" />
+              : <span class="acard-img acard-ph" aria-hidden="true">{p.data.title.slice(0, 1)}</span>}
+            <span class="acard-body">
+              {p.data.date && <time datetime={p.data.date.toISOString()}>{fmt.format(p.data.date)}</time>}
+              <strong class="acard-title">{p.data.title}</strong>
+              {p.data.description && <span class="acard-desc">{p.data.description}</span>}
+            </span>
+            <span class="pill acard-pill"><span>{texts.leggi}</span><span class="arr"><Arrow /></span></span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+)}

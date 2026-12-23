@@ -16,11 +16,10 @@ const alt = {
   [other]: hasOther ? paths.article(other, post.slug) : paths.articles(other),
 } as Record<Lang, string>;
 ---
-<Base title={d.title} description={d.description} lang={lang} alt={alt}>
+<Base title={d.title} description={d.description} lang={lang} alt={alt} width="narrow">
   <article data-progress>
     <p class="meta" style="--i:0">
       {d.date && <time datetime={d.date.toISOString()}>{fmt.format(d.date)}</time>}
-      {d.date && <span aria-hidden="true">·</span>}
       <span>{minuti} {TEXTS.min_lettura}</span>
     </p>
     <h1 style="--i:1">{d.title}</h1>
@@ -41,13 +40,13 @@ const alt = {
   <nav class="pager" aria-label={TEXTS.altri_articoli} data-reveal>
     {older ? (
       <a href={paths.article(lang, older.slug)} class="prev">
-        <span class="label">← {TEXTS.articolo_precedente}</span>
+        <span class="label">{TEXTS.articolo_precedente}</span>
         <span class="name">{older.data.title}</span>
       </a>
     ) : <span></span>}
     {newer ? (
       <a href={paths.article(lang, newer.slug)} class="next">
-        <span class="label">{TEXTS.articolo_successivo} →</span>
+        <span class="label">{TEXTS.articolo_successivo}</span>
         <span class="name">{newer.data.title}</span>
       </a>
     ) : <span></span>}

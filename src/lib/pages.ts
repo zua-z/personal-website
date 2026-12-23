@@ -3,8 +3,8 @@ import { marked } from 'marked';
 import { normalizeStruttura, keyOf, DEFAULT_STRUTTURA } from './structure.mjs';
 import type { Lang } from './i18n';
 
-export type Section = { id: string; nome: string; tipo: string };
-export type PageDef = { id: string; nome: string; nel_menu: boolean; sezioni: Section[] };
+export type Section = { id: string; nome: string; tipo: string; visibile?: boolean };
+export type PageDef = { id: string; nome: string; nel_menu: boolean; mostra_titolo?: boolean; sezioni: Section[] };
 
 const files = import.meta.glob('../data/**/*.json', { eager: true, import: 'default' }) as Record<string, any>;
 export const file = (name: string) => files[`../data/${name}`];

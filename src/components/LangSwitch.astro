@@ -14,6 +14,7 @@ const { lang, alt, label } = Astro.props as { lang: Lang; alt: Record<Lang, stri
       aria-label={LANG_NAMES[l]}
       title={LANG_NAMES[l]}
     >
+      <span class="fi">
       {l === 'it' ? (
         <svg viewBox="0 0 3 2" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
           <rect width="1" height="2" fill="#009246" />
@@ -29,6 +30,7 @@ const { lang, alt, label } = Astro.props as { lang: Lang; alt: Record<Lang, stri
           <path d="M30,0 V30 M0,15 H60" stroke="#c8102e" stroke-width="6" />
         </svg>
       )}
+      </span>
     </a>
   ))}
 </div>

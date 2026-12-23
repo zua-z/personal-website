@@ -324,6 +324,62 @@
                   "i18n": true
                 },
                 {
+                  "label": "Pulsante in alto (contatto)",
+                  "name": "generali__cta_contatti",
+                  "widget": "string",
+                  "required": false,
+                  "i18n": true
+                },
+                {
+                  "label": "Menu (descrizione per screen reader)",
+                  "name": "generali__menu_aria",
+                  "widget": "string",
+                  "required": false,
+                  "i18n": true
+                },
+                {
+                  "label": "Pagina non trovata - titolo",
+                  "name": "generali__non_trovata_titolo",
+                  "widget": "string",
+                  "required": false,
+                  "i18n": true
+                },
+                {
+                  "label": "Pagina non trovata - testo",
+                  "name": "generali__non_trovata_testo",
+                  "widget": "string",
+                  "required": false,
+                  "i18n": true
+                },
+                {
+                  "label": "Pagina non trovata - link alla home",
+                  "name": "generali__torna_home",
+                  "widget": "string",
+                  "required": false,
+                  "i18n": true
+                },
+                {
+                  "label": "Home - invito a contattarti",
+                  "name": "generali__contattami",
+                  "widget": "string",
+                  "required": false,
+                  "i18n": true
+                },
+                {
+                  "label": "Home - titolo dei link social",
+                  "name": "generali__social",
+                  "widget": "string",
+                  "required": false,
+                  "i18n": true
+                },
+                {
+                  "label": "Card articolo - testo \"leggi\"",
+                  "name": "generali__leggi",
+                  "widget": "string",
+                  "required": false,
+                  "i18n": true
+                },
+                {
                   "label": "Pulsante tema (accessibilità)",
                   "name": "generali__cambia_tema",
                   "widget": "string",
@@ -365,6 +421,14 @@
                   "i18n": true
                 },
                 {
+                  "label": "Home · Descrizione per i motori di ricerca",
+                  "name": "pagine__home__descrizione",
+                  "widget": "text",
+                  "required": false,
+                  "i18n": true,
+                  "hint": "Una o due frasi: compaiono nei risultati di Google e nelle anteprime quando condividi la pagina."
+                },
+                {
                   "label": "Info · Voce di menu",
                   "name": "pagine__info__menu",
                   "widget": "string",
@@ -379,6 +443,14 @@
                   "i18n": true
                 },
                 {
+                  "label": "Info · Descrizione per i motori di ricerca",
+                  "name": "pagine__info__descrizione",
+                  "widget": "text",
+                  "required": false,
+                  "i18n": true,
+                  "hint": "Una o due frasi: compaiono nei risultati di Google e nelle anteprime quando condividi la pagina."
+                },
+                {
                   "label": "Articoli · Voce di menu",
                   "name": "pagine__articoli__menu",
                   "widget": "string",
@@ -391,6 +463,14 @@
                   "widget": "string",
                   "required": false,
                   "i18n": true
+                },
+                {
+                  "label": "Articoli · Descrizione per i motori di ricerca",
+                  "name": "pagine__articoli__descrizione",
+                  "widget": "text",
+                  "required": false,
+                  "i18n": true,
+                  "hint": "Una o due frasi: compaiono nei risultati di Google e nelle anteprime quando condividi la pagina."
                 }
               ]
             },
@@ -443,6 +523,21 @@
                 {
                   "label": "Città",
                   "name": "presentazione__citta",
+                  "widget": "string",
+                  "required": false,
+                  "i18n": true
+                },
+                {
+                  "label": "Foto (facoltativa)",
+                  "name": "presentazione__foto",
+                  "widget": "image",
+                  "required": false,
+                  "i18n": "duplicate",
+                  "hint": "Compare accanto al testo di presentazione. Meglio una foto verticale (4:5)."
+                },
+                {
+                  "label": "Descrizione della foto (accessibilità)",
+                  "name": "presentazione__foto_alt",
                   "widget": "string",
                   "required": false,
                   "i18n": true
@@ -532,6 +627,24 @@
               "label": "Riquadri ultimi articoli (Riquadri ultimi articoli)",
               "fields": [
                 {
+                  "label": "Aspetto",
+                  "name": "riquadri__stile",
+                  "widget": "select",
+                  "required": false,
+                  "default": "cards",
+                  "i18n": "duplicate",
+                  "options": [
+                    {
+                      "label": "Card (la più recente è piena di arancione)",
+                      "value": "cards"
+                    },
+                    {
+                      "label": "Slider con le immagini di copertina",
+                      "value": "slider"
+                    }
+                  ]
+                },
+                {
                   "label": "Quanti articoli mostrare",
                   "name": "riquadri__quantita",
                   "widget": "number",
@@ -543,7 +656,7 @@
                   "i18n": "duplicate"
                 },
                 {
-                  "label": "Riquadri visibili contemporaneamente (computer)",
+                  "label": "Riquadri visibili contemporaneamente (solo slider, computer)",
                   "name": "riquadri__visibili",
                   "widget": "number",
                   "required": false,
@@ -712,7 +825,31 @@
                   "widget": "text",
                   "required": false,
                   "i18n": true,
-                  "hint": "Usata dai motori di ricerca."
+                  "hint": "Usata dai motori di ricerca quando una pagina non ha una descrizione sua (si imposta in Label › Pagine e menu)."
+                },
+                {
+                  "label": "Indirizzo del sito",
+                  "name": "indirizzo_sito",
+                  "widget": "string",
+                  "required": false,
+                  "i18n": "duplicate",
+                  "hint": "Per esempio https://tuodominio.it (senza barra finale). Serve per le anteprime social e per i collegamenti del pannello. Dopo averlo cambiato, il pannello si aggiorna alla prossima pubblicazione."
+                },
+                {
+                  "label": "Icona della scheda (favicon)",
+                  "name": "favicon",
+                  "widget": "image",
+                  "required": false,
+                  "i18n": "duplicate",
+                  "hint": "Immagine quadrata (PNG o SVG), meglio almeno 64 x 64 px. Compare nella scheda del browser."
+                },
+                {
+                  "label": "Immagine per le anteprime social",
+                  "name": "immagine_social",
+                  "widget": "image",
+                  "required": false,
+                  "i18n": "duplicate",
+                  "hint": "Compare quando condividi il sito su LinkedIn, WhatsApp e simili. Formato consigliato 1200 x 630 px. Richiede l'Indirizzo del sito qui sopra."
                 },
                 {
                   "label": "Piè di pagina · Passa a HTML",
@@ -844,6 +981,14 @@
                   "required": false,
                   "default": true,
                   "i18n": "duplicate"
+                },
+                {
+                  "label": "Colore dell'accento",
+                  "name": "aspetto__colore_accento",
+                  "widget": "color",
+                  "required": false,
+                  "i18n": "duplicate",
+                  "hint": "Lascia vuoto per l'arancione originale. Scegli un colore vivace: sul tema chiaro viene scurito in automatico per restare leggibile."
                 }
               ]
             }
@@ -880,11 +1025,19 @@
           "default": true
         },
         {
+          "label": "Mostra il titolo della pagina in alto",
+          "name": "mostra_titolo",
+          "widget": "boolean",
+          "required": false,
+          "default": true,
+          "hint": "Disattivalo se la prima sezione ha già un suo titolo grande."
+        },
+        {
           "label": "Sezioni della pagina",
           "name": "sezioni",
           "widget": "list",
           "required": false,
-          "summary": "{{fields.nome}} · {{fields.tipo}}",
+          "summary": "{{fields.nome}} ({{fields.tipo}})",
           "hint": "Aggiungi, elimina o trascina le sezioni per comporre la pagina. Dopo la pubblicazione (1-2 minuti) ricarica il pannello: i campi della sezione compaiono in Testi › Contenuti e, se ha etichette, in Testi › Label.",
           "fields": [
             {
@@ -899,6 +1052,14 @@
               "widget": "string",
               "required": false,
               "hint": "Facoltativo: se è vuoto si ricava dal nome. Non cambiarlo dopo aver scritto i contenuti."
+            },
+            {
+              "label": "Visibile sul sito",
+              "name": "visibile",
+              "widget": "boolean",
+              "required": false,
+              "default": true,
+              "hint": "Spegnilo per nascondere la sezione senza cancellarla: i contenuti restano e puoi riaccenderla quando vuoi."
             },
             {
               "label": "Tipo di sezione",
@@ -922,6 +1083,22 @@
                 {
                   "label": "Riquadri ultimi articoli",
                   "value": "riquadri"
+                },
+                {
+                  "label": "Passi numerati",
+                  "value": "passi"
+                },
+                {
+                  "label": "Elenco con titolo e voci",
+                  "value": "voci"
+                },
+                {
+                  "label": "Invito finale",
+                  "value": "cta"
+                },
+                {
+                  "label": "Galleria di immagini",
+                  "value": "galleria"
                 },
                 {
                   "label": "Elenco ultimi articoli",

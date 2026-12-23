@@ -1,18 +1,57 @@
 ---
+import Arrow from '../Arrow.astro';
 import { renderMd } from '../../lib/pages';
-const { data } = Astro.props;
+import { normalizeUrl, isExternal } from '../../lib/url';
+const { data, links, texts } = Astro.props;
 const words = String(data.nome ?? '').split(/\s+/).filter(Boolean);
 const bio = data.usa_html ? String(data.html ?? '') : renderMd(String(data.testo ?? ''));
+const contact = links?.email ? normalizeUrl(links.email) : '';
+const socials = [
+  ...(links?.linkedin ? [{ etichetta: texts.menu_linkedin, url: links.linkedin }] : []),
+  ...((links?.altri ?? []).map((l: any) => ({ etichetta: l.etichetta || l.url, url: l.url }))),
+];
 ---
 <section class="hero">
-  {words.length > 0 && (
-    <h1 aria-label={data.nome}>
-      {words.map((w, i) => (
-        <><span class="w" aria-hidden="true"><span style={`--w:${i}`}>{w}</span></span>{' '}</>
-      ))}
+  <div class="hero-top">
+    <h1 aria-label={[data.nome, data.ruolo].filter(Boolean).join(' - ')}>
+      {words.length > 0 && (
+        <span class="name">
+          {words.map((w, i) => (
+            <><span class="w" aria-hidden="true"><span style={`--w:${i}`}>{w}</span></span>{' '}</>
+          ))}
+        </span>
+      )}
+      {data.ruolo && <span class="role-line" aria-hidden="true"><span class="w"><span style={`--w:${words.length}`}>{data.ruolo}</span></span></span>}
     </h1>
-  )}
-  {data.ruolo && <p class="role" style="--i:1">{data.ruolo}</p>}
-  {data.citta && <p class="location" style="--i:2"><span class="dot" aria-hidden="true"></span>{data.citta}</p>}
-  {bio && <div class="bio-html" style="--i:3" set:html={bio} />}
+    {contact && (
+      <a class="round-cta" href={contact} data-hover>
+        <span class="rc"><Arrow /></span>
+        <span class="rc-label">{texts.contattami}</span>
+      </a>
+    )}
+  </div>
+
+  <div class="hero-bottom">
+    {data.foto && (
+      <figure class="portrait" style="--i:2">
+        <img src={data.foto} alt={data.foto_alt ?? ''} loading="eager" />
+      </figure>
+    )}
+    <div class="hero-bio" style="--i:3">
+      {data.citta && <p class="location"><span class="dot" aria-hidden="true"></span>{data.citta}</p>}
+      {bio && <div class="bio-html" set:html={bio} />}
+    </div>
+    {socials.length > 0 && (
+      <div class="hero-social" style="--i:4">
+        <p class="social-label">{texts.social}</p>
+        <div class="pills">
+          {socials.map((l, i) => (
+            <a class={`pill ${i === 0 ? 'pill-solid' : ''}`} href={l.url} target={isExternal(l.url) ? '_blank' : undefined} rel="noopener noreferrer" data-hover>
+              <span>{l.etichetta}</span><span class="arr"><Arrow /></span>
+            </a>
+          ))}
+        </div>
+      </div>
+    )}
+  </div>
 </section>
