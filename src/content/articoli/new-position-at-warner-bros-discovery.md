@@ -1,6 +1,6 @@
 ---
 title: New Position at Warner Bros Discovery
-date: 2026-12-20
+date: 2025-09-01
 description: |-
   A new adventure at Warner Bros. Discovery has officially started for me on September 1st 2025!
 
