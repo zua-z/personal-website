@@ -1,581 +1,1058 @@
-backend:
-  name: github
-  repo: zua-z/personal-website
-  branch: main
-site_url: https://personal-website.zuanazzienrico.workers.dev
-display_url: https://personal-website.zuanazzienrico.workers.dev
-i18n:
-  structure: multiple_files
-  locales:
-  - en
-  - it
-  default_locale: en
-  omit_default_locale_from_file_path: true
-  initial_locales: all
-media_folder: public/images/uploads
-public_folder: /images/uploads
-locale: it
-media_libraries:
-  all:
-    slugify_filename: true
-    max_file_size: 15728640
-    transformations:
-      raster_image:
-        format: webp
-        quality: 85
-        width: 1920
-        height: 1920
-collections:
-- name: articoli
-  label: Articoli
-  label_singular: Articolo
-  folder: src/content/articoli
-  create: true
-  delete: true
-  duplicate: true
-  extension: md
-  slug: '{{slug}}'
-  summary: '{{title}} ({{date}})'
-  sortable_fields:
-  - date
-  - title
-  preview_path: articles/{{slug}}
-  bulk_edit:
-    fields:
-    - title
-    - date
-    - draft
-  view_filters:
-  - label: Bozze
-    field: draft
-    pattern: true
-  - label: Pubblicati
-    field: draft
-    pattern: false
-  - label: Con immagine
-    field: image
-    pattern: .+
-  view_groups:
-  - label: Anno
-    field: date
-    pattern: \d{4}
-  - label: Bozze
-    field: draft
-  field_groups:
-  - name: contenuto
-    label: Contenuto
-    fields:
-    - label: Titolo
-      name: title
-      widget: string
-      i18n: true
-    - label: Data di pubblicazione
-      name: date
-      widget: datetime
-      format: YYYY-MM-DD
-      date_format: YYYY-MM-DD
-      time_format: false
-      i18n: duplicate
-    - label: Riassunto breve
-      name: description
-      widget: text
-      required: false
-      hint: Appare nell'elenco degli articoli e sotto il titolo.
-      i18n: true
-    - label: Scrivi l'articolo in HTML
-      name: usa_html
-      widget: boolean
-      default: false
-      hint: 'Interruttore: attivo = usa il codice HTML; spento = usa il testo normale. Salvando, il contenuto dell''altra modalità viene eliminato.'
-      i18n: duplicate
-    - label: Testo
-      name: body
-      widget: markdown
-      condition:
-        field: usa_html
-        eq: false
-      hint: 'Barra degli strumenti: grassetto, elenchi, link, tabelle, codice. Con il pulsante "Immagine con misura" scegli larghezza, posizione e didascalia. Puoi scrivere anche tag HTML.'
-      i18n: true
-    - label: Codice HTML
-      name: html
-      widget: text
-      required: false
-      condition:
-        field: usa_html
-        eq: true
-      hint: Incolla qui il codice HTML (iframe, video, tabelle, link...). Viene inserito così com'è.
-      i18n: true
-  - name: immagine
-    label: Immagine
-    fields:
-    - label: Immagine di copertina
-      name: image
-      widget: image
-      required: false
-      media_libraries:
-        all:
-          transformations:
-            raster_image:
-              format: webp
-              quality: 85
-              width: 1600
-              height: 1200
-              fit: aspect-crop
-      hint: Compare nel riquadro in home e, se vuoi, in cima all'articolo. Viene ridimensionata e ritagliata in automatico in formato 4:3 (max 1600 px). Per scegliere tu il ritaglio usa il pulsante Modifica
-        sull'immagine prima di caricarla.
-      i18n: duplicate
-    - label: Descrizione dell'immagine (accessibilità)
-      name: image_alt
-      widget: string
-      required: false
-      i18n: true
-    - label: Mostra l'immagine anche dentro l'articolo
-      name: image_in_article
-      widget: boolean
-      default: true
-      i18n: duplicate
-  - name: pubblicazione
-    label: Etichette e pubblicazione
-    fields:
-    - label: Etichette
-      name: tags
-      widget: list
-      required: false
-      default: []
-      hint: Parole chiave per filtrare gli articoli (es. scacchi, finanza).
-      i18n: true
-    - label: Bozza (non pubblicare)
-      name: draft
-      widget: boolean
-      default: false
-      hint: Se attivo, l'articolo non compare sul sito.
-      i18n: duplicate
-  i18n: true
-- name: sito
-  label: Sito e pagine
-  files:
-  - label: Home e impostazioni
-    name: sito
-    file: src/data/sito.{{locale}}.json
-    field_groups:
-    - name: generale
-      label: Generale
-      fields:
-      - label: Nome del sito
-        name: titolo_sito
-        widget: string
-        hint: Compare nel titolo della scheda del browser e nel piè di pagina.
-        i18n: duplicate
-      - label: Monogramma (in alto a sinistra)
-        name: monogramma
-        widget: string
-        hint: Due o tre lettere, per esempio le tue iniziali.
-        i18n: duplicate
-      - label: Descrizione del sito
-        name: descrizione
-        widget: text
-        hint: Usata dai motori di ricerca.
-        i18n: true
-      - label: Testo nel piè di pagina
-        name: footer
-        widget: object
-        collapsed: false
-        fields:
-        - label: Passa a HTML
-          name: usa_html
-          widget: boolean
-          default: false
-          hint: 'Interruttore: attivo = usa il codice HTML; spento = usa il testo normale. Salvando, il contenuto dell''altra modalità viene eliminato.'
-          i18n: duplicate
-        - label: Testo normale
-          name: testo
-          widget: text
-          required: false
-          condition:
-            field: usa_html
-            eq: false
-          hint: Una riga vuota separa i paragrafi.
-          i18n: true
-        - label: Codice HTML
-          name: html
-          widget: text
-          required: false
-          condition:
-            field: usa_html
-            eq: true
-          hint: Incolla qui il codice HTML (iframe, video, tabelle, link...). Viene inserito così com'è.
-          i18n: true
-        hint: 'Facoltativo: una nota o un avviso sotto i link in fondo a ogni pagina.'
-        i18n: true
-    - name: home
-      label: Home
-      fields:
-      - label: Presentazione
-        name: hero
-        widget: object
-        fields:
-        - label: Nome
-          name: nome
-          widget: string
-          i18n: duplicate
-        - label: Ruolo o mestiere
-          name: ruolo
-          widget: string
-          i18n: true
-        - label: Città
-          name: citta
-          widget: string
-          i18n: true
-        - label: Scrivi la presentazione in HTML
-          name: bio_usa_html
-          widget: boolean
-          default: false
-          hint: 'Interruttore: attivo = usa il codice HTML; spento = usa il testo normale. Salvando, il contenuto dell''altra modalità viene eliminato.'
-          i18n: duplicate
-        - label: Testo di presentazione
-          name: bio
-          widget: list
-          hint: Un elemento per ogni paragrafo.
-          condition:
-            field: bio_usa_html
-            eq: false
-          field:
-            label: Paragrafo
-            name: paragrafo
-            widget: text
-          i18n: true
-        - label: Codice HTML
-          name: bio_html
-          widget: text
-          required: false
-          condition:
-            field: bio_usa_html
-            eq: true
-          hint: Incolla qui il codice HTML (iframe, video, tabelle, link...). Viene inserito così com'è.
-          i18n: true
-        i18n: true
-      - label: Blocco sotto la presentazione
-        name: blocco_alto
-        widget: object
-        collapsed: true
-        fields:
-        - label: Passa a HTML
-          name: usa_html
-          widget: boolean
-          default: false
-          hint: 'Interruttore: attivo = usa il codice HTML; spento = usa il testo normale. Salvando, il contenuto dell''altra modalità viene eliminato.'
-          i18n: duplicate
-        - label: Testo normale
-          name: testo
-          widget: text
-          required: false
-          condition:
-            field: usa_html
-            eq: false
-          hint: Una riga vuota separa i paragrafi.
-          i18n: true
-        - label: Codice HTML
-          name: html
-          widget: text
-          required: false
-          condition:
-            field: usa_html
-            eq: true
-          hint: Incolla qui il codice HTML (iframe, video, tabelle, link...). Viene inserito così com'è.
-          i18n: true
-        hint: 'Facoltativo: testo o HTML mostrato subito dopo la presentazione.'
-        i18n: true
-      - label: Riquadri con gli ultimi articoli
-        name: riquadri
-        widget: object
-        collapsed: false
-        hint: I riquadri mostrano in automatico gli ultimi articoli. L'immagine si imposta in ogni articolo, nella scheda Immagine.
-        fields:
-        - label: Mostra i riquadri
-          name: mostra
-          widget: boolean
-          default: true
-          i18n: duplicate
-        - label: Titolo della sezione
-          name: titolo
-          widget: string
-          default: Ultimi articoli
-          i18n: true
-        - label: Quanti articoli mostrare
-          name: quantita
-          widget: number
-          value_type: int
-          min: 1
-          max: 12
-          default: 3
-          i18n: duplicate
-        - label: Riquadri visibili contemporaneamente (computer)
-          name: visibili
-          widget: number
-          value_type: int
-          min: 1
-          max: 5
-          default: 3
-          i18n: duplicate
-        - label: Scorrimento automatico
-          name: autoplay
-          widget: boolean
-          default: false
-          i18n: duplicate
-        - label: Secondi tra uno scorrimento e l'altro
-          name: intervallo
-          widget: number
-          value_type: int
-          min: 2
-          max: 30
-          default: 5
-          condition:
-            field: autoplay
-            eq: true
-          i18n: duplicate
-        - label: Mostra anche l'elenco testuale degli ultimi articoli
-          name: mostra_elenco
-          widget: boolean
-          default: false
-          hint: Sotto i riquadri, con titoli e date.
-          i18n: duplicate
-        i18n: true
-      - label: Blocco in fondo alla home
-        name: blocco_basso
-        widget: object
-        collapsed: true
-        fields:
-        - label: Passa a HTML
-          name: usa_html
-          widget: boolean
-          default: false
-          hint: 'Interruttore: attivo = usa il codice HTML; spento = usa il testo normale. Salvando, il contenuto dell''altra modalità viene eliminato.'
-          i18n: duplicate
-        - label: Testo normale
-          name: testo
-          widget: text
-          required: false
-          condition:
-            field: usa_html
-            eq: false
-          hint: Una riga vuota separa i paragrafi.
-          i18n: true
-        - label: Codice HTML
-          name: html
-          widget: text
-          required: false
-          condition:
-            field: usa_html
-            eq: true
-          hint: Incolla qui il codice HTML (iframe, video, tabelle, link...). Viene inserito così com'è.
-          i18n: true
-        hint: 'Facoltativo: testo o HTML mostrato in fondo alla home.'
-        i18n: true
-    - name: contatti
-      label: Contatti e link
-      fields:
-      - label: Contatti e link esterni
-        name: contatti
-        widget: object
-        fields:
-        - label: Email
-          name: email
-          widget: string
-          required: false
-          hint: Scrivi l'indirizzo (nome@dominio.it) oppure un link mailto:.
-          i18n: duplicate
-        - label: Link LinkedIn (lascia vuoto per nasconderlo)
-          name: linkedin
-          widget: string
-          required: false
-          hint: Scrivi il link completo, per esempio https://www.linkedin.com/in/tuo-nome
-          i18n: duplicate
-        - label: Altri link esterni (in fondo alla pagina)
-          name: altri_link
-          widget: list
-          required: false
-          summary: '{{fields.etichetta}}'
-          hint: Instagram, GitHub, WhatsApp... Il link viene usato esattamente come lo scrivi.
-          fields:
-          - label: Etichetta
-            name: etichetta
-            widget: string
-          - label: Link
-            name: url
-            widget: string
-            hint: Scrivi il link completo, per esempio https://www.linkedin.com/in/tuo-nome
-          i18n: true
-        i18n: true
-    - name: aspetto
-      label: Aspetto ed effetti
-      fields:
-      - label: Aspetto ed effetti
-        name: aspetto
-        widget: object
-        fields:
-        - label: Tema iniziale
-          name: tema_predefinito
-          widget: select
-          options:
-          - label: Scuro
-            value: scuro
-          - label: Chiaro
-            value: chiaro
-          - label: Come il dispositivo
-            value: sistema
-          default: scuro
-          hint: Chi usa il pulsante del tema vede la propria scelta.
-          i18n: duplicate
-        - label: Mostra il pulsante per cambiare tema
-          name: mostra_pulsante_tema
-          widget: boolean
-          default: true
-          i18n: duplicate
-        - label: Cursore circolare personalizzato
-          name: cursore_personalizzato
-          widget: boolean
-          default: true
-          i18n: duplicate
-        - label: Alone arancione che segue il mouse
-          name: alone_mouse
-          widget: boolean
-          default: true
-          i18n: duplicate
-        i18n: true
-    - name: scritte
-      label: Menu e scritte
-      fields:
-      - label: Scritte del sito
-        name: testi
-        widget: object
-        hint: Se lasci un campo vuoto, il sito usa il testo di default.
-        fields:
-        - label: Menu - Info
-          name: menu_info
-          widget: string
-          required: false
-          i18n: true
-        - label: Menu - Articoli
-          name: menu_articoli
-          widget: string
-          required: false
-          i18n: true
-        - label: Menu - LinkedIn
-          name: menu_linkedin
-          widget: string
-          required: false
-          i18n: true
-        - label: Menu - Email
-          name: menu_email
-          widget: string
-          required: false
-          i18n: true
-        - label: Piè di pagina - Home
-          name: footer_home
-          widget: string
-          required: false
-          i18n: true
-        - label: Home - titolo dell'elenco articoli
-          name: home_titolo_articoli
-          widget: string
-          required: false
-          i18n: true
-        - label: Link "Vedi tutti"
-          name: vedi_tutti
-          widget: string
-          required: false
-          i18n: true
-        - label: Titolo della pagina elenco articoli
-          name: titolo_pagina_articoli
-          widget: string
-          required: false
-          i18n: true
-        - label: Messaggio quando non ci sono articoli
-          name: nessun_articolo
-          widget: string
-          required: false
-          i18n: true
-        - label: Link in fondo all'articolo
-          name: torna_articoli
-          widget: string
-          required: false
-          i18n: true
-        - label: Elenco articoli - testo nel campo di ricerca
-          name: cerca_placeholder
-          widget: string
-          required: false
-          i18n: true
-        - label: Elenco articoli - filtro "tutti"
-          name: filtro_tutti
-          widget: string
-          required: false
-          i18n: true
-        - label: Elenco articoli - nessun risultato di ricerca
-          name: nessun_risultato
-          widget: string
-          required: false
-          i18n: true
-        - label: Articolo - "min di lettura"
-          name: min_lettura
-          widget: string
-          required: false
-          i18n: true
-        - label: Articolo - link all'articolo precedente
-          name: articolo_precedente
-          widget: string
-          required: false
-          i18n: true
-        - label: Articolo - link all'articolo successivo
-          name: articolo_successivo
-          widget: string
-          required: false
-          i18n: true
-        - label: Pulsante tema (accessibilità)
-          name: cambia_tema
-          widget: string
-          required: false
-          i18n: true
-        - label: Riquadri - freccia indietro (accessibilità)
-          name: slider_prev
-          widget: string
-          required: false
-          i18n: true
-        - label: Riquadri - freccia avanti (accessibilità)
-          name: slider_next
-          widget: string
-          required: false
-          i18n: true
-        i18n: true
-    i18n: true
-  - label: Pagina Info
-    name: info
-    file: src/content/pagine/info.{{locale}}.md
-    fields:
-    - label: Titolo
-      name: title
-      widget: string
-      i18n: true
-    - label: Scrivi la pagina in HTML
-      name: usa_html
-      widget: boolean
-      default: false
-      hint: 'Interruttore: attivo = usa il codice HTML; spento = usa il testo normale. Salvando, il contenuto dell''altra modalità viene eliminato.'
-      i18n: duplicate
-    - label: Testo
-      name: body
-      widget: markdown
-      condition:
-        field: usa_html
-        eq: false
-      hint: 'Barra degli strumenti: grassetto, elenchi, link, tabelle, codice. Con il pulsante "Immagine con misura" scegli larghezza, posizione e didascalia. Puoi scrivere anche tag HTML.'
-      i18n: true
-    - label: Codice HTML
-      name: html
-      widget: text
-      required: false
-      condition:
-        field: usa_html
-        eq: true
-      hint: Incolla qui il codice HTML (iframe, video, tabelle, link...). Viene inserito così com'è.
-      i18n: true
-    i18n: true
+# Generato da scripts/gen-config.mjs a partire da src/data/struttura.json: non modificare a mano.
+{
+  "backend": {
+    "name": "github",
+    "repo": "zua-z/personal-website",
+    "branch": "main"
+  },
+  "site_url": "https://personal-website.zuanazzienrico.workers.dev",
+  "display_url": "https://personal-website.zuanazzienrico.workers.dev",
+  "i18n": {
+    "structure": "multiple_files",
+    "locales": [
+      "en",
+      "it"
+    ],
+    "default_locale": "en",
+    "omit_default_locale_from_file_path": true,
+    "initial_locales": "all"
+  },
+  "media_folder": "public/images/uploads",
+  "public_folder": "/images/uploads",
+  "locale": "it",
+  "media_libraries": {
+    "all": {
+      "slugify_filename": true,
+      "max_file_size": 15728640,
+      "transformations": {
+        "raster_image": {
+          "format": "webp",
+          "quality": 85,
+          "width": 1920,
+          "height": 1920
+        }
+      }
+    }
+  },
+  "collections": [
+    {
+      "name": "articoli",
+      "label": "Articoli",
+      "label_singular": "Articolo",
+      "folder": "src/content/articoli",
+      "create": true,
+      "delete": true,
+      "duplicate": true,
+      "reorder": true,
+      "extension": "md",
+      "slug": "{{slug}}",
+      "summary": "{{title}}",
+      "sortable_fields": [
+        "date",
+        "title"
+      ],
+      "preview_path": "articles/{{slug}}",
+      "i18n": true,
+      "bulk_edit": {
+        "fields": [
+          "title",
+          "date",
+          "draft"
+        ]
+      },
+      "view_filters": [
+        {
+          "label": "Bozze",
+          "field": "draft",
+          "pattern": true
+        },
+        {
+          "label": "Pubblicati",
+          "field": "draft",
+          "pattern": false
+        },
+        {
+          "label": "Con immagine",
+          "field": "image",
+          "pattern": ".+"
+        }
+      ],
+      "view_groups": [
+        {
+          "label": "Anno",
+          "field": "date",
+          "pattern": "\\d{4}"
+        },
+        {
+          "label": "Bozze",
+          "field": "draft"
+        }
+      ],
+      "field_groups": [
+        {
+          "name": "contenuto",
+          "label": "Contenuto",
+          "fields": [
+            {
+              "label": "Titolo",
+              "name": "title",
+              "widget": "string",
+              "required": false,
+              "i18n": true
+            },
+            {
+              "label": "Data di pubblicazione",
+              "name": "date",
+              "widget": "datetime",
+              "required": false,
+              "format": "YYYY-MM-DD",
+              "date_format": "YYYY-MM-DD",
+              "time_format": false,
+              "i18n": "duplicate"
+            },
+            {
+              "label": "Riassunto breve",
+              "name": "description",
+              "widget": "text",
+              "required": false,
+              "i18n": true,
+              "hint": "Appare nell'elenco degli articoli e sotto il titolo."
+            },
+            {
+              "label": "Scrivi l'articolo in HTML",
+              "name": "usa_html",
+              "widget": "boolean",
+              "required": false,
+              "default": false,
+              "hint": "Interruttore: attivo = usa il codice HTML; spento = usa il testo normale. Salvando, il contenuto dell'altra modalità viene eliminato.",
+              "i18n": "duplicate"
+            },
+            {
+              "label": "Testo",
+              "name": "body",
+              "widget": "markdown",
+              "required": false,
+              "condition": {
+                "field": "usa_html",
+                "eq": false
+              },
+              "i18n": true,
+              "hint": "Barra degli strumenti: grassetto, elenchi, link, tabelle, codice. Con il pulsante \"Immagine con misura\" scegli larghezza, posizione e didascalia. Puoi scrivere anche tag HTML."
+            },
+            {
+              "label": "Codice HTML",
+              "name": "html",
+              "widget": "text",
+              "required": false,
+              "condition": {
+                "field": "usa_html",
+                "eq": true
+              },
+              "i18n": true,
+              "hint": "Incolla qui il codice HTML (iframe, video, tabelle, link...). Viene inserito così com'è."
+            }
+          ]
+        },
+        {
+          "name": "immagine",
+          "label": "Immagine",
+          "fields": [
+            {
+              "label": "Immagine di copertina",
+              "name": "image",
+              "widget": "image",
+              "required": false,
+              "i18n": "duplicate",
+              "media_libraries": {
+                "all": {
+                  "transformations": {
+                    "raster_image": {
+                      "format": "webp",
+                      "quality": 85,
+                      "width": 1600,
+                      "height": 1200,
+                      "fit": "aspect-crop"
+                    }
+                  }
+                }
+              },
+              "hint": "Compare nel riquadro in home e, se vuoi, in cima all'articolo. Viene ridimensionata e ritagliata in automatico in formato 4:3 (max 1600 px). Per scegliere tu il ritaglio usa il pulsante Modifica sull'immagine prima di caricarla."
+            },
+            {
+              "label": "Descrizione dell'immagine (accessibilità)",
+              "name": "image_alt",
+              "widget": "string",
+              "required": false,
+              "i18n": true
+            },
+            {
+              "label": "Mostra l'immagine anche dentro l'articolo",
+              "name": "image_in_article",
+              "widget": "boolean",
+              "required": false,
+              "default": true,
+              "i18n": "duplicate"
+            }
+          ]
+        },
+        {
+          "name": "pubblicazione",
+          "label": "Etichette e pubblicazione",
+          "fields": [
+            {
+              "label": "Etichette",
+              "name": "tags",
+              "widget": "list",
+              "required": false,
+              "default": [],
+              "i18n": true,
+              "hint": "Parole chiave per filtrare gli articoli (es. scacchi, finanza)."
+            },
+            {
+              "label": "Bozza (non pubblicare)",
+              "name": "draft",
+              "widget": "boolean",
+              "required": false,
+              "default": false,
+              "i18n": "duplicate",
+              "hint": "Se attivo, l'articolo non compare sul sito."
+            },
+            {
+              "label": "Posizione",
+              "name": "order",
+              "widget": "number",
+              "required": false,
+              "value_type": "int",
+              "min": 1,
+              "i18n": "duplicate",
+              "hint": "Si imposta trascinando gli articoli nell'elenco (pulsante Riordina). L'ordine scelto è quello mostrato sul sito. Gli articoli senza posizione, per esempio i nuovi, compaiono in alto."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "testi",
+      "label": "Testi",
+      "files": [
+        {
+          "label": "Label",
+          "name": "label",
+          "file": "src/data/label.{{locale}}.json",
+          "i18n": true,
+          "field_groups": [
+            {
+              "name": "generali",
+              "label": "Generali",
+              "fields": [
+                {
+                  "label": "Testi fissi del sito",
+                  "name": "generali",
+                  "widget": "object",
+                  "required": false,
+                  "i18n": true,
+                  "collapsed": false,
+                  "fields": [
+                    {
+                      "label": "Menu - LinkedIn",
+                      "name": "menu_linkedin",
+                      "widget": "string",
+                      "required": false,
+                      "i18n": true
+                    },
+                    {
+                      "label": "Menu - Email",
+                      "name": "menu_email",
+                      "widget": "string",
+                      "required": false,
+                      "i18n": true
+                    },
+                    {
+                      "label": "Piè di pagina - Home",
+                      "name": "footer_home",
+                      "widget": "string",
+                      "required": false,
+                      "i18n": true
+                    },
+                    {
+                      "label": "Messaggio quando non ci sono articoli",
+                      "name": "nessun_articolo",
+                      "widget": "string",
+                      "required": false,
+                      "i18n": true
+                    },
+                    {
+                      "label": "Link in fondo all'articolo",
+                      "name": "torna_articoli",
+                      "widget": "string",
+                      "required": false,
+                      "i18n": true
+                    },
+                    {
+                      "label": "Elenco articoli - testo nel campo di ricerca",
+                      "name": "cerca_placeholder",
+                      "widget": "string",
+                      "required": false,
+                      "i18n": true
+                    },
+                    {
+                      "label": "Elenco articoli - filtro \"tutti\"",
+                      "name": "filtro_tutti",
+                      "widget": "string",
+                      "required": false,
+                      "i18n": true
+                    },
+                    {
+                      "label": "Elenco articoli - nessun risultato di ricerca",
+                      "name": "nessun_risultato",
+                      "widget": "string",
+                      "required": false,
+                      "i18n": true
+                    },
+                    {
+                      "label": "Articolo - \"min di lettura\"",
+                      "name": "min_lettura",
+                      "widget": "string",
+                      "required": false,
+                      "i18n": true
+                    },
+                    {
+                      "label": "Articolo - link all'articolo precedente",
+                      "name": "articolo_precedente",
+                      "widget": "string",
+                      "required": false,
+                      "i18n": true
+                    },
+                    {
+                      "label": "Articolo - link all'articolo successivo",
+                      "name": "articolo_successivo",
+                      "widget": "string",
+                      "required": false,
+                      "i18n": true
+                    },
+                    {
+                      "label": "Pulsante tema (accessibilità)",
+                      "name": "cambia_tema",
+                      "widget": "string",
+                      "required": false,
+                      "i18n": true
+                    },
+                    {
+                      "label": "Riquadri - freccia indietro (accessibilità)",
+                      "name": "slider_prev",
+                      "widget": "string",
+                      "required": false,
+                      "i18n": true
+                    },
+                    {
+                      "label": "Riquadri - freccia avanti (accessibilità)",
+                      "name": "slider_next",
+                      "widget": "string",
+                      "required": false,
+                      "i18n": true
+                    }
+                  ],
+                  "hint": "Se lasci un campo vuoto, il sito usa il testo di default nella lingua giusta."
+                }
+              ]
+            },
+            {
+              "name": "pagine",
+              "label": "Pagine e menu",
+              "fields": [
+                {
+                  "label": "Titoli e voci di menu delle pagine",
+                  "name": "pagine",
+                  "widget": "object",
+                  "required": false,
+                  "i18n": true,
+                  "collapsed": false,
+                  "fields": [
+                    {
+                      "label": "Home",
+                      "name": "home",
+                      "widget": "object",
+                      "required": false,
+                      "i18n": true,
+                      "collapsed": true,
+                      "fields": [
+                        {
+                          "label": "Voce di menu",
+                          "name": "menu",
+                          "widget": "string",
+                          "required": false,
+                          "i18n": true
+                        },
+                        {
+                          "label": "Titolo della pagina",
+                          "name": "titolo",
+                          "widget": "string",
+                          "required": false,
+                          "i18n": true
+                        }
+                      ]
+                    },
+                    {
+                      "label": "Info",
+                      "name": "info",
+                      "widget": "object",
+                      "required": false,
+                      "i18n": true,
+                      "collapsed": true,
+                      "fields": [
+                        {
+                          "label": "Voce di menu",
+                          "name": "menu",
+                          "widget": "string",
+                          "required": false,
+                          "i18n": true
+                        },
+                        {
+                          "label": "Titolo della pagina",
+                          "name": "titolo",
+                          "widget": "string",
+                          "required": false,
+                          "i18n": true
+                        }
+                      ]
+                    },
+                    {
+                      "label": "Articoli",
+                      "name": "articoli",
+                      "widget": "object",
+                      "required": false,
+                      "i18n": true,
+                      "collapsed": true,
+                      "fields": [
+                        {
+                          "label": "Voce di menu",
+                          "name": "menu",
+                          "widget": "string",
+                          "required": false,
+                          "i18n": true
+                        },
+                        {
+                          "label": "Titolo della pagina",
+                          "name": "titolo",
+                          "widget": "string",
+                          "required": false,
+                          "i18n": true
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "sezioni",
+              "label": "Sezioni",
+              "fields": [
+                {
+                  "label": "Etichette delle sezioni",
+                  "name": "sezioni",
+                  "widget": "object",
+                  "required": false,
+                  "i18n": true,
+                  "collapsed": false,
+                  "fields": [
+                    {
+                      "label": "Home › Riquadri ultimi articoli",
+                      "name": "home_riquadri",
+                      "widget": "object",
+                      "required": false,
+                      "i18n": true,
+                      "collapsed": true,
+                      "fields": [
+                        {
+                          "label": "Titolo della sezione",
+                          "name": "titolo",
+                          "widget": "string",
+                          "required": false,
+                          "i18n": true
+                        },
+                        {
+                          "label": "Testo del link \"vedi tutti\"",
+                          "name": "vedi_tutti",
+                          "widget": "string",
+                          "required": false,
+                          "i18n": true
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Contenuti · Home",
+          "name": "contenuti_home",
+          "file": "src/data/pagine/home.{{locale}}.json",
+          "i18n": true,
+          "fields": [
+            {
+              "label": "Presentazione (Presentazione)",
+              "name": "presentazione",
+              "widget": "object",
+              "required": false,
+              "i18n": true,
+              "collapsed": false,
+              "fields": [
+                {
+                  "label": "Nome",
+                  "name": "nome",
+                  "widget": "string",
+                  "required": false,
+                  "i18n": "duplicate"
+                },
+                {
+                  "label": "Ruolo o mestiere",
+                  "name": "ruolo",
+                  "widget": "string",
+                  "required": false,
+                  "i18n": true
+                },
+                {
+                  "label": "Città",
+                  "name": "citta",
+                  "widget": "string",
+                  "required": false,
+                  "i18n": true
+                },
+                {
+                  "label": "Scrivi la presentazione in HTML",
+                  "name": "usa_html",
+                  "widget": "boolean",
+                  "required": false,
+                  "default": false,
+                  "hint": "Interruttore: attivo = usa il codice HTML; spento = usa il testo normale. Salvando, il contenuto dell'altra modalità viene eliminato.",
+                  "i18n": "duplicate"
+                },
+                {
+                  "label": "Testo di presentazione",
+                  "name": "testo",
+                  "widget": "markdown",
+                  "required": false,
+                  "condition": {
+                    "field": "usa_html",
+                    "eq": false
+                  },
+                  "i18n": true
+                },
+                {
+                  "label": "Codice HTML",
+                  "name": "html",
+                  "widget": "text",
+                  "required": false,
+                  "condition": {
+                    "field": "usa_html",
+                    "eq": true
+                  },
+                  "i18n": true,
+                  "hint": "Incolla qui il codice HTML (iframe, video, tabelle, link...). Viene inserito così com'è."
+                }
+              ]
+            },
+            {
+              "label": "Testo sotto la presentazione (Testo)",
+              "name": "intro",
+              "widget": "object",
+              "required": false,
+              "i18n": true,
+              "collapsed": false,
+              "fields": [
+                {
+                  "label": "Titolo (facoltativo)",
+                  "name": "titolo",
+                  "widget": "string",
+                  "required": false,
+                  "i18n": true
+                },
+                {
+                  "label": "Passa a HTML",
+                  "name": "usa_html",
+                  "widget": "boolean",
+                  "required": false,
+                  "default": false,
+                  "hint": "Interruttore: attivo = usa il codice HTML; spento = usa il testo normale. Salvando, il contenuto dell'altra modalità viene eliminato.",
+                  "i18n": "duplicate"
+                },
+                {
+                  "label": "Testo",
+                  "name": "testo",
+                  "widget": "markdown",
+                  "required": false,
+                  "condition": {
+                    "field": "usa_html",
+                    "eq": false
+                  },
+                  "i18n": true,
+                  "hint": "Barra degli strumenti: grassetto, elenchi, link, tabelle, codice. Con il pulsante \"Immagine con misura\" scegli larghezza, posizione e didascalia. Puoi scrivere anche tag HTML."
+                },
+                {
+                  "label": "Codice HTML",
+                  "name": "html",
+                  "widget": "text",
+                  "required": false,
+                  "condition": {
+                    "field": "usa_html",
+                    "eq": true
+                  },
+                  "i18n": true,
+                  "hint": "Incolla qui il codice HTML (iframe, video, tabelle, link...). Viene inserito così com'è."
+                }
+              ]
+            },
+            {
+              "label": "Riquadri ultimi articoli (Riquadri ultimi articoli)",
+              "name": "riquadri",
+              "widget": "object",
+              "required": false,
+              "i18n": true,
+              "collapsed": false,
+              "fields": [
+                {
+                  "label": "Quanti articoli mostrare",
+                  "name": "quantita",
+                  "widget": "number",
+                  "required": false,
+                  "value_type": "int",
+                  "min": 1,
+                  "max": 12,
+                  "default": 3,
+                  "i18n": "duplicate"
+                },
+                {
+                  "label": "Riquadri visibili contemporaneamente (computer)",
+                  "name": "visibili",
+                  "widget": "number",
+                  "required": false,
+                  "value_type": "int",
+                  "min": 1,
+                  "max": 5,
+                  "default": 3,
+                  "i18n": "duplicate"
+                },
+                {
+                  "label": "Scorrimento automatico",
+                  "name": "autoplay",
+                  "widget": "boolean",
+                  "required": false,
+                  "default": false,
+                  "i18n": "duplicate"
+                },
+                {
+                  "label": "Secondi tra uno scorrimento e l'altro",
+                  "name": "intervallo",
+                  "widget": "number",
+                  "required": false,
+                  "value_type": "int",
+                  "min": 2,
+                  "max": 30,
+                  "default": 5,
+                  "i18n": "duplicate",
+                  "condition": {
+                    "field": "autoplay",
+                    "eq": true
+                  }
+                }
+              ]
+            },
+            {
+              "label": "Testo in fondo (Testo)",
+              "name": "chiusura",
+              "widget": "object",
+              "required": false,
+              "i18n": true,
+              "collapsed": false,
+              "fields": [
+                {
+                  "label": "Titolo (facoltativo)",
+                  "name": "titolo",
+                  "widget": "string",
+                  "required": false,
+                  "i18n": true
+                },
+                {
+                  "label": "Passa a HTML",
+                  "name": "usa_html",
+                  "widget": "boolean",
+                  "required": false,
+                  "default": false,
+                  "hint": "Interruttore: attivo = usa il codice HTML; spento = usa il testo normale. Salvando, il contenuto dell'altra modalità viene eliminato.",
+                  "i18n": "duplicate"
+                },
+                {
+                  "label": "Testo",
+                  "name": "testo",
+                  "widget": "markdown",
+                  "required": false,
+                  "condition": {
+                    "field": "usa_html",
+                    "eq": false
+                  },
+                  "i18n": true,
+                  "hint": "Barra degli strumenti: grassetto, elenchi, link, tabelle, codice. Con il pulsante \"Immagine con misura\" scegli larghezza, posizione e didascalia. Puoi scrivere anche tag HTML."
+                },
+                {
+                  "label": "Codice HTML",
+                  "name": "html",
+                  "widget": "text",
+                  "required": false,
+                  "condition": {
+                    "field": "usa_html",
+                    "eq": true
+                  },
+                  "i18n": true,
+                  "hint": "Incolla qui il codice HTML (iframe, video, tabelle, link...). Viene inserito così com'è."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Contenuti · Info",
+          "name": "contenuti_info",
+          "file": "src/data/pagine/info.{{locale}}.json",
+          "i18n": true,
+          "fields": [
+            {
+              "label": "Testo (Testo)",
+              "name": "testo",
+              "widget": "object",
+              "required": false,
+              "i18n": true,
+              "collapsed": false,
+              "fields": [
+                {
+                  "label": "Titolo (facoltativo)",
+                  "name": "titolo",
+                  "widget": "string",
+                  "required": false,
+                  "i18n": true
+                },
+                {
+                  "label": "Passa a HTML",
+                  "name": "usa_html",
+                  "widget": "boolean",
+                  "required": false,
+                  "default": false,
+                  "hint": "Interruttore: attivo = usa il codice HTML; spento = usa il testo normale. Salvando, il contenuto dell'altra modalità viene eliminato.",
+                  "i18n": "duplicate"
+                },
+                {
+                  "label": "Testo",
+                  "name": "testo",
+                  "widget": "markdown",
+                  "required": false,
+                  "condition": {
+                    "field": "usa_html",
+                    "eq": false
+                  },
+                  "i18n": true,
+                  "hint": "Barra degli strumenti: grassetto, elenchi, link, tabelle, codice. Con il pulsante \"Immagine con misura\" scegli larghezza, posizione e didascalia. Puoi scrivere anche tag HTML."
+                },
+                {
+                  "label": "Codice HTML",
+                  "name": "html",
+                  "widget": "text",
+                  "required": false,
+                  "condition": {
+                    "field": "usa_html",
+                    "eq": true
+                  },
+                  "i18n": true,
+                  "hint": "Incolla qui il codice HTML (iframe, video, tabelle, link...). Viene inserito così com'è."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Impostazioni del sito",
+          "name": "impostazioni",
+          "file": "src/data/sito.{{locale}}.json",
+          "i18n": true,
+          "field_groups": [
+            {
+              "name": "sito",
+              "label": "Sito",
+              "fields": [
+                {
+                  "label": "Nome del sito",
+                  "name": "titolo_sito",
+                  "widget": "string",
+                  "required": false,
+                  "i18n": "duplicate",
+                  "hint": "Compare nel titolo della scheda del browser e nel piè di pagina."
+                },
+                {
+                  "label": "Monogramma (in alto a sinistra)",
+                  "name": "monogramma",
+                  "widget": "string",
+                  "required": false,
+                  "i18n": "duplicate",
+                  "hint": "Due o tre lettere, per esempio le tue iniziali."
+                },
+                {
+                  "label": "Descrizione del sito",
+                  "name": "descrizione",
+                  "widget": "text",
+                  "required": false,
+                  "i18n": true,
+                  "hint": "Usata dai motori di ricerca."
+                },
+                {
+                  "label": "Testo nel piè di pagina",
+                  "name": "footer",
+                  "widget": "object",
+                  "required": false,
+                  "i18n": true,
+                  "collapsed": true,
+                  "fields": [
+                    {
+                      "label": "Passa a HTML",
+                      "name": "usa_html",
+                      "widget": "boolean",
+                      "required": false,
+                      "default": false,
+                      "hint": "Interruttore: attivo = usa il codice HTML; spento = usa il testo normale. Salvando, il contenuto dell'altra modalità viene eliminato.",
+                      "i18n": "duplicate"
+                    },
+                    {
+                      "label": "Testo normale",
+                      "name": "testo",
+                      "widget": "markdown",
+                      "required": false,
+                      "condition": {
+                        "field": "usa_html",
+                        "eq": false
+                      },
+                      "i18n": true
+                    },
+                    {
+                      "label": "Codice HTML",
+                      "name": "html",
+                      "widget": "text",
+                      "required": false,
+                      "condition": {
+                        "field": "usa_html",
+                        "eq": true
+                      },
+                      "i18n": true,
+                      "hint": "Incolla qui il codice HTML (iframe, video, tabelle, link...). Viene inserito così com'è."
+                    }
+                  ],
+                  "hint": "Facoltativo: una nota o un avviso sotto i link in fondo a ogni pagina."
+                }
+              ]
+            },
+            {
+              "name": "contatti",
+              "label": "Contatti e link",
+              "fields": [
+                {
+                  "label": "Contatti e link esterni",
+                  "name": "contatti",
+                  "widget": "object",
+                  "required": false,
+                  "i18n": true,
+                  "collapsed": false,
+                  "fields": [
+                    {
+                      "label": "Email",
+                      "name": "email",
+                      "widget": "string",
+                      "required": false,
+                      "i18n": "duplicate",
+                      "hint": "Scrivi l'indirizzo (nome@dominio.it) oppure un link mailto:."
+                    },
+                    {
+                      "label": "Link LinkedIn (lascia vuoto per nasconderlo)",
+                      "name": "linkedin",
+                      "widget": "string",
+                      "required": false,
+                      "i18n": "duplicate",
+                      "hint": "Scrivi il link completo, per esempio https://www.linkedin.com/in/tuo-nome"
+                    },
+                    {
+                      "label": "Altri link esterni (in fondo alla pagina)",
+                      "name": "altri_link",
+                      "widget": "list",
+                      "required": false,
+                      "i18n": true,
+                      "summary": "{{fields.etichetta}}",
+                      "hint": "Instagram, GitHub, WhatsApp... Il link viene usato esattamente come lo scrivi.",
+                      "fields": [
+                        {
+                          "label": "Etichetta",
+                          "name": "etichetta",
+                          "widget": "string",
+                          "required": false
+                        },
+                        {
+                          "label": "Link",
+                          "name": "url",
+                          "widget": "string",
+                          "required": false,
+                          "hint": "Scrivi il link completo, per esempio https://www.linkedin.com/in/tuo-nome"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "aspetto",
+              "label": "Aspetto ed effetti",
+              "fields": [
+                {
+                  "label": "Aspetto ed effetti",
+                  "name": "aspetto",
+                  "widget": "object",
+                  "required": false,
+                  "i18n": true,
+                  "collapsed": false,
+                  "fields": [
+                    {
+                      "label": "Tema iniziale",
+                      "name": "tema_predefinito",
+                      "widget": "select",
+                      "required": false,
+                      "i18n": "duplicate",
+                      "default": "scuro",
+                      "hint": "Chi usa il pulsante del tema vede la propria scelta.",
+                      "options": [
+                        {
+                          "label": "Scuro",
+                          "value": "scuro"
+                        },
+                        {
+                          "label": "Chiaro",
+                          "value": "chiaro"
+                        },
+                        {
+                          "label": "Come il dispositivo",
+                          "value": "sistema"
+                        }
+                      ]
+                    },
+                    {
+                      "label": "Mostra il pulsante per cambiare tema",
+                      "name": "mostra_pulsante_tema",
+                      "widget": "boolean",
+                      "required": false,
+                      "default": true,
+                      "i18n": "duplicate"
+                    },
+                    {
+                      "label": "Cursore circolare personalizzato",
+                      "name": "cursore_personalizzato",
+                      "widget": "boolean",
+                      "required": false,
+                      "default": true,
+                      "i18n": "duplicate"
+                    },
+                    {
+                      "label": "Alone arancione che segue il mouse",
+                      "name": "alone_mouse",
+                      "widget": "boolean",
+                      "required": false,
+                      "default": true,
+                      "i18n": "duplicate"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "struttura",
+      "label": "Struttura",
+      "label_singular": "Pagina",
+      "file": "src/data/struttura.json",
+      "summary": "{{nome}}",
+      "fields": [
+        {
+          "label": "Nome della pagina",
+          "name": "nome",
+          "widget": "string",
+          "required": false,
+          "hint": "Nome interno, visibile solo nel pannello. Titolo e voce di menu si scrivono in Testi › Label."
+        },
+        {
+          "label": "Indirizzo (id)",
+          "name": "id",
+          "widget": "string",
+          "required": false,
+          "hint": "Minuscole, numeri e trattini, per esempio progetti (diventa /progetti/). Se è vuoto si ricava dal nome. Non cambiarlo dopo aver scritto i contenuti e non modificare home, info e articoli."
+        },
+        {
+          "label": "Mostra nel menu",
+          "name": "nel_menu",
+          "widget": "boolean",
+          "required": false,
+          "default": true
+        },
+        {
+          "label": "Sezioni della pagina",
+          "name": "sezioni",
+          "widget": "list",
+          "required": false,
+          "summary": "{{fields.nome}} · {{fields.tipo}}",
+          "hint": "Aggiungi, elimina o trascina le sezioni per comporre la pagina. Dopo la pubblicazione (1-2 minuti) ricarica il pannello: i campi della sezione compaiono in Testi › Contenuti e, se ha etichette, in Testi › Label.",
+          "fields": [
+            {
+              "label": "Nome della sezione",
+              "name": "nome",
+              "widget": "string",
+              "required": false
+            },
+            {
+              "label": "Indirizzo interno (id)",
+              "name": "id",
+              "widget": "string",
+              "required": false,
+              "hint": "Facoltativo: se è vuoto si ricava dal nome. Non cambiarlo dopo aver scritto i contenuti."
+            },
+            {
+              "label": "Tipo di sezione",
+              "name": "tipo",
+              "widget": "select",
+              "required": false,
+              "default": "testo",
+              "options": [
+                {
+                  "label": "Presentazione",
+                  "value": "presentazione"
+                },
+                {
+                  "label": "Testo",
+                  "value": "testo"
+                },
+                {
+                  "label": "Immagine",
+                  "value": "immagine"
+                },
+                {
+                  "label": "Riquadri ultimi articoli",
+                  "value": "riquadri"
+                },
+                {
+                  "label": "Elenco ultimi articoli",
+                  "value": "elenco"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

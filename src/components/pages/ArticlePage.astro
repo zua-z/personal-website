@@ -19,8 +19,8 @@ const alt = {
 <Base title={d.title} description={d.description} lang={lang} alt={alt}>
   <article data-progress>
     <p class="meta" style="--i:0">
-      <time datetime={d.date.toISOString()}>{fmt.format(d.date)}</time>
-      <span aria-hidden="true">·</span>
+      {d.date && <time datetime={d.date.toISOString()}>{fmt.format(d.date)}</time>}
+      {d.date && <span aria-hidden="true">·</span>}
       <span>{minuti} {TEXTS.min_lettura}</span>
     </p>
     <h1 style="--i:1">{d.title}</h1>

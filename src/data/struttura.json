@@ -1,0 +1,47 @@
+[
+  {
+    "id": "home",
+    "nome": "Home",
+    "nel_menu": false,
+    "sezioni": [
+      {
+        "id": "presentazione",
+        "nome": "Presentazione",
+        "tipo": "presentazione"
+      },
+      {
+        "id": "intro",
+        "nome": "Testo sotto la presentazione",
+        "tipo": "testo"
+      },
+      {
+        "id": "riquadri",
+        "nome": "Riquadri ultimi articoli",
+        "tipo": "riquadri"
+      },
+      {
+        "id": "chiusura",
+        "nome": "Testo in fondo",
+        "tipo": "testo"
+      }
+    ]
+  },
+  {
+    "id": "info",
+    "nome": "Info",
+    "nel_menu": true,
+    "sezioni": [
+      {
+        "id": "testo",
+        "nome": "Testo",
+        "tipo": "testo"
+      }
+    ]
+  },
+  {
+    "id": "articoli",
+    "nome": "Articoli",
+    "nel_menu": true,
+    "sezioni": []
+  }
+]

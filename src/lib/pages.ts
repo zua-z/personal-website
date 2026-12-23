@@ -1,0 +1,38 @@
+// Struttura delle pagine, contenuti per sezione ed etichette (Label), in inglese e italiano.
+import { marked } from 'marked';
+import { normalizeStruttura, keyOf, DEFAULT_STRUTTURA } from './structure.mjs';
+import type { Lang } from './i18n';
+
+export type Section = { id: string; nome: string; tipo: string };
+export type PageDef = { id: string; nome: string; nel_menu: boolean; sezioni: Section[] };
+
+const files = import.meta.glob('../data/**/*.json', { eager: true, import: 'default' }) as Record<string, any>;
+export const file = (name: string) => files[`../data/${name}`];
+
+export const isEmpty = (v: any) => v === undefined || v === null || v === '' || (Array.isArray(v) && v.length === 0);
+export function merge(a: any, b: any): any {
+  const isObj = (x: any) => x && typeof x === 'object' && !Array.isArray(x);
+  if (isObj(a) && isObj(b)) {
+    const out: any = { ...a };
+    for (const k of Object.keys(b)) out[k] = merge(a[k], b[k]);
+    return out;
+  }
+  return isEmpty(b) ? a : b;
+}
+
+export const STRUTTURA: PageDef[] = normalizeStruttura(file('struttura.json') ?? DEFAULT_STRUTTURA);
+export const getPage = (id: string) => STRUTTURA.find((p) => p.id === id);
+export const sectionKey = (s: Section) => keyOf(s.id);
+
+export function renderMd(md?: string): string {
+  return md ? (marked.parse(md, { async: false }) as string) : '';
+}
+
+// ---- Contenuti per pagina (src/data/pagine/<pagina>.json = inglese, <pagina>.it.json = italiano)
+export function pageData(pageId: string, lang: Lang): Record<string, any> {
+  const k = keyOf(pageId);
+  const en = file(`pagine/${pageId}.json`) ?? file(`pagine/${k}.json`) ?? {};
+  if (lang === 'en') return en;
+  const it = file(`pagine/${pageId}.it.json`) ?? file(`pagine/${k}.it.json`) ?? {};
+  return merge(en, it);
+}

@@ -1,0 +1,60 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostRows from '../PostRows.astro';
+import Presentazione from '../sections/Presentazione.astro';
+import Testo from '../sections/Testo.astro';
+import Immagine from '../sections/Immagine.astro';
+import Riquadri from '../sections/Riquadri.astro';
+import Elenco from '../sections/Elenco.astro';
+import { getSite, pageLabels, sectionData, sectionLabels } from '../../site.config';
+import { getPage } from '../../lib/pages';
+import { getArticles, getLegacyInfo } from '../../lib/content';
+import { paths, type Lang } from '../../lib/i18n';
+
+const { lang, pageId, listing = false } = Astro.props as { lang: Lang; pageId: string; listing?: boolean };
+const page = getPage(pageId);
+const { TEXTS } = getSite(lang);
+const legacyInfo = pageId === 'info' ? await getLegacyInfo(lang) : undefined;
+const labels = page ? pageLabels(lang, page) : { menu: pageId, titolo: pageId };
+const items = page
+  ? page.sezioni.map((sec) => ({ sec, data: sectionData(lang, page, sec, legacyInfo), labels: sectionLabels(lang, page, sec) }))
+  : [];
+const alt = { en: paths.page('en', pageId), it: paths.page('it', pageId) };
+
+// Elenco articoli con ricerca e filtri (solo per la pagina "articoli")
+const articoli = listing ? await getArticles(lang) : [];
+const tags = [...new Set(articoli.flatMap((a) => a.data.tags))].sort((a, b) => a.localeCompare(b, lang));
+---
+<Base title={pageId === 'home' ? undefined : labels.titolo} lang={lang} alt={alt}>
+  {!page && <p class="empty">Page not found.</p>}
+  {page && pageId !== 'home' && <h1 class="page-title" style="--i:0">{labels.titolo}</h1>}
+
+  {items.map(({ sec, data, labels }) =>
+    sec.tipo === 'presentazione' ? <Presentazione data={data} />
+    : sec.tipo === 'testo' ? <Testo data={data} />
+    : sec.tipo === 'immagine' ? <Immagine data={data} />
+    : sec.tipo === 'riquadri' ? <Riquadri data={data} labels={labels} lang={lang} />
+    : sec.tipo === 'elenco' ? <Elenco data={data} labels={labels} lang={lang} />
+    : null
+  )}
+
+  {page && listing && (
+    <div data-filter-root>
+      {articoli.length > 0 && (
+        <div class="filters" style="--i:1">
+          <input type="search" placeholder={TEXTS.cerca_placeholder} aria-label={TEXTS.cerca_placeholder} autocomplete="off" />
+          {tags.length > 0 && (
+            <div class="chips" role="group">
+              <button type="button" class="chip" data-chip="" aria-pressed="true">{TEXTS.filtro_tutti}</button>
+              {tags.map((t) => <button type="button" class="chip" data-chip={t} aria-pressed="false">{t}</button>)}
+            </div>
+          )}
+        </div>
+      )}
+      <div data-reveal>
+        <PostRows posts={articoli} lang={lang} />
+      </div>
+      <p class="empty" data-empty hidden>{TEXTS.nessun_risultato}</p>
+    </div>
+  )}
+</Base>

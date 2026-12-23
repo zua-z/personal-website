@@ -7,24 +7,47 @@ export function splitId(id: string): { slug: string; lang: Lang } {
   return m ? { slug: m[1], lang: 'it' } : { slug: id, lang: 'en' };
 }
 
+const humanize = (slug: string) => slug.replace(/[-_]+/g, ' ').replace(/^./, (c) => c.toUpperCase());
+
+// Ordine: gli articoli già posizionati nel pannello (trascinandoli) vanno in base alla loro posizione.
+// Quelli senza posizione, per esempio i nuovi, stanno in alto, dal più recente.
 export async function getArticles(lang: Lang) {
-  const all = await getCollection('articoli', ({ data }) => !data.draft);
-  return all
-    .map((entry) => ({ entry, data: entry.data, ...splitId(entry.id) }))
-    .filter((p) => p.lang === lang)
-    .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+  const all = await getCollection('articoli');
+  // la posizione si legge dalla versione inglese, se c'è, altrimenti da quella italiana
+  const orderOf = new Map<string, number>();
+  for (const e of all) {
+    const { slug, lang: l } = splitId(e.id);
+    const o = e.data.order;
+    if (o === undefined) continue;
+    if (l === 'en' || !orderOf.has(slug)) orderOf.set(slug, o);
+  }
+  const list = all
+    .filter((e) => !e.data.draft && splitId(e.id).lang === lang)
+    .map((entry) => {
+      const { slug } = splitId(entry.id);
+      return {
+        entry,
+        slug,
+        lang,
+        order: orderOf.get(slug),
+        data: { ...entry.data, title: entry.data.title || humanize(slug) },
+      };
+    });
+  const time = (d?: Date) => (d ? d.valueOf() : 0);
+  const unordered = list.filter((p) => p.order === undefined).sort((a, b) => time(b.data.date) - time(a.data.date));
+  const ordered = list.filter((p) => p.order !== undefined).sort((a, b) => a.order! - b.order!);
+  return [...unordered, ...ordered];
 }
 export type Post = Awaited<ReturnType<typeof getArticles>>[number];
 
-// Pagina Info: se la versione italiana è vuota o manca, si usa quella inglese.
+// Pagina Info delle versioni precedenti (src/content/pagine/info.md), usata solo come riserva.
 const LEGACY_INFO = /^Scrivi qui chi sei/;
-export async function getInfo(lang: Lang) {
-  let en = await getEntry('pagine', 'info');
-  if (en && LEGACY_INFO.test((en.body ?? '').trim())) en = undefined; // testo segnaposto italiano delle versioni precedenti
-  if (lang === 'it') {
-    const it = await getEntry('pagine', 'info.it');
-    const filled = it && (it.data.title || it.body?.trim() || it.data.html?.trim());
-    if (it && filled) return { entry: it, data: it.data, fallback: false };
-  }
-  return en ? { entry: en, data: en.data, fallback: lang === 'it' } : null;
+export async function getLegacyInfo(lang: Lang) {
+  const en = await getEntry('pagine', 'info');
+  const it = lang === 'it' ? await getEntry('pagine', 'info.it') : undefined;
+  const pick = (e: typeof en) =>
+    e && !LEGACY_INFO.test((e.body ?? '').trim()) && (e.body?.trim() || e.data.html?.trim())
+      ? { usa_html: e.data.usa_html, testo: e.body ?? '', html: e.data.html }
+      : undefined;
+  return pick(it) ?? pick(en);
 }

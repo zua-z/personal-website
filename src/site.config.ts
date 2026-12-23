@@ -1,11 +1,12 @@
-// Impostazioni del sito per lingua. Inglese = src/data/sito.json, italiano = src/data/sito.it.json.
-// I campi italiani lasciati vuoti usano il testo inglese; le piccole scritte dell'interfaccia
-// (menu, pulsanti) usano invece i testi di default nella lingua giusta.
+// Impostazioni generali, etichette (Label) e contenuti delle sezioni, in inglese e italiano.
+// Inglese = file senza suffisso (sito.json, label.json...), italiano = file con ".it".
+// I campi italiani vuoti usano l'inglese per i contenuti; le etichette usano invece i testi di default
+// nella lingua giusta.
 import { normalizeUrl } from './lib/url';
-import type { Lang } from './lib/i18n';
+import { paths, type Lang } from './lib/i18n';
+import { STRUTTURA, file, merge, pageData, sectionKey, type PageDef, type Section } from './lib/pages';
 
-// Testi segnaposto in italiano delle versioni precedenti del sito: se sono ancora nel file inglese
-// vengono ignorati, così il sito inglese usa i testi inglesi di default.
+// Testi segnaposto in italiano delle versioni precedenti: se sono ancora nel file inglese vengono ignorati.
 const LEGACY_IT = new Set([
   'Il tuo nome', 'TN', 'Il tuo ruolo o mestiere', 'La tua città', 'Sito personale e articoli.', 'tua@email.it',
   'Scrivi qui un breve paragrafo di presentazione.', 'Un secondo paragrafo, per esempio sulle tue passioni.',
@@ -18,23 +19,14 @@ function stripLegacy(v: any): any {
   return v;
 }
 
-const files = import.meta.glob('./data/*.json', { eager: true, import: 'default' }) as Record<string, any>;
-const EN: Record<string, any> = stripLegacy(files['./data/sito.json'] ?? {});
-const IT: Record<string, any> = files['./data/sito.it.json'] ?? {};
+const EN: Record<string, any> = stripLegacy(file('sito.json') ?? {});
+const IT: Record<string, any> = file('sito.it.json') ?? {};
+const LAB: Record<Lang, Record<string, any>> = { en: file('label.json') ?? {}, it: file('label.it.json') ?? {} };
 
-const isEmpty = (v: any) => v === undefined || v === null || v === '' || (Array.isArray(v) && v.length === 0);
-function merge(a: any, b: any): any {
-  const isObj = (x: any) => x && typeof x === 'object' && !Array.isArray(x);
-  if (isObj(a) && isObj(b)) {
-    const out: any = { ...a };
-    for (const k of Object.keys(b)) out[k] = merge(a[k], b[k]);
-    return out;
-  }
-  return isEmpty(b) ? a : b;
-}
 const str = (v: unknown, fallback = '') => (typeof v === 'string' && v.trim() !== '' ? v : fallback);
-const onlyFilledStrings = (o: any) =>
-  Object.fromEntries(Object.entries(o ?? {}).filter(([, v]) => typeof v === 'string' && v.trim() !== ''));
+const filled = (o: any): Record<string, string> =>
+  Object.fromEntries(Object.entries(o ?? {}).filter(([, v]) => typeof v === 'string' && (v as string).trim() !== '')) as Record<string, string>;
+const keyOf = (id: string) => id.replace(/-/g, '_');
 
 const DEFAULT_TEXTS: Record<Lang, Record<string, string>> = {
   en: {
@@ -58,49 +50,66 @@ const DEFAULT_TEXTS: Record<Lang, Record<string, string>> = {
 };
 
 const DEFAULT_ASPETTO = { tema_predefinito: 'scuro', mostra_pulsante_tema: true, cursore_personalizzato: true, alone_mouse: true };
-const DEFAULT_RIQUADRI = { mostra: true, quantita: 3, visibili: 3, autoplay: false, intervallo: 5, mostra_elenco: false };
 
 export type Block = { usa_html?: boolean; testo?: string; html?: string };
-const asBlock = (v: any, legacyHtml?: string): Block =>
-  v && typeof v === 'object' ? v : legacyHtml ? { usa_html: true, html: legacyHtml } : {};
+const asBlock = (v: any): Block => (v && typeof v === 'object' ? v : {});
+
+// ---------- Label globali (testi fissi dell'interfaccia)
+function globalLabels(lang: Lang): Record<string, string> {
+  const legacy = filled((lang === 'it' ? IT : EN).testi); // vecchio modulo "Altre scritte"
+  return { ...DEFAULT_TEXTS[lang], ...legacy, ...filled(LAB[lang].generali) };
+}
+
+// ---------- Label di pagina (menu e titolo) e di sezione
+export function pageLabels(lang: Lang, page: PageDef): { menu: string; titolo: string } {
+  const g = { ...DEFAULT_TEXTS[lang], ...filled((lang === 'it' ? IT : EN).testi) };
+  let menu = page.nome;
+  let titolo = '';
+  if (page.id === 'info') menu = g.menu_info;
+  if (page.id === 'articoli') { menu = g.menu_articoli; titolo = g.titolo_pagina_articoli; }
+  if (page.id === 'home') menu = g.footer_home;
+  const own = LAB[lang].pagine?.[keyOf(page.id)] ?? {};
+  menu = str(own.menu, menu);
+  return { menu, titolo: str(own.titolo, titolo || menu) };
+}
+
+export function sectionLabels(lang: Lang, page: PageDef, sec: Section): Record<string, string> {
+  const g = { ...DEFAULT_TEXTS[lang], ...filled((lang === 'it' ? IT : EN).testi) };
+  const base: Record<string, string> =
+    sec.tipo === 'riquadri' || sec.tipo === 'elenco' ? { titolo: g.home_titolo_articoli, vedi_tutti: g.vedi_tutti } : {};
+  const own = LAB[lang].sezioni?.[`${keyOf(page.id)}_${sectionKey(sec)}`] ?? {};
+  return { ...base, ...filled(own) };
+}
+
+// ---------- Contenuto di una sezione (con i dati delle versioni precedenti come riserva)
+export function legacySection(lang: Lang, page: PageDef, sec: Section, legacyInfo?: any): Record<string, any> {
+  const d: Record<string, any> = lang === 'it' ? merge(EN, IT) : EN;
+  if (page.id === 'home') {
+    if (sec.id === 'presentazione') {
+      const h = d.hero ?? {};
+      return { nome: h.nome, ruolo: h.ruolo, citta: h.citta, usa_html: !!h.bio_usa_html, testo: Array.isArray(h.bio) ? h.bio.join('\n\n') : '', html: h.bio_html };
+    }
+    if (sec.id === 'intro') return asBlock(d.blocco_alto ?? (d.html_home_alto ? { usa_html: true, html: d.html_home_alto } : {}));
+    if (sec.id === 'chiusura') return asBlock(d.blocco_basso ?? (d.html_home_basso ? { usa_html: true, html: d.html_home_basso } : {}));
+    if (sec.id === 'riquadri') return { ...(EN.slider ?? {}), ...(EN.riquadri ?? {}) };
+  }
+  if (page.id === 'info' && sec.id === 'testo' && legacyInfo) return legacyInfo;
+  return {};
+}
+
+export function sectionData(lang: Lang, page: PageDef, sec: Section, legacyInfo?: any): Record<string, any> {
+  const own = pageData(page.id, lang)[sectionKey(sec)] ?? {};
+  return merge(legacySection(lang, page, sec, legacyInfo), own);
+}
 
 export function getSite(lang: Lang) {
   const d: Record<string, any> = lang === 'it' ? merge(EN, IT) : EN;
-  const hero = d.hero ?? {};
   const contatti = d.contatti ?? {};
-  const legacy = EN.slider ?? {};
-
-  // Impostazioni "globali" (uguali in tutte le lingue): si leggono dall'inglese
-  const riq = {
-    ...DEFAULT_RIQUADRI,
-    ...Object.fromEntries(['mostra', 'visibili', 'autoplay', 'intervallo'].filter((k) => legacy[k] !== undefined).map((k) => [k, legacy[k]])),
-    ...(EN.riquadri ?? {}),
-  } as any;
-  riq.quantita = Math.min(12, Math.max(1, Number(riq.quantita) || 3));
-  riq.visibili = Math.min(5, Math.max(1, Number(riq.visibili) || 3));
-  riq.intervallo = Math.max(2, Number(riq.intervallo) || 5);
-  const localRiq = lang === 'it' ? IT.riquadri : EN.riquadri;
-  riq.titolo = str(localRiq?.titolo).trim() || DEFAULT_TEXTS[lang].home_titolo_articoli;
-
-  const texts = { ...DEFAULT_TEXTS[lang], ...onlyFilledStrings(lang === 'it' ? IT.testi : EN.testi) };
-
   return {
     SITE_TITLE: str(d.titolo_sito, 'Your name'),
     SITE_MONOGRAM: str(d.monogramma, 'YN'),
     SITE_DESCRIPTION: str(d.descrizione),
-    HERO: {
-      name: str(hero.nome, 'Your name'),
-      role: str(hero.ruolo),
-      location: str(hero.citta),
-      bio: (Array.isArray(hero.bio) ? hero.bio : []) as string[],
-      usaHtml: !!hero.bio_usa_html,
-      html: str(hero.bio_html),
-    },
-    BLOCKS: {
-      alto: asBlock(d.blocco_alto, d.html_home_alto),
-      basso: asBlock(d.blocco_basso, d.html_home_basso),
-      footer: asBlock(d.footer),
-    },
+    BLOCKS: { footer: asBlock(d.footer) },
     LINKS: {
       email: str(contatti.email),
       linkedin: normalizeUrl(contatti.linkedin),
@@ -108,9 +117,9 @@ export function getSite(lang: Lang) {
         .map((l: any) => ({ etichetta: str(l?.etichetta), url: normalizeUrl(l?.url) }))
         .filter((l: { url: string }) => l.url) as { etichetta: string; url: string }[],
     },
-    TEXTS: texts as Record<string, string>,
+    TEXTS: globalLabels(lang),
     ASPETTO: { ...DEFAULT_ASPETTO, ...(EN.aspetto ?? {}) } as typeof DEFAULT_ASPETTO,
-    RIQUADRI: riq as typeof DEFAULT_RIQUADRI & { titolo: string },
+    NAV: STRUTTURA.filter((p) => p.nel_menu).map((p) => ({ id: p.id, href: paths.page(lang, p.id), label: pageLabels(lang, p).menu })),
   };
 }
 export type Site = ReturnType<typeof getSite>;

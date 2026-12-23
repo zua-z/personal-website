@@ -1,23 +1,23 @@
 ---
 import { getSite } from '../site.config';
 import { paths, LOCALE_TAG, type Lang } from '../lib/i18n';
-const { posts, lang = 'en' } = Astro.props as { posts: any[]; lang?: Lang };
-const { RIQUADRI, TEXTS } = getSite(lang);
+const { posts, lang = 'en', labels = {}, config } = Astro.props as { posts: any[]; lang?: Lang; labels?: Record<string, string>; config: { visibili: number; autoplay: boolean; intervallo: number } };
+const { TEXTS } = getSite(lang);
 const fmt = new Intl.DateTimeFormat(LOCALE_TAG[lang], { month: 'short', year: 'numeric' });
 ---
-{RIQUADRI.mostra && posts.length > 0 && (
+{posts.length > 0 && (
   <section
     class="section slider"
     data-slider
-    data-autoplay={RIQUADRI.autoplay ? String(RIQUADRI.intervallo) : undefined}
-    style={`--per-desktop:${RIQUADRI.visibili}`}
-    aria-label={RIQUADRI.titolo}
+    data-autoplay={config.autoplay ? String(config.intervallo) : undefined}
+    style={`--per-desktop:${config.visibili}`}
+    aria-label={labels.titolo || TEXTS.altri_articoli}
     data-reveal
   >
     <div class="section-head">
-      <h2>{RIQUADRI.titolo}</h2>
+      <h2>{labels.titolo}</h2>
       <div class="slider-nav">
-        <a class="all" href={paths.articles(lang)}>{TEXTS.vedi_tutti}</a>
+        {labels.vedi_tutti && <a class="all" href={paths.articles(lang)}>{labels.vedi_tutti}</a>}
         <button type="button" data-prev aria-label={TEXTS.slider_prev}>←</button>
         <button type="button" data-next aria-label={TEXTS.slider_next}>→</button>
       </div>
@@ -35,7 +35,7 @@ const fmt = new Intl.DateTimeFormat(LOCALE_TAG[lang], { month: 'short', year: 'n
             </div>
             <div class="info">
               <strong>{p.data.title}</strong>
-              <span>{fmt.format(p.data.date)}</span>
+              {p.data.date && <span>{fmt.format(p.data.date)}</span>}
             </div>
           </a>
         </li>

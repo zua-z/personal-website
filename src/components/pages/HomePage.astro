@@ -1,46 +1,6 @@
 ---
-import Base from '../../layouts/Base.astro';
-import PostRows from '../PostRows.astro';
-import Slider from '../Slider.astro';
-import RichText from '../RichText.astro';
-import { getSite } from '../../site.config';
-import { getArticles } from '../../lib/content';
-import { paths, type Lang } from '../../lib/i18n';
+import PageView from './PageView.astro';
+import type { Lang } from '../../lib/i18n';
 const { lang } = Astro.props as { lang: Lang };
-const { HERO, TEXTS, BLOCKS, RIQUADRI } = getSite(lang);
-const tutti = await getArticles(lang);
-const riquadri = tutti.slice(0, RIQUADRI.quantita);
-const elenco = tutti.slice(0, 5);
-const words = HERO.name.split(/\s+/).filter(Boolean);
-const alt = { en: paths.home('en'), it: paths.home('it') };
 ---
-<Base lang={lang} alt={alt}>
-  <section class="hero">
-    <h1 aria-label={HERO.name}>
-      {words.map((w, i) => (
-        <><span class="w" aria-hidden="true"><span style={`--w:${i}`}>{w}</span></span>{' '}</>
-      ))}
-    </h1>
-    {HERO.role && <p class="role" style="--i:1">{HERO.role}</p>}
-    {HERO.location && <p class="location" style="--i:2"><span class="dot" aria-hidden="true"></span>{HERO.location}</p>}
-    {HERO.usaHtml
-      ? <div class="bio-html" style="--i:3" set:html={HERO.html} />
-      : HERO.bio.map((p, i) => <p class="bio" style={`--i:${3 + i}`}>{p}</p>)}
-  </section>
-
-  <RichText block={BLOCKS.alto} />
-
-  <Slider posts={riquadri} lang={lang} />
-
-  {RIQUADRI.mostra_elenco && (
-    <section class="section" data-reveal>
-      <div class="section-head">
-        <h2>{TEXTS.home_titolo_articoli}</h2>
-        <a href={paths.articles(lang)}>{TEXTS.vedi_tutti}</a>
-      </div>
-      <PostRows posts={elenco} lang={lang} />
-    </section>
-  )}
-
-  <RichText block={BLOCKS.basso} />
-</Base>
+<PageView lang={lang} pageId="home" />

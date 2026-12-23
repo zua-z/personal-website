@@ -1,0 +1,18 @@
+---
+import { renderMd } from '../../lib/pages';
+const { data } = Astro.props;
+const words = String(data.nome ?? '').split(/\s+/).filter(Boolean);
+const bio = data.usa_html ? String(data.html ?? '') : renderMd(String(data.testo ?? ''));
+---
+<section class="hero">
+  {words.length > 0 && (
+    <h1 aria-label={data.nome}>
+      {words.map((w, i) => (
+        <><span class="w" aria-hidden="true"><span style={`--w:${i}`}>{w}</span></span>{' '}</>
+      ))}
+    </h1>
+  )}
+  {data.ruolo && <p class="role" style="--i:1">{data.ruolo}</p>}
+  {data.citta && <p class="location" style="--i:2"><span class="dot" aria-hidden="true"></span>{data.citta}</p>}
+  {bio && <div class="bio-html" style="--i:3" set:html={bio} />}
+</section>

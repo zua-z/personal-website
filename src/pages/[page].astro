@@ -1,0 +1,12 @@
+---
+import PageView from '../components/pages/PageView.astro';
+import { STRUTTURA } from '../lib/pages';
+
+// Pagine create da "Struttura" (tranne home, info e articoli, che hanno indirizzi propri)
+export function getStaticPaths() {
+  const reserved = ['home', 'info', 'articoli', 'articles', 'it', 'admin', 'images'];
+  return STRUTTURA.filter((p) => !reserved.includes(p.id)).map((p) => ({ params: { page: p.id } }));
+}
+const { page } = Astro.params;
+---
+<PageView lang="en" pageId={page as string} />

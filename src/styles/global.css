@@ -297,6 +297,22 @@ html[data-fx-cursor="1"] .cursor.hot { background: var(--accent-soft); }
 .slider-nav .all { font-size: 0.75rem; color: var(--muted); margin-right: 0.6rem; }
 .slider-nav .all:hover { color: var(--accent); }
 
+/* Sezioni delle pagine */
+.block { margin: 2.5rem 0; }
+.block-title { font-size: 0.95rem; font-weight: 600; margin: 0 0 0.8rem; }
+.block .html-block { margin: 0; }
+.prose-lite { max-width: 38rem; color: var(--soft); }
+.prose-lite > :first-child { margin-top: 0; }
+.prose-lite p { margin: 0 0 1rem; }
+.prose-lite h2, .prose-lite h3 { color: var(--ink); letter-spacing: -0.02em; margin: 2rem 0 0.6rem; }
+.prose-lite a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 0.2em; }
+.prose-lite a:hover { color: var(--accent); }
+.prose-lite ul, .prose-lite ol { padding-left: 1.2rem; margin: 0 0 1rem; }
+.prose-lite img { max-width: 100%; height: auto; border-radius: 8px; }
+.prose-lite blockquote { margin: 1.2rem 0; padding-left: 1.1rem; border-left: 2px solid var(--accent); color: var(--muted); }
+.block-fig { margin: 2.5rem auto; }
+.bio-html p, .bio-html ul { margin: 0 0 1rem; }
+
 /* Blocchi HTML liberi */
 .html-block { margin: 2.5rem 0; }
 .html-block img, .html-block video, .html-block iframe { max-width: 100%; }

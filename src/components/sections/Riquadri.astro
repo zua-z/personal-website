@@ -1,0 +1,13 @@
+---
+import Slider from '../Slider.astro';
+import { getArticles } from '../../lib/content';
+const { data, labels, lang } = Astro.props;
+const quantita = Math.min(12, Math.max(1, Number(data.quantita) || 3));
+const posts = (await getArticles(lang)).slice(0, quantita);
+const config = {
+  visibili: Math.min(5, Math.max(1, Number(data.visibili) || 3)),
+  autoplay: !!data.autoplay,
+  intervallo: Math.max(2, Number(data.intervallo) || 5),
+};
+---
+<Slider posts={posts} lang={lang} labels={labels} config={config} />

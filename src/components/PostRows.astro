@@ -16,7 +16,7 @@ const fmt = new Intl.DateTimeFormat(LOCALE_TAG[lang], { month: 'short', year: 'n
         data-tags={p.data.tags.join('|')}
       >
         <a href={paths.article(lang, p.slug)}>
-          <time datetime={p.data.date.toISOString()}>{fmt.format(p.data.date)}</time>
+          {p.data.date ? <time datetime={p.data.date.toISOString()}>{fmt.format(p.data.date)}</time> : <span></span>}
           <span class="t">
             {p.data.title}
             {p.data.tags.length > 0 && <span class="tags">{p.data.tags.join(' · ')}</span>}

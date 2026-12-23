@@ -1,0 +1,10 @@
+---
+const { data } = Astro.props;
+const w = ['50', '75', '100'].includes(String(data.larghezza)) ? String(data.larghezza) : '100';
+---
+{data.immagine && (
+  <figure class={`fig w-${w} a-center block-fig`} data-reveal>
+    <img src={data.immagine} alt={data.alt ?? ''} loading="lazy" />
+    {data.didascalia && <figcaption>{data.didascalia}</figcaption>}
+  </figure>
+)}

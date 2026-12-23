@@ -1,0 +1,11 @@
+---
+import { renderMd } from '../../lib/pages';
+const { data } = Astro.props;
+const body = data.usa_html ? String(data.html ?? '') : renderMd(String(data.testo ?? ''));
+---
+{(data.titolo || body.trim()) && (
+  <section class="block" data-reveal>
+    {data.titolo && <h2 class="block-title">{data.titolo}</h2>}
+    {body.trim() && <div class="html-block prose-lite" set:html={body} />}
+  </section>
+)}

@@ -13,6 +13,9 @@ export const paths = {
   articles: (l: Lang) => `${prefix(l)}/${ARTICLES_SEGMENT[l]}/`,
   article: (l: Lang, slug: string) => `${prefix(l)}/${ARTICLES_SEGMENT[l]}/${slug}/`,
   info: (l: Lang) => `${prefix(l)}/info/`,
+  // Qualunque pagina definita in "Struttura": home e articoli hanno indirizzi speciali.
+  page: (l: Lang, id: string) =>
+    id === 'home' ? paths.home(l) : id === 'articoli' ? paths.articles(l) : `${prefix(l)}/${id}/`,
 };
 
 export const otherLang = (l: Lang): Lang => (l === 'en' ? 'it' : 'en');
