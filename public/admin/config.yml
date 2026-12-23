@@ -4,6 +4,14 @@ backend:
   branch: main
 site_url: https://personal-website.zuanazzienrico.workers.dev
 display_url: https://personal-website.zuanazzienrico.workers.dev
+i18n:
+  structure: multiple_files
+  locales:
+  - en
+  - it
+  default_locale: en
+  omit_default_locale_from_file_path: true
+  initial_locales: all
 media_folder: public/images/uploads
 public_folder: /images/uploads
 locale: it
@@ -31,7 +39,7 @@ collections:
   sortable_fields:
   - date
   - title
-  preview_path: articoli/{{slug}}
+  preview_path: articles/{{slug}}
   bulk_edit:
     fields:
     - title
@@ -60,22 +68,26 @@ collections:
     - label: Titolo
       name: title
       widget: string
+      i18n: true
     - label: Data di pubblicazione
       name: date
       widget: datetime
       format: YYYY-MM-DD
       date_format: YYYY-MM-DD
       time_format: false
+      i18n: duplicate
     - label: Riassunto breve
       name: description
       widget: text
       required: false
       hint: Appare nell'elenco degli articoli e sotto il titolo.
+      i18n: true
     - label: Scrivi l'articolo in HTML
       name: usa_html
       widget: boolean
       default: false
       hint: 'Interruttore: attivo = usa il codice HTML; spento = usa il testo normale. Salvando, il contenuto dell''altra modalità viene eliminato.'
+      i18n: duplicate
     - label: Testo
       name: body
       widget: markdown
@@ -83,6 +95,7 @@ collections:
         field: usa_html
         eq: false
       hint: 'Barra degli strumenti: grassetto, elenchi, link, tabelle, codice. Con il pulsante "Immagine con misura" scegli larghezza, posizione e didascalia. Puoi scrivere anche tag HTML.'
+      i18n: true
     - label: Codice HTML
       name: html
       widget: text
@@ -91,6 +104,7 @@ collections:
         field: usa_html
         eq: true
       hint: Incolla qui il codice HTML (iframe, video, tabelle, link...). Viene inserito così com'è.
+      i18n: true
   - name: immagine
     label: Immagine
     fields:
@@ -109,14 +123,17 @@ collections:
               fit: aspect-crop
       hint: Compare nel riquadro in home e, se vuoi, in cima all'articolo. Viene ridimensionata e ritagliata in automatico in formato 4:3 (max 1600 px). Per scegliere tu il ritaglio usa il pulsante Modifica
         sull'immagine prima di caricarla.
+      i18n: duplicate
     - label: Descrizione dell'immagine (accessibilità)
       name: image_alt
       widget: string
       required: false
+      i18n: true
     - label: Mostra l'immagine anche dentro l'articolo
       name: image_in_article
       widget: boolean
       default: true
+      i18n: duplicate
   - name: pubblicazione
     label: Etichette e pubblicazione
     fields:
@@ -126,17 +143,20 @@ collections:
       required: false
       default: []
       hint: Parole chiave per filtrare gli articoli (es. scacchi, finanza).
+      i18n: true
     - label: Bozza (non pubblicare)
       name: draft
       widget: boolean
       default: false
       hint: Se attivo, l'articolo non compare sul sito.
+      i18n: duplicate
+  i18n: true
 - name: sito
   label: Sito e pagine
   files:
   - label: Home e impostazioni
     name: sito
-    file: src/data/sito.json
+    file: src/data/sito.{{locale}}.json
     field_groups:
     - name: generale
       label: Generale
@@ -145,14 +165,17 @@ collections:
         name: titolo_sito
         widget: string
         hint: Compare nel titolo della scheda del browser e nel piè di pagina.
+        i18n: duplicate
       - label: Monogramma (in alto a sinistra)
         name: monogramma
         widget: string
         hint: Due o tre lettere, per esempio le tue iniziali.
+        i18n: duplicate
       - label: Descrizione del sito
         name: descrizione
         widget: text
         hint: Usata dai motori di ricerca.
+        i18n: true
       - label: Testo nel piè di pagina
         name: footer
         widget: object
@@ -163,6 +186,7 @@ collections:
           widget: boolean
           default: false
           hint: 'Interruttore: attivo = usa il codice HTML; spento = usa il testo normale. Salvando, il contenuto dell''altra modalità viene eliminato.'
+          i18n: duplicate
         - label: Testo normale
           name: testo
           widget: text
@@ -171,6 +195,7 @@ collections:
             field: usa_html
             eq: false
           hint: Una riga vuota separa i paragrafi.
+          i18n: true
         - label: Codice HTML
           name: html
           widget: text
@@ -179,7 +204,9 @@ collections:
             field: usa_html
             eq: true
           hint: Incolla qui il codice HTML (iframe, video, tabelle, link...). Viene inserito così com'è.
+          i18n: true
         hint: 'Facoltativo: una nota o un avviso sotto i link in fondo a ogni pagina.'
+        i18n: true
     - name: home
       label: Home
       fields:
@@ -190,17 +217,21 @@ collections:
         - label: Nome
           name: nome
           widget: string
+          i18n: duplicate
         - label: Ruolo o mestiere
           name: ruolo
           widget: string
+          i18n: true
         - label: Città
           name: citta
           widget: string
+          i18n: true
         - label: Scrivi la presentazione in HTML
           name: bio_usa_html
           widget: boolean
           default: false
           hint: 'Interruttore: attivo = usa il codice HTML; spento = usa il testo normale. Salvando, il contenuto dell''altra modalità viene eliminato.'
+          i18n: duplicate
         - label: Testo di presentazione
           name: bio
           widget: list
@@ -212,6 +243,7 @@ collections:
             label: Paragrafo
             name: paragrafo
             widget: text
+          i18n: true
         - label: Codice HTML
           name: bio_html
           widget: text
@@ -220,6 +252,8 @@ collections:
             field: bio_usa_html
             eq: true
           hint: Incolla qui il codice HTML (iframe, video, tabelle, link...). Viene inserito così com'è.
+          i18n: true
+        i18n: true
       - label: Blocco sotto la presentazione
         name: blocco_alto
         widget: object
@@ -230,6 +264,7 @@ collections:
           widget: boolean
           default: false
           hint: 'Interruttore: attivo = usa il codice HTML; spento = usa il testo normale. Salvando, il contenuto dell''altra modalità viene eliminato.'
+          i18n: duplicate
         - label: Testo normale
           name: testo
           widget: text
@@ -238,6 +273,7 @@ collections:
             field: usa_html
             eq: false
           hint: Una riga vuota separa i paragrafi.
+          i18n: true
         - label: Codice HTML
           name: html
           widget: text
@@ -246,7 +282,9 @@ collections:
             field: usa_html
             eq: true
           hint: Incolla qui il codice HTML (iframe, video, tabelle, link...). Viene inserito così com'è.
+          i18n: true
         hint: 'Facoltativo: testo o HTML mostrato subito dopo la presentazione.'
+        i18n: true
       - label: Riquadri con gli ultimi articoli
         name: riquadri
         widget: object
@@ -257,10 +295,12 @@ collections:
           name: mostra
           widget: boolean
           default: true
+          i18n: duplicate
         - label: Titolo della sezione
           name: titolo
           widget: string
           default: Ultimi articoli
+          i18n: true
         - label: Quanti articoli mostrare
           name: quantita
           widget: number
@@ -268,6 +308,7 @@ collections:
           min: 1
           max: 12
           default: 3
+          i18n: duplicate
         - label: Riquadri visibili contemporaneamente (computer)
           name: visibili
           widget: number
@@ -275,10 +316,12 @@ collections:
           min: 1
           max: 5
           default: 3
+          i18n: duplicate
         - label: Scorrimento automatico
           name: autoplay
           widget: boolean
           default: false
+          i18n: duplicate
         - label: Secondi tra uno scorrimento e l'altro
           name: intervallo
           widget: number
@@ -289,11 +332,14 @@ collections:
           condition:
             field: autoplay
             eq: true
+          i18n: duplicate
         - label: Mostra anche l'elenco testuale degli ultimi articoli
           name: mostra_elenco
           widget: boolean
           default: false
           hint: Sotto i riquadri, con titoli e date.
+          i18n: duplicate
+        i18n: true
       - label: Blocco in fondo alla home
         name: blocco_basso
         widget: object
@@ -304,6 +350,7 @@ collections:
           widget: boolean
           default: false
           hint: 'Interruttore: attivo = usa il codice HTML; spento = usa il testo normale. Salvando, il contenuto dell''altra modalità viene eliminato.'
+          i18n: duplicate
         - label: Testo normale
           name: testo
           widget: text
@@ -312,6 +359,7 @@ collections:
             field: usa_html
             eq: false
           hint: Una riga vuota separa i paragrafi.
+          i18n: true
         - label: Codice HTML
           name: html
           widget: text
@@ -320,7 +368,9 @@ collections:
             field: usa_html
             eq: true
           hint: Incolla qui il codice HTML (iframe, video, tabelle, link...). Viene inserito così com'è.
+          i18n: true
         hint: 'Facoltativo: testo o HTML mostrato in fondo alla home.'
+        i18n: true
     - name: contatti
       label: Contatti e link
       fields:
@@ -333,11 +383,13 @@ collections:
           widget: string
           required: false
           hint: Scrivi l'indirizzo (nome@dominio.it) oppure un link mailto:.
+          i18n: duplicate
         - label: Link LinkedIn (lascia vuoto per nasconderlo)
           name: linkedin
           widget: string
           required: false
           hint: Scrivi il link completo, per esempio https://www.linkedin.com/in/tuo-nome
+          i18n: duplicate
         - label: Altri link esterni (in fondo alla pagina)
           name: altri_link
           widget: list
@@ -352,6 +404,8 @@ collections:
             name: url
             widget: string
             hint: Scrivi il link completo, per esempio https://www.linkedin.com/in/tuo-nome
+          i18n: true
+        i18n: true
     - name: aspetto
       label: Aspetto ed effetti
       fields:
@@ -371,18 +425,23 @@ collections:
             value: sistema
           default: scuro
           hint: Chi usa il pulsante del tema vede la propria scelta.
+          i18n: duplicate
         - label: Mostra il pulsante per cambiare tema
           name: mostra_pulsante_tema
           widget: boolean
           default: true
+          i18n: duplicate
         - label: Cursore circolare personalizzato
           name: cursore_personalizzato
           widget: boolean
           default: true
+          i18n: duplicate
         - label: Alone arancione che segue il mouse
           name: alone_mouse
           widget: boolean
           default: true
+          i18n: duplicate
+        i18n: true
     - name: scritte
       label: Menu e scritte
       fields:
@@ -395,90 +454,113 @@ collections:
           name: menu_info
           widget: string
           required: false
+          i18n: true
         - label: Menu - Articoli
           name: menu_articoli
           widget: string
           required: false
+          i18n: true
         - label: Menu - LinkedIn
           name: menu_linkedin
           widget: string
           required: false
+          i18n: true
         - label: Menu - Email
           name: menu_email
           widget: string
           required: false
+          i18n: true
         - label: Piè di pagina - Home
           name: footer_home
           widget: string
           required: false
+          i18n: true
         - label: Home - titolo dell'elenco articoli
           name: home_titolo_articoli
           widget: string
           required: false
+          i18n: true
         - label: Link "Vedi tutti"
           name: vedi_tutti
           widget: string
           required: false
+          i18n: true
         - label: Titolo della pagina elenco articoli
           name: titolo_pagina_articoli
           widget: string
           required: false
+          i18n: true
         - label: Messaggio quando non ci sono articoli
           name: nessun_articolo
           widget: string
           required: false
+          i18n: true
         - label: Link in fondo all'articolo
           name: torna_articoli
           widget: string
           required: false
+          i18n: true
         - label: Elenco articoli - testo nel campo di ricerca
           name: cerca_placeholder
           widget: string
           required: false
+          i18n: true
         - label: Elenco articoli - filtro "tutti"
           name: filtro_tutti
           widget: string
           required: false
+          i18n: true
         - label: Elenco articoli - nessun risultato di ricerca
           name: nessun_risultato
           widget: string
           required: false
+          i18n: true
         - label: Articolo - "min di lettura"
           name: min_lettura
           widget: string
           required: false
+          i18n: true
         - label: Articolo - link all'articolo precedente
           name: articolo_precedente
           widget: string
           required: false
+          i18n: true
         - label: Articolo - link all'articolo successivo
           name: articolo_successivo
           widget: string
           required: false
+          i18n: true
         - label: Pulsante tema (accessibilità)
           name: cambia_tema
           widget: string
           required: false
+          i18n: true
         - label: Riquadri - freccia indietro (accessibilità)
           name: slider_prev
           widget: string
           required: false
+          i18n: true
         - label: Riquadri - freccia avanti (accessibilità)
           name: slider_next
           widget: string
           required: false
+          i18n: true
+        i18n: true
+    i18n: true
   - label: Pagina Info
     name: info
-    file: src/content/pagine/info.md
+    file: src/content/pagine/info.{{locale}}.md
     fields:
     - label: Titolo
       name: title
       widget: string
+      i18n: true
     - label: Scrivi la pagina in HTML
       name: usa_html
       widget: boolean
       default: false
       hint: 'Interruttore: attivo = usa il codice HTML; spento = usa il testo normale. Salvando, il contenuto dell''altra modalità viene eliminato.'
+      i18n: duplicate
     - label: Testo
       name: body
       widget: markdown
@@ -486,6 +568,7 @@ collections:
         field: usa_html
         eq: false
       hint: 'Barra degli strumenti: grassetto, elenchi, link, tabelle, codice. Con il pulsante "Immagine con misura" scegli larghezza, posizione e didascalia. Puoi scrivere anche tag HTML.'
+      i18n: true
     - label: Codice HTML
       name: html
       widget: text
@@ -494,3 +577,5 @@ collections:
         field: usa_html
         eq: true
       hint: Incolla qui il codice HTML (iframe, video, tabelle, link...). Viene inserito così com'è.
+      i18n: true
+    i18n: true

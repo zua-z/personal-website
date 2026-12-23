@@ -1,0 +1,56 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { getSite } from '../../site.config';
+import { paths, LOCALE_TAG, otherLang, type Lang } from '../../lib/i18n';
+const { lang, post, newer, older, hasOther } = Astro.props as { lang: Lang; post: any; newer?: any; older?: any; hasOther: boolean };
+const { TEXTS } = getSite(lang);
+const { Content } = await render(post.entry);
+const d = post.data;
+const fmt = new Intl.DateTimeFormat(LOCALE_TAG[lang], { dateStyle: 'long' });
+const words = (post.entry.body ?? '').split(/\s+/).filter(Boolean).length;
+const minuti = Math.max(1, Math.round(words / 200));
+const other = otherLang(lang);
+const alt = {
+  [lang]: paths.article(lang, post.slug),
+  [other]: hasOther ? paths.article(other, post.slug) : paths.articles(other),
+} as Record<Lang, string>;
+---
+<Base title={d.title} description={d.description} lang={lang} alt={alt}>
+  <article data-progress>
+    <p class="meta" style="--i:0">
+      <time datetime={d.date.toISOString()}>{fmt.format(d.date)}</time>
+      <span aria-hidden="true">·</span>
+      <span>{minuti} {TEXTS.min_lettura}</span>
+    </p>
+    <h1 style="--i:1">{d.title}</h1>
+    {d.description && <p class="lead" style="--i:2">{d.description}</p>}
+    {d.tags.length > 0 && (
+      <p class="article-tags" style="--i:2">
+        {d.tags.map((t: string) => <span class="chip static">{t}</span>)}
+      </p>
+    )}
+    {d.image && d.image_in_article && (
+      <figure class="cover" style="--i:3"><img src={d.image} alt={d.image_alt ?? ''} /></figure>
+    )}
+    {d.usa_html
+      ? <div class="prose html-block" style="--i:4" set:html={d.html ?? ''} />
+      : <div class="prose" style="--i:4"><Content /></div>}
+  </article>
+
+  <nav class="pager" aria-label={TEXTS.altri_articoli} data-reveal>
+    {older ? (
+      <a href={paths.article(lang, older.slug)} class="prev">
+        <span class="label">← {TEXTS.articolo_precedente}</span>
+        <span class="name">{older.data.title}</span>
+      </a>
+    ) : <span></span>}
+    {newer ? (
+      <a href={paths.article(lang, newer.slug)} class="next">
+        <span class="label">{TEXTS.articolo_successivo} →</span>
+        <span class="name">{newer.data.title}</span>
+      </a>
+    ) : <span></span>}
+  </nav>
+  <a class="back" href={paths.articles(lang)}>{TEXTS.torna_articoli}</a>
+</Base>

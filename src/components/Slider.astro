@@ -1,7 +1,9 @@
 ---
-import { RIQUADRI, TEXTS } from '../site.config';
-const { posts } = Astro.props;
-const fmt = new Intl.DateTimeFormat('it-IT', { month: 'short', year: 'numeric' });
+import { getSite } from '../site.config';
+import { paths, LOCALE_TAG, type Lang } from '../lib/i18n';
+const { posts, lang = 'en' } = Astro.props as { posts: any[]; lang?: Lang };
+const { RIQUADRI, TEXTS } = getSite(lang);
+const fmt = new Intl.DateTimeFormat(LOCALE_TAG[lang], { month: 'short', year: 'numeric' });
 ---
 {RIQUADRI.mostra && posts.length > 0 && (
   <section
@@ -15,7 +17,7 @@ const fmt = new Intl.DateTimeFormat('it-IT', { month: 'short', year: 'numeric' }
     <div class="section-head">
       <h2>{RIQUADRI.titolo}</h2>
       <div class="slider-nav">
-        <a class="all" href="/articoli/">{TEXTS.vedi_tutti}</a>
+        <a class="all" href={paths.articles(lang)}>{TEXTS.vedi_tutti}</a>
         <button type="button" data-prev aria-label={TEXTS.slider_prev}>←</button>
         <button type="button" data-next aria-label={TEXTS.slider_next}>→</button>
       </div>
@@ -23,7 +25,7 @@ const fmt = new Intl.DateTimeFormat('it-IT', { month: 'short', year: 'numeric' }
     <ul class="slides" tabindex="0">
       {posts.map((p) => (
         <li>
-          <a class="card" data-hover href={`/articoli/${p.id}/`} draggable="false">
+          <a class="card" data-hover href={paths.article(lang, p.slug)} draggable="false">
             <div class="thumb">
               {p.data.image ? (
                 <img src={p.data.image} alt={p.data.image_alt ?? ''} loading="lazy" decoding="async" draggable="false" />

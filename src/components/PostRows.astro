@@ -1,7 +1,9 @@
 ---
-import { TEXTS } from '../site.config';
-const { posts } = Astro.props;
-const fmt = new Intl.DateTimeFormat('it-IT', { month: 'short', year: 'numeric' });
+import { getSite } from '../site.config';
+import { paths, LOCALE_TAG, type Lang } from '../lib/i18n';
+const { posts, lang = 'en' } = Astro.props as { posts: any[]; lang?: Lang };
+const { TEXTS } = getSite(lang);
+const fmt = new Intl.DateTimeFormat(LOCALE_TAG[lang], { month: 'short', year: 'numeric' });
 ---
 {posts.length === 0 ? (
   <p class="empty">{TEXTS.nessun_articolo}</p>
@@ -13,7 +15,7 @@ const fmt = new Intl.DateTimeFormat('it-IT', { month: 'short', year: 'numeric' }
         data-search={`${p.data.title} ${p.data.description ?? ''} ${p.data.tags.join(' ')}`.toLowerCase()}
         data-tags={p.data.tags.join('|')}
       >
-        <a href={`/articoli/${p.id}/`}>
+        <a href={paths.article(lang, p.slug)}>
           <time datetime={p.data.date.toISOString()}>{fmt.format(p.data.date)}</time>
           <span class="t">
             {p.data.title}

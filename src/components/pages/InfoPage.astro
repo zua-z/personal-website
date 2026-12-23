@@ -1,0 +1,21 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { getSite } from '../../site.config';
+import { getInfo } from '../../lib/content';
+import { paths, type Lang } from '../../lib/i18n';
+const { lang } = Astro.props as { lang: Lang };
+const { TEXTS } = getSite(lang);
+const info = await getInfo(lang);
+const Content = info && !info.data.usa_html ? (await render(info.entry)).Content : null;
+const title = info?.data.title || TEXTS.menu_info;
+const alt = { en: paths.info('en'), it: paths.info('it') };
+---
+<Base title={title} lang={lang} alt={alt}>
+  <article>
+    <h1 style="--i:0">{title}</h1>
+    {info && (info.data.usa_html
+      ? <div class="prose html-block" style="--i:1" set:html={info.data.html ?? ''} lang={info.fallback ? 'en' : undefined} />
+      : Content && <div class="prose" style="--i:1" lang={info.fallback ? 'en' : undefined}><Content /></div>)}
+  </article>
+</Base>
