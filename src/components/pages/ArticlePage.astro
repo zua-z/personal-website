@@ -30,7 +30,7 @@ const alt = {
       </p>
     )}
     {d.image && d.image_in_article && (
-      <figure class={`cover cover-${d.image_size === 'grande' ? 'l' : d.image_size === 'piccola' ? 's' : 'm'}`} style="--i:3"><img src={d.image} alt={d.image_alt ?? ''} /></figure>
+      <figure class={`cover cover-${d.image_size === 'grande' ? 'l' : d.image_size === 'piccola' ? 's' : 'm'}${d.image_fit === 'riempi' ? ' is-fill' : ''}`} style="--i:3"><img src={d.image} alt={d.image_alt ?? ''} /></figure>
     )}
     {d.usa_html
       ? <div class="prose html-block" style="--i:4" set:html={d.html ?? ''} />

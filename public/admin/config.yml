@@ -202,6 +202,25 @@
               "i18n": "duplicate"
             },
             {
+              "label": "Come sta nel riquadro (copertina)",
+              "name": "image_fit",
+              "widget": "select",
+              "required": false,
+              "default": "adatta",
+              "i18n": "duplicate",
+              "hint": "Adatta: si vede tutta, senza tagli (ideale per loghi e grafiche). Riempi: copre il riquadro e ritaglia ai bordi (ideale per foto).",
+              "options": [
+                {
+                  "label": "Adatta: si vede tutta l'immagine (consigliato)",
+                  "value": "adatta"
+                },
+                {
+                  "label": "Riempi: ritaglia ai bordi",
+                  "value": "riempi"
+                }
+              ]
+            },
+            {
               "label": "Dimensione dell'immagine nell'articolo",
               "name": "image_size",
               "widget": "select",
@@ -815,23 +834,19 @@
                   "required": false,
                   "default": "auto",
                   "i18n": "duplicate",
-                  "hint": "Con \"Automatico\" le card non ingrandiscono mai le immagini piccole e lo slider riempie il riquadro.",
+                  "hint": "Automatico: l'immagine si vede tutta, senza tagli, adattata al riquadro.",
                   "options": [
                     {
-                      "label": "Automatico (card: mai ingrandite; slider: riempie)",
+                      "label": "Automatico: si vede tutta l'immagine (consigliato)",
                       "value": "auto"
                     },
                     {
                       "label": "Riempiono il riquadro (ritagliate ai bordi)",
-                      "value": "cover"
+                      "value": "riempi"
                     },
                     {
-                      "label": "Si vedono per intero (senza ritaglio)",
-                      "value": "contain"
-                    },
-                    {
-                      "label": "Mai ingrandite, ridotte solo se servono",
-                      "value": "scale-down"
+                      "label": "Mai ingrandite (solo ridotte se servono)",
+                      "value": "scala"
                     }
                   ]
                 },

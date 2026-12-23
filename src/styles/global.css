@@ -229,7 +229,7 @@ html[data-fx-cursor="1"] .cursor.hot { background: var(--accent-soft); }
 .acard-link:hover { color: var(--ink); border-color: var(--accent); transform: translateY(-3px); }
 .acard:first-child .acard-link { background: var(--fill); border-color: var(--fill); color: var(--on-fill); }
 .acard:first-child .acard-link:hover { color: var(--on-fill); }
-.acard-img { width: 100%; aspect-ratio: var(--img-ratio, 16 / 9); object-fit: var(--img-fit, scale-down); object-position: center; border-radius: 14px; display: block; background: rgba(127, 127, 127, 0.12); }
+.acard-img { width: 100%; aspect-ratio: var(--img-ratio, 16 / 9); object-fit: var(--img-fit, contain); object-position: center; border-radius: 14px; display: block; background: rgba(127, 127, 127, 0.12); }
 .acard-ph { display: grid; place-items: center; font-family: var(--display); font-weight: 600; font-size: 2.6rem; color: var(--muted); background: rgba(127, 127, 127, 0.14); }
 .acard:first-child .acard-ph { background: rgba(0, 0, 0, 0.13); color: rgba(0, 0, 0, 0.45); }
 .acard-meta { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
@@ -299,7 +299,8 @@ article pre { background: var(--surface); padding: 1rem; overflow-x: auto; borde
 article pre code { background: none; padding: 0; }
 article time { color: var(--muted); font-size: 0.82rem; }
 .cover { margin: 0 0 2rem; }
-.cover img { width: 100%; display: block; border-radius: 18px; border: 1px solid var(--rule-strong); object-fit: cover; aspect-ratio: 16 / 9; max-height: 18rem; }
+.cover img { width: 100%; display: block; border-radius: 18px; border: 1px solid var(--rule-strong); object-fit: contain; background: var(--surface); aspect-ratio: 16 / 9; max-height: 18rem; }
+.cover.is-fill img { object-fit: cover; }
 .cover.cover-l img { max-height: 28rem; }
 .cover.cover-s { max-width: 20rem; }
 .cover.cover-s img { aspect-ratio: 4 / 3; max-height: 15rem; }
@@ -432,7 +433,7 @@ a.shot:hover img { transform: scale(1.04); }
   position: relative; aspect-ratio: var(--img-ratio, 16 / 9); overflow: hidden; border-radius: 18px;
   background: linear-gradient(135deg, var(--surface), var(--rule-strong)); border: 1px solid var(--rule-strong); transition: border-color 0.3s var(--ease);
 }
-.card .thumb img { width: 100%; height: 100%; object-fit: var(--img-fit, cover); display: block; transition: transform 0.9s var(--ease); -webkit-user-drag: none; }
+.card .thumb img { width: 100%; height: 100%; object-fit: var(--img-fit, contain); display: block; transition: transform 0.9s var(--ease); -webkit-user-drag: none; }
 .card .thumb::after {
   content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.3s var(--ease);
   background: radial-gradient(180px circle at var(--gx, 50%) var(--gy, 0%), var(--glow), transparent 70%);
@@ -447,8 +448,8 @@ a.shot:hover img { transform: scale(1.04); }
 .card:hover .info strong, .card:focus-visible .info strong { color: var(--accent); }
 
 /* ===== Immagini nel testo: proporzioni intatte, mai troppo alte ===== */
-article .prose img, .prose-lite img { display: block; width: 100%; height: auto; max-height: min(26rem, 70vh); object-fit: cover; margin-inline: auto; }
-article .prose .fig img { width: 100%; height: auto; max-height: min(28rem, 75vh); object-fit: cover; }
+article .prose img, .prose-lite img { display: block; width: 100%; height: auto; max-height: min(26rem, 70vh); object-fit: contain; margin-inline: auto; }
+article .prose .fig img { width: 100%; height: auto; max-height: min(28rem, 75vh); object-fit: contain; }
 .block-fig img { max-height: min(32rem, 75vh); object-fit: contain; }
 
 /* ===== Immagini con misura scelta dal pannello ===== */

@@ -24,6 +24,7 @@ const articoli = defineCollection({
     image_alt: text,
     image_in_article: flag(true),
     image_size: text,
+    image_fit: text,
     categoria: text,
     usa_html: flag(false),
     html: text,
