@@ -44,7 +44,9 @@ const TIPI = {
     nome: 'Presentazione',
     contenuto: () => [
       F('Nome', 'nome', 'string', { i18n: D }),
-      F('Ruolo o mestiere', 'ruolo', 'string', { i18n: T }),
+      F('Ruolo o mestiere', 'ruolo', 'string', { i18n: T, hint: 'Compare sotto il nome, in arancione e più piccolo.' }),
+      F('Dimensione del nome', 'dimensione', 'select', { default: 'medio', i18n: D,
+        options: [{ label: 'Piccolo', value: 'piccolo' }, { label: 'Medio (consigliato)', value: 'medio' }, { label: 'Grande', value: 'grande' }] }),
       F('Città', 'citta', 'string', { i18n: T }),
       F('Foto (facoltativa)', 'foto', 'image', { i18n: D, hint: 'Compare accanto al testo di presentazione. Meglio una foto verticale (4:5).' }),
       F('Descrizione della foto (accessibilità)', 'foto_alt', 'string', { i18n: T }),
@@ -83,6 +85,10 @@ const TIPI = {
       F('Aspetto', 'stile', 'select', { default: 'cards', i18n: D,
         options: [{ label: 'Card (la più recente è piena di arancione)', value: 'cards' }, { label: 'Slider con le immagini di copertina', value: 'slider' }] }),
       F('Quanti articoli mostrare', 'quantita', 'number', { value_type: 'int', min: 1, max: 12, default: 3, i18n: D }),
+      F('Formato delle immagini', 'formato_immagini', 'select', { default: '16-9', i18n: D, hint: 'Un formato più largo rende le immagini più basse.',
+        options: [{ label: 'Panoramico 16:9 (consigliato)', value: '16-9' }, { label: 'Largo 3:2', value: '3-2' }, { label: 'Classico 4:3', value: '4-3' }, { label: 'Quadrato 1:1', value: '1-1' }] }),
+      F('Come stanno nel riquadro', 'adattamento_immagini', 'select', { default: 'cover', i18n: D,
+        options: [{ label: 'Riempiono il riquadro (ritagliate ai bordi)', value: 'cover' }, { label: 'Si vedono per intero (senza ritaglio)', value: 'contain' }] }),
       F('Riquadri visibili contemporaneamente (solo slider, computer)', 'visibili', 'number', { value_type: 'int', min: 1, max: 5, default: 3, i18n: D }),
       F('Scorrimento automatico', 'autoplay', 'boolean', { default: false, i18n: D }),
       F("Secondi tra uno scorrimento e l'altro", 'intervallo', 'number', { value_type: 'int', min: 2, max: 30, default: 5, i18n: D, condition: { field: 'autoplay', eq: true } }),
@@ -145,7 +151,7 @@ const TIPI = {
 };
 
 // ---------- articoli
-const cover = { all: { transformations: { raster_image: { format: 'webp', quality: 85, width: 1600, height: 1200, fit: 'aspect-crop' } } } };
+const cover = { all: { transformations: { raster_image: { format: 'webp', quality: 85, width: 1600, height: 900, fit: 'aspect-crop' } } } };
 const articoli = {
   name: 'articoli', label: 'Articoli', label_singular: 'Articolo', folder: 'src/content/articoli',
   create: true, delete: true, duplicate: true, reorder: true, extension: 'md', slug: '{{slug}}',
@@ -169,9 +175,11 @@ const articoli = {
     ] },
     { name: 'immagine', label: 'Immagine', fields: [
       F('Immagine di copertina', 'image', 'image', { i18n: D, media_libraries: cover,
-        hint: "Compare nel riquadro in home e, se vuoi, in cima all'articolo. Viene ridimensionata e ritagliata in automatico in formato 4:3 (max 1600 px). Per scegliere tu il ritaglio usa il pulsante Modifica sull'immagine prima di caricarla." }),
+        hint: "Compare nel riquadro in home e, se vuoi, in cima all'articolo. Viene ridimensionata e ritagliata in automatico in formato 16:9 (max 1600 px). Per scegliere tu il ritaglio usa il pulsante Modifica sull'immagine prima di caricarla." }),
       F("Descrizione dell'immagine (accessibilità)", 'image_alt', 'string', { i18n: T }),
       F("Mostra l'immagine anche dentro l'articolo", 'image_in_article', 'boolean', { default: true, i18n: D }),
+      F("Dimensione dell'immagine nell'articolo", 'image_size', 'select', { default: 'media', i18n: D, hint: 'Vale solo per la copertina in cima. Le immagini inserite nel testo hanno la loro larghezza.',
+        options: [{ label: 'Piccola', value: 'piccola' }, { label: 'Media (consigliato)', value: 'media' }, { label: 'Grande', value: 'grande' }] }),
     ] },
     { name: 'pubblicazione', label: 'Etichette e pubblicazione', fields: [
       F('Etichette', 'tags', 'list', { default: [], i18n: T, hint: 'Parole chiave per filtrare gli articoli (es. scacchi, finanza).' }),

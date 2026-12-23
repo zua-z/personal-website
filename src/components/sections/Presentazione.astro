@@ -4,6 +4,7 @@ import { renderMd } from '../../lib/pages';
 import { normalizeUrl, isExternal } from '../../lib/url';
 const { data, links, texts } = Astro.props;
 const words = String(data.nome ?? '').split(/\s+/).filter(Boolean);
+const size = ['piccolo', 'grande'].includes(data.dimensione) ? (data.dimensione === 'piccolo' ? 's' : 'l') : 'm';
 const bio = data.usa_html ? String(data.html ?? '') : renderMd(String(data.testo ?? ''));
 const contact = links?.email ? normalizeUrl(links.email) : '';
 const socials = [
@@ -11,7 +12,7 @@ const socials = [
   ...((links?.altri ?? []).map((l: any) => ({ etichetta: l.etichetta || l.url, url: l.url }))),
 ];
 ---
-<section class="hero">
+<section class={`hero size-${size}`}>
   <div class="hero-top">
     <h1 aria-label={[data.nome, data.ruolo].filter(Boolean).join(' - ')}>
       {words.length > 0 && (

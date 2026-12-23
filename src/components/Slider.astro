@@ -1,7 +1,7 @@
 ---
 import { getSite } from '../site.config';
 import { paths, LOCALE_TAG, type Lang } from '../lib/i18n';
-const { posts, lang = 'en', labels = {}, config } = Astro.props as { posts: any[]; lang?: Lang; labels?: Record<string, string>; config: { visibili: number; autoplay: boolean; intervallo: number } };
+const { posts, lang = 'en', labels = {}, config } = Astro.props as { posts: any[]; lang?: Lang; labels?: Record<string, string>; config: { visibili: number; autoplay: boolean; intervallo: number; imgStyle?: string } };
 const { TEXTS } = getSite(lang);
 const fmt = new Intl.DateTimeFormat(LOCALE_TAG[lang], { month: 'short', year: 'numeric' });
 ---
@@ -10,7 +10,7 @@ const fmt = new Intl.DateTimeFormat(LOCALE_TAG[lang], { month: 'short', year: 'n
     class="section slider"
     data-slider
     data-autoplay={config.autoplay ? String(config.intervallo) : undefined}
-    style={`--per-desktop:${config.visibili}`}
+    style={`--per-desktop:${config.visibili};${config.imgStyle ?? ''}`}
     aria-label={labels.titolo || TEXTS.altri_articoli}
     data-reveal
   >

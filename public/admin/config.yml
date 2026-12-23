@@ -170,13 +170,13 @@
                       "format": "webp",
                       "quality": 85,
                       "width": 1600,
-                      "height": 1200,
+                      "height": 900,
                       "fit": "aspect-crop"
                     }
                   }
                 }
               },
-              "hint": "Compare nel riquadro in home e, se vuoi, in cima all'articolo. Viene ridimensionata e ritagliata in automatico in formato 4:3 (max 1600 px). Per scegliere tu il ritaglio usa il pulsante Modifica sull'immagine prima di caricarla."
+              "hint": "Compare nel riquadro in home e, se vuoi, in cima all'articolo. Viene ridimensionata e ritagliata in automatico in formato 16:9 (max 1600 px). Per scegliere tu il ritaglio usa il pulsante Modifica sull'immagine prima di caricarla."
             },
             {
               "label": "Descrizione dell'immagine (accessibilità)",
@@ -192,6 +192,29 @@
               "required": false,
               "default": true,
               "i18n": "duplicate"
+            },
+            {
+              "label": "Dimensione dell'immagine nell'articolo",
+              "name": "image_size",
+              "widget": "select",
+              "required": false,
+              "default": "media",
+              "i18n": "duplicate",
+              "hint": "Vale solo per la copertina in cima. Le immagini inserite nel testo hanno la loro larghezza.",
+              "options": [
+                {
+                  "label": "Piccola",
+                  "value": "piccola"
+                },
+                {
+                  "label": "Media (consigliato)",
+                  "value": "media"
+                },
+                {
+                  "label": "Grande",
+                  "value": "grande"
+                }
+              ]
             }
           ]
         },
@@ -518,7 +541,30 @@
                   "name": "presentazione__ruolo",
                   "widget": "string",
                   "required": false,
-                  "i18n": true
+                  "i18n": true,
+                  "hint": "Compare sotto il nome, in arancione e più piccolo."
+                },
+                {
+                  "label": "Dimensione del nome",
+                  "name": "presentazione__dimensione",
+                  "widget": "select",
+                  "required": false,
+                  "default": "medio",
+                  "i18n": "duplicate",
+                  "options": [
+                    {
+                      "label": "Piccolo",
+                      "value": "piccolo"
+                    },
+                    {
+                      "label": "Medio (consigliato)",
+                      "value": "medio"
+                    },
+                    {
+                      "label": "Grande",
+                      "value": "grande"
+                    }
+                  ]
                 },
                 {
                   "label": "Città",
@@ -654,6 +700,51 @@
                   "max": 12,
                   "default": 3,
                   "i18n": "duplicate"
+                },
+                {
+                  "label": "Formato delle immagini",
+                  "name": "riquadri__formato_immagini",
+                  "widget": "select",
+                  "required": false,
+                  "default": "16-9",
+                  "i18n": "duplicate",
+                  "hint": "Un formato più largo rende le immagini più basse.",
+                  "options": [
+                    {
+                      "label": "Panoramico 16:9 (consigliato)",
+                      "value": "16-9"
+                    },
+                    {
+                      "label": "Largo 3:2",
+                      "value": "3-2"
+                    },
+                    {
+                      "label": "Classico 4:3",
+                      "value": "4-3"
+                    },
+                    {
+                      "label": "Quadrato 1:1",
+                      "value": "1-1"
+                    }
+                  ]
+                },
+                {
+                  "label": "Come stanno nel riquadro",
+                  "name": "riquadri__adattamento_immagini",
+                  "widget": "select",
+                  "required": false,
+                  "default": "cover",
+                  "i18n": "duplicate",
+                  "options": [
+                    {
+                      "label": "Riempiono il riquadro (ritagliate ai bordi)",
+                      "value": "cover"
+                    },
+                    {
+                      "label": "Si vedono per intero (senza ritaglio)",
+                      "value": "contain"
+                    }
+                  ]
                 },
                 {
                   "label": "Riquadri visibili contemporaneamente (solo slider, computer)",
