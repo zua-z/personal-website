@@ -18,7 +18,7 @@
   "intro__testo": "",
   "intro__lato_foto": "destra",
   "intro__foto": [],
-  "riquadri__stile": "cards",
+  "riquadri__stile": "slider",
   "riquadri__quantita": 4,
   "riquadri__categorie": "tutte",
   "riquadri__ordine": "data",
