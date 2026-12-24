@@ -234,6 +234,19 @@ html[data-fx-cursor="1"] .cursor.hot { background: var(--accent-soft); }
 .acard:first-child .acard-ph { background: rgba(0, 0, 0, 0.13); color: rgba(0, 0, 0, 0.45); }
 .acard-meta { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
 .cat-chip { font-family: var(--display); font-size: 0.75rem; font-weight: 500; line-height: 1.4; padding: 0.05rem 0.55rem; border: 1px solid currentColor; border-radius: 999px; }
+.article-badges { display: inline-flex; align-items: center; gap: 0.35rem; flex-wrap: wrap; vertical-align: middle; }
+.badge {
+  font-family: var(--display); font-size: 0.72rem; font-weight: 600; line-height: 1.35;
+  letter-spacing: 0.02em; padding: 0.08rem 0.5rem; border-radius: 999px;
+  border: 1px solid currentColor; display: inline-flex; align-items: center;
+}
+.badge-new { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); }
+.badge-star {
+  color: var(--accent); border-color: transparent; background: transparent;
+  padding: 0; font-size: 0.95rem; line-height: 1; border: none; font-weight: 500;
+}
+.acard:first-child .badge-new { color: var(--on-fill); border-color: rgba(0, 0, 0, 0.28); background: rgba(0, 0, 0, 0.12); }
+.acard:first-child .badge-star { color: var(--on-fill); }
 .card .info .acard-meta { color: var(--muted); font-size: 0.78rem; }
 .acard-body { display: grid; gap: 0.6rem; align-content: start; flex: 1; }
 .acard time { font-size: 0.78rem; opacity: 0.7; }
@@ -256,7 +269,9 @@ html[data-fx-cursor="1"] .cursor.hot { background: var(--accent-soft); }
 .rows a { display: grid; grid-template-columns: 7rem 1fr auto; gap: 1rem; padding: 1.15rem 0; align-items: baseline; }
 .rows time { color: var(--muted); font-size: 0.8rem; font-variant-numeric: tabular-nums; }
 .rows .t { color: var(--ink); font-family: var(--display); font-weight: 500; font-size: clamp(1.05rem, 2vw, 1.4rem); letter-spacing: -0.015em; line-height: 1.25; display: block; transition: color 0.2s var(--ease), transform 0.4s var(--ease); }
+.rows .t-line { display: inline-flex; align-items: center; gap: 0.45rem; flex-wrap: wrap; }
 .rows .tags { display: block; color: var(--muted); font-family: var(--sans); font-size: 0.78rem; letter-spacing: 0; font-weight: 400; margin-top: 0.2rem; }
+.rows .badge { font-size: 0.68rem; }
 .rows .arrow { color: var(--accent); opacity: 0; transform: translateX(-8px); transition: opacity 0.3s var(--ease), transform 0.4s var(--ease); }
 .rows a:hover .t, .rows a:focus-visible .t { color: var(--accent); transform: translateX(4px); }
 .rows a:hover .arrow, .rows a:focus-visible .arrow { opacity: 1; transform: none; }

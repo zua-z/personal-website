@@ -39,6 +39,7 @@ const DEFAULT_TEXTS: Record<Lang, Record<string, string>> = {
     lingua: 'Language', link_esterni: 'External links', altri_articoli: 'More articles',
     cta_contatti: "Let's talk", contattami: 'Get in touch', social: 'Social media', leggi: 'Read more',
     menu_altro: 'Other', torna_altro: 'Back to Other', categoria_altro: 'Other',
+    badge_new: 'New', badge_achievement: 'Achievement',
     menu_aria: 'Menu', non_trovata_titolo: 'Page not found', non_trovata_testo: 'The page you are looking for does not exist or has moved.', torna_home: 'Back to home',
   },
   it: {
@@ -51,6 +52,7 @@ const DEFAULT_TEXTS: Record<Lang, Record<string, string>> = {
     lingua: 'Lingua', link_esterni: 'Link esterni', altri_articoli: 'Altri articoli',
     cta_contatti: 'Contattami', contattami: 'Contattami', social: 'Social', leggi: 'Leggi',
     menu_altro: 'Altro', torna_altro: 'Torna ad Altro', categoria_altro: 'Altro',
+    badge_new: 'Nuovo', badge_achievement: 'Achievement',
     menu_aria: 'Menu', non_trovata_titolo: 'Pagina non trovata', non_trovata_testo: 'La pagina che cerchi non esiste o è stata spostata.', torna_home: 'Torna alla home',
   },
 };

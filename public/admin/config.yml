@@ -55,7 +55,8 @@
           "title",
           "date",
           "categoria",
-          "draft"
+          "draft",
+          "achievement"
         ]
       },
       "view_filters": [
@@ -78,6 +79,11 @@
           "label": "Pubblicati",
           "field": "draft",
           "pattern": false
+        },
+        {
+          "label": "Con stella (achievement)",
+          "field": "achievement",
+          "pattern": true
         },
         {
           "label": "Con immagine",
@@ -278,6 +284,15 @@
               ]
             },
             {
+              "label": "Stella (achievement)",
+              "name": "achievement",
+              "widget": "boolean",
+              "required": false,
+              "default": false,
+              "i18n": "duplicate",
+              "hint": "Se attivo, sull’articolo compare una stella (traguardo / achievement)."
+            },
+            {
               "label": "Bozza (non pubblicare)",
               "name": "draft",
               "widget": "boolean",
@@ -409,6 +424,20 @@
                 {
                   "label": "Etichetta \"Altro\" sulle card e negli elenchi",
                   "name": "generali__categoria_altro",
+                  "widget": "string",
+                  "required": false,
+                  "i18n": true
+                },
+                {
+                  "label": "Etichetta \"New/Nuovo\" (articoli recenti)",
+                  "name": "generali__badge_new",
+                  "widget": "string",
+                  "required": false,
+                  "i18n": true
+                },
+                {
+                  "label": "Etichetta stella (achievement)",
+                  "name": "generali__badge_achievement",
                   "widget": "string",
                   "required": false,
                   "i18n": true

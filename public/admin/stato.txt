@@ -1,5 +1,5 @@
 Stato del pannello (generato a ogni pubblicazione)
-Data: 2026-12-24T12:27:35.770Z
+Data: 2026-12-24T12:43:50.383Z
 
 Home (/home/): Presentazione [presentazione], Testo sotto la presentazione [testo], Riquadri ultimi articoli [riquadri], Testo in fondo [testo]
 Chi sono (About) (/info/): Descrizione [testo], Esperienza (mappa ad albero) [passi], Formazione [voci], Licenze e certificazioni [voci]

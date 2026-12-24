@@ -19,6 +19,7 @@ const articoli = defineCollection({
     order: numOpt,
     description: text,
     draft: flag(false),
+    achievement: flag(false),
     tags: z.array(z.string()).nullish().transform((v) => v ?? []),
     image: text,
     image_alt: text,

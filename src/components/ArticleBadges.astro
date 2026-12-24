@@ -1,0 +1,17 @@
+---
+/** Etichette New/Nuovo (auto, < 30gg) e stella achievement (manuale). */
+const { isNew = false, achievement = false, texts, class: className } = Astro.props as {
+  isNew?: boolean;
+  achievement?: boolean;
+  texts: Record<string, string>;
+  class?: string;
+};
+---
+{(isNew || achievement) && (
+  <span class:list={['article-badges', className]}>
+    {achievement && (
+      <span class="badge badge-star" title={texts.badge_achievement} aria-label={texts.badge_achievement}>★</span>
+    )}
+    {isNew && <span class="badge badge-new">{texts.badge_new}</span>}
+  </span>
+)}
