@@ -1,7 +1,7 @@
 /* ===== Colori (la palette del sito: nero, grigi caldi neutri e un solo accento verde acqua) ===== */
 :root {
-  --outer: #070707;      /* bordo attorno alla cornice */
-  --bg: #0d0d0d;         /* pannello */
+  --outer: rgba(6, 64, 43, 0.52); /* bordo attorno alla cornice */
+  --bg: rgba(0, 0, 0, 0.84);      /* pannello */
   --surface: #151515;    /* card e campi */
   --rule: #1f1f1f;
   --rule-strong: #2c2c2c;
@@ -24,7 +24,7 @@
 }
 html[data-theme="light"] {
   color-scheme: light;
-  --outer: #e7e7e4;
+  --outer: rgba(6, 64, 43, 0.52);
   --bg: #fafafa;
   --surface: #f0f0ee;
   --rule: #ececea;

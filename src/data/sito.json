@@ -42,7 +42,8 @@
     "tema_predefinito": "scuro",
     "mostra_pulsante_tema": true,
     "cursore_personalizzato": true,
-    "alone_mouse": true
+    "alone_mouse": true,
+    "colore_accento": "#109f6b"
   },
   "testi": {
     "menu_info": "Info",

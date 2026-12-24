@@ -129,7 +129,7 @@ if (a) {
             <span>© {SITE_TITLE} | {new Date().getFullYear()}</span>
             <nav aria-label={TEXTS.menu_aria}>
               <a href={paths.home(lang)}>{TEXTS.footer_home}</a>
-              {NAV.map((n) => <a href={n.href}>{n.label}</a>)}
+              {NAV.filter((n) => n.id !== 'home').map((n) => <a href={n.href}>{n.label}</a>)}
             </nav>
           </div>
           {(LINKS.linkedin || LINKS.altri.length > 0) && (

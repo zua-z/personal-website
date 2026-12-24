@@ -49,7 +49,7 @@ const DEFAULT_TEXTS: Record<Lang, Record<string, string>> = {
     min_lettura: 'min di lettura', articolo_precedente: 'Articolo precedente', articolo_successivo: 'Articolo successivo',
     cambia_tema: 'Cambia tema chiaro/scuro', slider_prev: 'Precedente', slider_next: 'Successivo',
     lingua: 'Lingua', link_esterni: 'Link esterni', altri_articoli: 'Altri articoli',
-    cta_contatti: "Let's talk", contattami: 'Contattami', social: 'Social', leggi: 'Leggi',
+    cta_contatti: 'Contattami', contattami: 'Contattami', social: 'Social', leggi: 'Leggi',
     menu_altro: 'Altro', torna_altro: 'Torna ad Altro', categoria_altro: 'Altro',
     menu_aria: 'Menu', non_trovata_titolo: 'Pagina non trovata', non_trovata_testo: 'La pagina che cerchi non esiste o è stata spostata.', torna_home: 'Torna alla home',
   },
