@@ -8,7 +8,7 @@ image_alt: ''
 image_in_article: true
 image_size: media
 tags: []
-categoria: lavoro
+categoria: altro
 draft: false
 order: 1
 ---
