@@ -61,11 +61,13 @@
     ]
   },
   {
-    "id": "articoli",
     "nome": "Articoli",
+    "id": "articoli",
     "nel_menu": true,
-    "sezioni": [],
-    "categoria_articoli": "lavoro"
+    "categoria_articoli": "tutte",
+    "mostra_ricerca": false,
+    "mostra_titolo": true,
+    "sezioni": []
   },
   {
     "id": "other",
