@@ -188,6 +188,7 @@ html[data-fx-cursor="1"] .cursor.hot { background: var(--accent-soft); }
 .hero-social { display: grid; gap: 0.8rem; justify-items: end; text-align: right; align-self: end; }
 .social-label { margin: 0; font-family: var(--display); text-transform: uppercase; font-weight: 500; font-size: clamp(1.1rem, 2.4vw, 1.7rem); letter-spacing: -0.01em; line-height: 1; order: 2; }
 .pills { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: flex-end; order: 1; }
+.hero-social .pills { flex-direction: column; align-items: flex-end; }
 .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); position: relative; flex: none; }
 .dot::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--accent); animation: ping 2.4s var(--ease) infinite; }
 @keyframes ping { 0% { transform: scale(1); opacity: 0.6; } 80%, 100% { transform: scale(3.2); opacity: 0; } }
@@ -543,6 +544,7 @@ html[data-theme="light"] .theme-toggle .moon { display: block; }
   .hero-bio { align-self: start; }
   .hero-social { grid-column: 1 / -1; justify-items: start; text-align: left; }
   .pills { justify-content: flex-start; }
+  .hero-social .pills { align-items: flex-start; }
   .social-label { order: 0; }
   .pills { order: 1; }
 }
