@@ -68,12 +68,5 @@
     "mostra_ricerca": false,
     "mostra_titolo": true,
     "sezioni": []
-  },
-  {
-    "id": "other",
-    "nome": "Altro (Other)",
-    "nel_menu": true,
-    "categoria_articoli": "altro",
-    "sezioni": []
   }
 ]
