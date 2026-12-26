@@ -1300,6 +1300,32 @@
                       "i18n": true
                     }
                   ]
+                },
+                {
+                  "label": "Titolo strumenti a destra (facoltativo)",
+                  "name": "esperienza__strumenti_titolo",
+                  "widget": "string",
+                  "required": false,
+                  "i18n": true,
+                  "hint": "Es. Tools o Strumenti. Compare a destra della mappa."
+                },
+                {
+                  "label": "Strumenti e competenze",
+                  "name": "esperienza__strumenti",
+                  "widget": "list",
+                  "required": false,
+                  "i18n": "duplicate",
+                  "summary": "{{fields.nome}}",
+                  "hint": "Comparono a destra della mappa ad albero. I nomi restano uguali in tutte le lingue. Trascina per cambiare l'ordine.",
+                  "fields": [
+                    {
+                      "label": "Nome",
+                      "name": "nome",
+                      "widget": "string",
+                      "required": false,
+                      "i18n": "duplicate"
+                    }
+                  ]
                 }
               ]
             },
@@ -1459,44 +1485,6 @@
           "label": "Contenuti · Articoli",
           "name": "contenuti_articoli",
           "file": "src/data/pagine/articoli.{{locale}}.json",
-          "i18n": true,
-          "field_groups": [
-            {
-              "name": "pagina",
-              "label": "Pagina (titolo e menu)",
-              "fields": [
-                {
-                  "label": "Voce di menu",
-                  "name": "pagina__menu",
-                  "widget": "string",
-                  "required": false,
-                  "i18n": true,
-                  "hint": "Il nome che compare nel menu in alto e in basso."
-                },
-                {
-                  "label": "Titolo della pagina",
-                  "name": "pagina__titolo",
-                  "widget": "string",
-                  "required": false,
-                  "i18n": true,
-                  "hint": "Il titolo grande in cima alla pagina. Se è vuoto usa la voce di menu."
-                },
-                {
-                  "label": "Descrizione per i motori di ricerca",
-                  "name": "pagina__descrizione",
-                  "widget": "text",
-                  "required": false,
-                  "i18n": true,
-                  "hint": "Una o due frasi: compaiono nei risultati di Google e nelle anteprime quando condividi la pagina."
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "label": "Contenuti · Altro (Other)",
-          "name": "contenuti_other",
-          "file": "src/data/pagine/other.{{locale}}.json",
           "i18n": true,
           "field_groups": [
             {

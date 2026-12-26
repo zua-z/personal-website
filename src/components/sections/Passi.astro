@@ -1,25 +1,43 @@
 ---
-// Mappa ad albero: cerchi collegati da un filo tratteggiato. Tutto il contenuto viene dai dati del pannello.
+// Mappa ad albero: cerchi collegati da un filo tratteggiato. A destra, elenco strumenti configurabile.
 const { data } = Astro.props;
 const voci = (Array.isArray(data.voci) ? data.voci : []).filter((v: any) => v && String(v.testo ?? '').trim());
+const strumenti = (Array.isArray(data.strumenti) ? data.strumenti : [])
+  .map((s: any) => (typeof s === 'string' ? s : String(s?.nome ?? '')).trim())
+  .filter(Boolean);
 const linea = data.disposizione !== 'scalini';
 const punti = data.marcatore === 'punti';
+const hasTools = strumenti.length > 0;
 ---
-{voci.length > 0 && (
-  <section class="block steps-block">
-    {data.titolo && <h2 class="block-title big">{data.titolo}</h2>}
-    <ol class={`steps ${linea ? 'is-line' : 'is-stairs'}${punti ? ' is-dots' : ''}`} data-steps>
-      {voci.map((v: any, i: number) => (
-        <li style={`--n:${i + 1}`} class={i === 0 ? 'is-active' : ''}>
-          <span class="num">{punti ? '' : i + 1}</span>
-          <span class="line" aria-hidden="true"></span>
-          <span class="body">
-            <span class="txt">{v.testo}</span>
-            {v.dettaglio && <span class="det">{v.dettaglio}</span>}
-            {v.periodo && <span class="per">{v.periodo}</span>}
-          </span>
-        </li>
-      ))}
-    </ol>
+{(voci.length > 0 || hasTools) && (
+  <section class={`block steps-block${hasTools ? ' has-tools' : ''}`}>
+    <div class="steps-main">
+      {data.titolo && <h2 class="block-title big">{data.titolo}</h2>}
+      {voci.length > 0 && (
+        <ol class={`steps ${linea ? 'is-line' : 'is-stairs'}${punti ? ' is-dots' : ''}`} data-steps>
+          {voci.map((v: any, i: number) => (
+            <li style={`--n:${i + 1}`} class={i === 0 ? 'is-active' : ''}>
+              <span class="num">{punti ? '' : i + 1}</span>
+              <span class="line" aria-hidden="true"></span>
+              <span class="body">
+                <span class="txt">{v.testo}</span>
+                {v.dettaglio && <span class="det">{v.dettaglio}</span>}
+                {v.periodo && <span class="per">{v.periodo}</span>}
+              </span>
+            </li>
+          ))}
+        </ol>
+      )}
+    </div>
+    {hasTools && (
+      <aside class="steps-tools">
+        {data.strumenti_titolo && <h2 class="block-title big">{data.strumenti_titolo}</h2>}
+        <ul class="steps-tools-list">
+          {strumenti.map((nome: string) => (
+            <li>{nome}</li>
+          ))}
+        </ul>
+      </aside>
+    )}
   </section>
 )}

@@ -334,6 +334,25 @@ article time { color: var(--muted); font-size: 0.82rem; }
 .page-title + .block .prose-lite { font-size: clamp(0.95rem, 1.4vw, 1.08rem); max-width: 46rem; }
 
 /* ===== Mappa ad albero: cerchi collegati da un filo ===== */
+.steps-block.has-tools {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(10rem, 15rem);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: start;
+}
+.steps-tools { min-width: 0; }
+.steps-tools .block-title { margin-bottom: 1.1rem; }
+.steps-tools-list {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; gap: 0;
+}
+.steps-tools-list li {
+  font-family: var(--display); font-weight: 500;
+  font-size: clamp(0.95rem, 1.6vw, 1.15rem); letter-spacing: -0.01em; line-height: 1.25;
+  padding: 0.7rem 0; border-bottom: 1px solid color-mix(in oklab, var(--ink) 12%, transparent);
+}
+.steps-tools-list li:first-child { padding-top: 0; }
+.steps-tools-list li:last-child { border-bottom: none; padding-bottom: 0; }
 .steps { --c: clamp(3rem, 6vw, 4.2rem); --gap: clamp(1.6rem, 4vw, 2.8rem); list-style: none; margin: 1.5rem 0 0; padding: 0; display: grid; gap: var(--gap); }
 .steps li { position: relative; display: flex; align-items: flex-start; gap: 1.2rem; }
 .steps .num {
@@ -587,6 +606,7 @@ html[data-theme="light"] .theme-toggle .moon { display: block; }
   .portrait:not(.is-round) { shape-outside: none; width: 7rem; margin: 0.2rem 0 0.6rem 1.1rem; }
   .hero-bio { max-width: none; }
   .hero-social { clear: both; padding-top: 1.2rem; }
+  .steps-block.has-tools { grid-template-columns: 1fr; gap: 2.4rem; }
   .steps li { gap: 0.8rem; }
   .steps.is-stairs li { margin-left: calc((var(--n) - 1) * 1.2rem); }
   .steps .line { flex-basis: 1rem; }

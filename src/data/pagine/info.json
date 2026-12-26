@@ -21,6 +21,15 @@
       "periodo": "May 2023 – Oct 2023, Milan"
     }
   ],
+  "esperienza__strumenti_titolo": "Tools",
+  "esperienza__strumenti": [
+    { "nome": "Excel" },
+    { "nome": "SQL / MySQL" },
+    { "nome": "Shopify" },
+    { "nome": "AWS" },
+    { "nome": "Jira" },
+    { "nome": "Power BI" }
+  ],
   "formazione__titolo": "Education",
   "formazione__voci": [
     {
