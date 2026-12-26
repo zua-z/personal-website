@@ -9,6 +9,7 @@ image_in_article: true
 tags: []
 categoria: lavoro
 draft: false
+order: 3
 ---
 
 Shopify Solutions Planning Fundamentals is a foundational approach to understanding how to strategically plan, design, and implement Shopify solutions for businesses. It covers key concepts such as identifying business goals, defining customer journeys, selecting the right Shopify features, and aligning technical architecture with growth objectives.

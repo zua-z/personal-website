@@ -12,6 +12,7 @@ image_in_article: true
 tags: []
 categoria: lavoro
 draft: false
+order: 2
 ---
 
 A new adventure at Warner Bros. Discovery officially started for me on September 1st, 2025! 

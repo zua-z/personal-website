@@ -12,6 +12,7 @@ image_in_article: true
 tags: []
 categoria: lavoro
 draft: false
+order: 2
 ---
 
 Una nuova avventura è iniziata per me il 1° settembre 2025, con il mio ingresso in Warner Bros. Discovery!

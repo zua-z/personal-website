@@ -10,7 +10,7 @@ image_size: media
 tags: []
 categoria: altro
 draft: false
-order: 1
+order: 4
 ---
 
 Gioco a scacchi da tanti anni e devo dire che di benefici - indiretti - ne ho visti parecchi: riconosco più in fretta i pattern, velocità di ragionamento etc etc.

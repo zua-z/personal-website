@@ -10,7 +10,7 @@ image_size: media
 tags: []
 categoria: altro
 draft: false
-order: 1
+order: 4
 ---
 
 I've been playing chess for many years, and it has sharpened my logical thinking and pattern recognition, along with other skills like accuracy of thought and self-accountability.
