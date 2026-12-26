@@ -8,9 +8,10 @@ const strumenti = (Array.isArray(data.strumenti) ? data.strumenti : [])
 const linea = data.disposizione !== 'scalini';
 const punti = data.marcatore === 'punti';
 const hasTools = strumenti.length > 0;
+const toolCols = !hasTools ? 1 : strumenti.length > 12 ? 3 : strumenti.length > 5 ? 2 : 1;
 ---
 {(voci.length > 0 || hasTools) && (
-  <section class={`block steps-block${hasTools ? ' has-tools' : ''}`}>
+  <section class={`block steps-block${hasTools ? ' has-tools' : ''}`} data-tool-cols={hasTools ? toolCols : undefined}>
     <div class="steps-main">
       {data.titolo && <h2 class="block-title big">{data.titolo}</h2>}
       {voci.length > 0 && (
@@ -32,7 +33,7 @@ const hasTools = strumenti.length > 0;
     {hasTools && (
       <aside class="steps-tools">
         {data.strumenti_titolo && <h2 class="block-title big">{data.strumenti_titolo}</h2>}
-        <ul class="steps-tools-list">
+        <ul class="steps-tools-list" data-cols={toolCols} style={`--cols:${toolCols}`}>
           {strumenti.map((nome: string) => (
             <li>{nome}</li>
           ))}
