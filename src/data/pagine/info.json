@@ -40,7 +40,7 @@
       "periodo": "May 2023 – Oct 2023, Milan"
     }
   ],
-  "esperienza__strumenti_titolo": "Tools",
+  "esperienza__strumenti_titolo": "Technical Skills",
   "esperienza__strumenti": [
     {
       "nome": "Excel"
@@ -61,7 +61,16 @@
       "nome": "BTS (broadcast management system)"
     },
     {
-      "nome": "Salesforce"
+      "nome": "Salesforce (CRM)"
+    },
+    {
+      "nome": "Manhattan (OMS)"
+    },
+    {
+      "nome": "Html, CSS, Javascript"
+    },
+    {
+      "nome": "APIs Integration"
     },
     {
       "nome": ""
