@@ -55,7 +55,14 @@
     { "nome": "APIs Integration" }
   ],
   "esperienza__strumenti_generali_titolo": "General",
-  "esperienza__strumenti_generali": [],
+  "esperienza__strumenti_generali": [
+    { "nome": "Change Request" },
+    { "nome": "Change Design" },
+    { "nome": "Roadmap definition" },
+    { "nome": "Requirements" },
+    { "nome": "Stakeholders" },
+    { "nome": "Planning" }
+  ],
   "formazione__titolo": "Education",
   "formazione__testo": "",
   "formazione__bottone_testo": "",
