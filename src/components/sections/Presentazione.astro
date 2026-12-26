@@ -11,8 +11,8 @@ const round = data.foto_forma !== 'rettangolare';
 const focus = `${clamp100(data.foto_x)}% ${clamp100(data.foto_y)}%`;
 const contact = links?.email ? normalizeUrl(links.email) : '';
 const socials = [
-  ...(links?.linkedin ? [{ etichetta: texts.menu_linkedin, url: links.linkedin }] : []),
   ...((links?.altri ?? []).map((l: any) => ({ etichetta: l.etichetta || l.url, url: l.url }))),
+  ...(links?.linkedin ? [{ etichetta: texts.menu_linkedin, url: links.linkedin }] : []),
 ];
 ---
 <section class={`hero size-${size}`}>

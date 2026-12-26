@@ -9,7 +9,12 @@
   "footer__testo": "",
   "contatti__email": "",
   "contatti__linkedin": "",
-  "contatti__altri_link": [],
+  "contatti__altri_link": [
+    {
+      "etichetta": "Instagram",
+      "url": "https://www.instagram.com/enrzua"
+    }
+  ],
   "aspetto__tema_predefinito": "sistema",
   "aspetto__mostra_pulsante_tema": true,
   "aspetto__cursore_personalizzato": true,
@@ -31,7 +36,12 @@
     "usa_html": false
   },
   "contatti": {
-    "altri_link": [],
+    "altri_link": [
+      {
+        "etichetta": "Instagram",
+        "url": "https://www.instagram.com/enrzua"
+      }
+    ],
     "email": "zuanazzienrico@gmail.com",
     "linkedin": "https://www.linkedin.com/in/enrico-zuanazzi"
   },

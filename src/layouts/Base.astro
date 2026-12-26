@@ -134,10 +134,10 @@ if (a) {
           </div>
           {(LINKS.linkedin || LINKS.altri.length > 0) && (
             <nav class="foot-links" aria-label={TEXTS.link_esterni}>
-              {LINKS.linkedin && <a href={LINKS.linkedin} target="_blank" rel="noopener noreferrer">{TEXTS.menu_linkedin}</a>}
               {LINKS.altri.map((l) => (
                 <a href={l.url} target={isExternal(l.url) ? '_blank' : undefined} rel="noopener noreferrer">{l.etichetta || l.url}</a>
               ))}
+              {LINKS.linkedin && <a href={LINKS.linkedin} target="_blank" rel="noopener noreferrer">{TEXTS.menu_linkedin}</a>}
             </nav>
           )}
           <div class="foot-text"><RichText block={BLOCKS.footer} /></div>
