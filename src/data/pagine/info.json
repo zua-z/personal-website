@@ -43,31 +43,51 @@
   "esperienza__strumenti_titolo": "Skills",
   "esperienza__strumenti_tecnici_titolo": "Technical",
   "esperienza__strumenti_tecnici": [
-    { "nome": "Excel" },
-    { "nome": "SQL / MySQL" },
-    { "nome": "Office" },
-    { "nome": "Jira / Confluence" },
-    { "nome": "CMS (WordPress, BigCommerce, Shopify, SAP)" },
-    { "nome": "Manhattan (OMS)" },
-    { "nome": "Salesforce (CRM)" },
-    { "nome": "BTS" },
-    { "nome": "AWS" },
-    { "nome": "HTML / CSS / JS" },
-    { "nome": "APIs" }
+    {
+      "nome": "Excel"
+    },
+    {
+      "nome": "SQL"
+    },
+    {
+      "nome": "Jira / Confluence"
+    },
+    {
+      "nome": "CMS (WordPress, BigCommerce, Shopify, SAP...)"
+    },
+    {
+      "nome": "Manhattan (OMS)"
+    },
+    {
+      "nome": "Salesforce (CRM)"
+    },
+    {
+      "nome": "BTS (Broadcast Traffic System)"
+    },
+    {
+      "nome": "AWS"
+    },
+    {
+      "nome": "HTML / CSS / JS"
+    },
+    {
+      "nome": "APIs Integration"
+    }
   ],
   "esperienza__strumenti_generali_titolo": "General",
   "esperienza__strumenti_generali": [
-    { "nome": "Writing Change Requests" },
-    { "nome": "Writing Change Designs" },
-    { "nome": "Defining roadmaps (ROI)" },
-    { "nome": "Analysis" },
-    { "nome": "UAT" },
-    { "nome": "Documentation" },
-    { "nome": "Training" },
-    { "nome": "Agile" },
-    { "nome": "Requirements" },
-    { "nome": "Stakeholders" },
-    { "nome": "Planning" }
+    {
+      "nome": "Write and maintain CR and CD artifacts across project lifecycles"
+    },
+    {
+      "nome": "Defining roadmaps (ROI)"
+    },
+    {
+      "nome": "Lead and conduct end-to-end testing and UAT"
+    },
+    {
+      "nome": "Lead and conduct training for final users"
+    }
   ],
   "formazione__titolo": "Education",
   "formazione__testo": "",
