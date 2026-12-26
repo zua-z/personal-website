@@ -57,9 +57,9 @@
   ],
   "esperienza__strumenti_generali_titolo": "General",
   "esperienza__strumenti_generali": [
-    { "nome": "Change Request" },
-    { "nome": "Change Design" },
-    { "nome": "Roadmap definition" },
+    { "nome": "Writing Change Requests" },
+    { "nome": "Writing Change Designs" },
+    { "nome": "Defining roadmaps (ROI)" },
     { "nome": "Analysis" },
     { "nome": "UAT" },
     { "nome": "Documentation" },
