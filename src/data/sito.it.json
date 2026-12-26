@@ -1,1 +1,18 @@
-{}
+{
+  "titolo_sito": "Enrico Zuanazzi",
+  "monogramma": "EZ",
+  "descrizione": "",
+  "indirizzo_sito": "",
+  "favicon": "",
+  "immagine_social": "",
+  "footer__usa_html": false,
+  "footer__testo": "",
+  "contatti__email": "",
+  "contatti__linkedin": "",
+  "contatti__altri_link": [],
+  "aspetto__tema_predefinito": "sistema",
+  "aspetto__mostra_pulsante_tema": true,
+  "aspetto__cursore_personalizzato": true,
+  "aspetto__alone_mouse": true,
+  "aspetto__colore_accento": ""
+}

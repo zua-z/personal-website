@@ -2,68 +2,81 @@
   "titolo_sito": "Enrico Zuanazzi",
   "monogramma": "EZ",
   "descrizione": "Personal Website Enrico Zuanazzi",
+  "indirizzo_sito": "",
+  "favicon": "",
+  "immagine_social": "",
+  "footer__usa_html": false,
+  "footer__testo": "",
+  "contatti__email": "",
+  "contatti__linkedin": "",
+  "contatti__altri_link": [],
+  "aspetto__tema_predefinito": "sistema",
+  "aspetto__mostra_pulsante_tema": true,
+  "aspetto__cursore_personalizzato": true,
+  "aspetto__alone_mouse": true,
+  "aspetto__colore_accento": "",
+  "aspetto": {
+    "alone_mouse": true,
+    "colore_accento": "#109f6b",
+    "cursore_personalizzato": true,
+    "mostra_pulsante_tema": true,
+    "tema_predefinito": "scuro"
+  },
+  "blocco_alto": {
+    "testo": "",
+    "usa_html": false
+  },
+  "blocco_basso": {
+    "testo": "",
+    "usa_html": false
+  },
+  "contatti": {
+    "altri_link": [],
+    "email": "zuanazzienrico@gmail.com",
+    "linkedin": "https://www.linkedin.com/in/enrico-zuanazzi"
+  },
   "footer": {
-    "usa_html": false,
-    "testo": ""
+    "testo": "",
+    "usa_html": false
   },
   "hero": {
-    "nome": "Enrico Zuanazzi",
-    "ruolo": "Business Analyst",
-    "citta": "Milan",
     "bio_usa_html": false,
     "bio": [
       "Hi there!\nI’m Enrico and this is my personal space a little bit outside of the radar.\n\n\nI'm a business analyst with solid experience in project management too. I started my career in luxury and fashion projects, always on IT side, and I recently moved into media sector with Warner Bros. Discovery.\n\n\nThis little showcase is where I'd like to share the projects I'm working on, including some that have little to do with my day job.",
       "If you're curious about anything, get in touch. I'm always up for a chat! 😊"
-    ]
-  },
-  "blocco_alto": {
-    "usa_html": false,
-    "testo": ""
+    ],
+    "citta": "Milan",
+    "nome": "Enrico Zuanazzi",
+    "ruolo": "Business Analyst"
   },
   "riquadri": {
-    "mostra": true,
-    "titolo": "Latest Articles",
-    "quantita": 3,
-    "visibili": 3,
     "autoplay": true,
     "intervallo": 5,
-    "mostra_elenco": true
-  },
-  "blocco_basso": {
-    "usa_html": false,
-    "testo": ""
-  },
-  "contatti": {
-    "email": "zuanazzienrico@gmail.com",
-    "linkedin": "https://www.linkedin.com/in/enrico-zuanazzi",
-    "altri_link": []
-  },
-  "aspetto": {
-    "tema_predefinito": "scuro",
-    "mostra_pulsante_tema": true,
-    "cursore_personalizzato": true,
-    "alone_mouse": true,
-    "colore_accento": "#109f6b"
+    "mostra": true,
+    "mostra_elenco": true,
+    "quantita": 3,
+    "titolo": "Latest Articles",
+    "visibili": 3
   },
   "testi": {
-    "menu_info": "Info",
-    "menu_articoli": "Articles",
-    "menu_linkedin": "LinkedIn",
-    "menu_email": "Email",
-    "footer_home": "Home",
-    "home_titolo_articoli": "Latest Articles",
-    "vedi_tutti": "View All",
-    "titolo_pagina_articoli": "Articles",
-    "nessun_articolo": "No articles yet",
-    "torna_articoli": "All articles",
-    "cerca_placeholder": "",
-    "filtro_tutti": "",
-    "nessun_risultato": "",
-    "min_lettura": "",
     "articolo_precedente": "",
     "articolo_successivo": "",
     "cambia_tema": "",
+    "cerca_placeholder": "",
+    "filtro_tutti": "",
+    "footer_home": "Home",
+    "home_titolo_articoli": "Latest Articles",
+    "menu_articoli": "Articles",
+    "menu_email": "Email",
+    "menu_info": "Info",
+    "menu_linkedin": "LinkedIn",
+    "min_lettura": "",
+    "nessun_articolo": "No articles yet",
+    "nessun_risultato": "",
+    "slider_next": "",
     "slider_prev": "",
-    "slider_next": ""
+    "titolo_pagina_articoli": "Articles",
+    "torna_articoli": "All articles",
+    "vedi_tutti": "View All"
   }
 }
