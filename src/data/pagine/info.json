@@ -40,42 +40,22 @@
       "periodo": "May 2023 – Oct 2023, Milan"
     }
   ],
-  "esperienza__strumenti_titolo": "Technical Skills",
-  "esperienza__strumenti": [
-    {
-      "nome": "Excel"
-    },
-    {
-      "nome": "SQL / MySQL"
-    },
-    {
-      "nome": "Shopify"
-    },
-    {
-      "nome": "AWS"
-    },
-    {
-      "nome": "Jira"
-    },
-    {
-      "nome": "BTS (broadcast management system)"
-    },
-    {
-      "nome": "Salesforce (CRM)"
-    },
-    {
-      "nome": "Manhattan (OMS)"
-    },
-    {
-      "nome": "Html, CSS, Javascript"
-    },
-    {
-      "nome": "APIs Integration"
-    },
-    {
-      "nome": ""
-    }
+  "esperienza__strumenti_titolo": "Skills",
+  "esperienza__strumenti_tecnici_titolo": "Technical",
+  "esperienza__strumenti_tecnici": [
+    { "nome": "Excel" },
+    { "nome": "SQL / MySQL" },
+    { "nome": "Shopify" },
+    { "nome": "AWS" },
+    { "nome": "Jira" },
+    { "nome": "BTS (broadcast management system)" },
+    { "nome": "Salesforce (CRM)" },
+    { "nome": "Manhattan (OMS)" },
+    { "nome": "Html, CSS, Javascript" },
+    { "nome": "APIs Integration" }
   ],
+  "esperienza__strumenti_generali_titolo": "General",
+  "esperienza__strumenti_generali": [],
   "formazione__titolo": "Education",
   "formazione__testo": "",
   "formazione__bottone_testo": "",

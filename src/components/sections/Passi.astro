@@ -1,17 +1,23 @@
 ---
-// Mappa ad albero: cerchi collegati da un filo tratteggiato. A destra, elenco strumenti configurabile.
+// Mappa ad albero a sinistra; a destra Skills con gruppi Technical e General.
 const { data } = Astro.props;
 const voci = (Array.isArray(data.voci) ? data.voci : []).filter((v: any) => v && String(v.testo ?? '').trim());
-const strumenti = (Array.isArray(data.strumenti) ? data.strumenti : [])
-  .map((s: any) => (typeof s === 'string' ? s : String(s?.nome ?? '')).trim())
-  .filter(Boolean);
+const parseSkills = (list: any) =>
+  (Array.isArray(list) ? list : [])
+    .map((s: any) => (typeof s === 'string' ? s : String(s?.nome ?? '')).trim())
+    .filter(Boolean);
+// Strumenti (vecchio campo) = fallback se i tecnici non sono ancora migrati
+const tecnici = parseSkills(data.strumenti_tecnici?.length ? data.strumenti_tecnici : data.strumenti);
+const generali = parseSkills(data.strumenti_generali);
 const linea = data.disposizione !== 'scalini';
 const punti = data.marcatore === 'punti';
-const hasTools = strumenti.length > 0;
-const toolCols = !hasTools ? 1 : strumenti.length > 12 ? 3 : strumenti.length > 5 ? 2 : 1;
+const hasSkills = tecnici.length > 0 || generali.length > 0;
+const skillCount = tecnici.length + generali.length;
+const toolCols = !hasSkills ? 1 : skillCount > 12 ? 3 : skillCount > 5 ? 2 : 1;
+const colsFor = (n: number) => (!n ? 1 : n > 8 ? 3 : n > 4 ? 2 : 1);
 ---
-{(voci.length > 0 || hasTools) && (
-  <section class={`block steps-block${hasTools ? ' has-tools' : ''}`} data-tool-cols={hasTools ? toolCols : undefined}>
+{(voci.length > 0 || hasSkills) && (
+  <section class={`block steps-block${hasSkills ? ' has-tools' : ''}`} data-tool-cols={hasSkills ? toolCols : undefined}>
     <div class="steps-main">
       {data.titolo && <h2 class="block-title big">{data.titolo}</h2>}
       {voci.length > 0 && (
@@ -30,14 +36,29 @@ const toolCols = !hasTools ? 1 : strumenti.length > 12 ? 3 : strumenti.length > 
         </ol>
       )}
     </div>
-    {hasTools && (
+    {hasSkills && (
       <aside class="steps-tools">
-        {data.strumenti_titolo && <h2 class="block-title big">{data.strumenti_titolo}</h2>}
-        <ul class="steps-tools-list" data-cols={toolCols} style={`--cols:${toolCols}`}>
-          {strumenti.map((nome: string) => (
-            <li>{nome}</li>
-          ))}
-        </ul>
+        {data.strumenti_titolo && <h2 class="steps-skills-title">{data.strumenti_titolo}</h2>}
+        {tecnici.length > 0 && (
+          <div class="steps-skills-group">
+            {data.strumenti_tecnici_titolo && <h3 class="steps-skills-sub">{data.strumenti_tecnici_titolo}</h3>}
+            <ul class="steps-tools-list" data-cols={colsFor(tecnici.length)} style={`--cols:${colsFor(tecnici.length)}`}>
+              {tecnici.map((nome: string) => (
+                <li>{nome}</li>
+              ))}
+            </ul>
+          </div>
+        )}
+        {generali.length > 0 && (
+          <div class="steps-skills-group">
+            {data.strumenti_generali_titolo && <h3 class="steps-skills-sub">{data.strumenti_generali_titolo}</h3>}
+            <ul class="steps-tools-list" data-cols={colsFor(generali.length)} style={`--cols:${colsFor(generali.length)}`}>
+              {generali.map((nome: string) => (
+                <li>{nome}</li>
+              ))}
+            </ul>
+          </div>
+        )}
       </aside>
     )}
   </section>

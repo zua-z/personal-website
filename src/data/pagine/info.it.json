@@ -40,42 +40,9 @@
       "periodo": "mag 2023 – ott 2023, Milano"
     }
   ],
-  "esperienza__strumenti_titolo": "Skill tecniche",
-  "esperienza__strumenti": [
-    {
-      "nome": "Excel"
-    },
-    {
-      "nome": "SQL / MySQL"
-    },
-    {
-      "nome": "Shopify"
-    },
-    {
-      "nome": "AWS"
-    },
-    {
-      "nome": "Jira"
-    },
-    {
-      "nome": "BTS (broadcast management system)"
-    },
-    {
-      "nome": "Salesforce (CRM)"
-    },
-    {
-      "nome": "Manhattan (OMS)"
-    },
-    {
-      "nome": "Html, CSS, Javascript"
-    },
-    {
-      "nome": "APIs Integration"
-    },
-    {
-      "nome": ""
-    }
-  ],
+  "esperienza__strumenti_titolo": "Skills",
+  "esperienza__strumenti_tecnici_titolo": "Technical",
+  "esperienza__strumenti_generali_titolo": "General",
   "formazione__titolo": "Formazione",
   "formazione__testo": "",
   "formazione__bottone_testo": "",

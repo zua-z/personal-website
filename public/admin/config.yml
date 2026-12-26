@@ -1302,21 +1302,55 @@
                   ]
                 },
                 {
-                  "label": "Titolo strumenti a destra (facoltativo)",
+                  "label": "Titolo Skills (facoltativo)",
                   "name": "esperienza__strumenti_titolo",
                   "widget": "string",
                   "required": false,
                   "i18n": true,
-                  "hint": "Es. Tools o Strumenti. Compare a destra della mappa."
+                  "hint": "Es. Skills. Compare a destra della mappa, più piccolo di Experience."
                 },
                 {
-                  "label": "Strumenti e competenze",
-                  "name": "esperienza__strumenti",
+                  "label": "Titolo gruppo Technical",
+                  "name": "esperienza__strumenti_tecnici_titolo",
+                  "widget": "string",
+                  "required": false,
+                  "i18n": true,
+                  "hint": "Es. Technical. Sotto Skills."
+                },
+                {
+                  "label": "Skills tecniche",
+                  "name": "esperienza__strumenti_tecnici",
                   "widget": "list",
                   "required": false,
                   "i18n": "duplicate",
                   "summary": "{{fields.nome}}",
-                  "hint": "Comparono a destra della mappa ad albero. I nomi restano uguali in tutte le lingue. Trascina per cambiare l'ordine.",
+                  "hint": "Lista Technical. I nomi restano uguali in tutte le lingue. Trascina per cambiare l'ordine.",
+                  "fields": [
+                    {
+                      "label": "Nome",
+                      "name": "nome",
+                      "widget": "string",
+                      "required": false,
+                      "i18n": "duplicate"
+                    }
+                  ]
+                },
+                {
+                  "label": "Titolo gruppo General",
+                  "name": "esperienza__strumenti_generali_titolo",
+                  "widget": "string",
+                  "required": false,
+                  "i18n": true,
+                  "hint": "Es. General. Sotto Technical."
+                },
+                {
+                  "label": "Skills generali",
+                  "name": "esperienza__strumenti_generali",
+                  "widget": "list",
+                  "required": false,
+                  "i18n": "duplicate",
+                  "summary": "{{fields.nome}}",
+                  "hint": "Lista General. Lascia vuota se non serve ancora. I nomi restano uguali in tutte le lingue.",
                   "fields": [
                     {
                       "label": "Nome",

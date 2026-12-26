@@ -343,7 +343,17 @@ article time { color: var(--muted); font-size: 0.82rem; }
 .steps-block.has-tools[data-tool-cols="2"] { grid-template-columns: minmax(0, 1fr) minmax(14rem, 22rem); }
 .steps-block.has-tools[data-tool-cols="3"] { grid-template-columns: minmax(0, 1fr) minmax(18rem, 28rem); }
 .steps-tools { min-width: 0; }
-.steps-tools .block-title { margin-bottom: 0.85rem; }
+.steps-skills-title {
+  margin: 0 0 1rem; font-family: var(--display); text-transform: uppercase;
+  font-weight: 600; letter-spacing: -0.02em; line-height: 1;
+  font-size: clamp(1.15rem, 2.4vw, 1.55rem);
+}
+.steps-skills-group + .steps-skills-group { margin-top: 1.35rem; }
+.steps-skills-sub {
+  margin: 0 0 0.45rem; font-family: var(--display); text-transform: uppercase;
+  font-weight: 600; letter-spacing: 0.02em; line-height: 1.2;
+  font-size: 0.72rem; color: var(--muted);
+}
 .steps-tools-list {
   list-style: none; margin: 0; padding: 0;
   columns: var(--cols, 1); column-gap: 1.35rem;
