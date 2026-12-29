@@ -1,6 +1,6 @@
-/* ===== Colori (la palette del sito: nero, grigi caldi neutri e un solo accento verde acqua) ===== */
+/* ===== Colori (la palette del sito: nero, grigi caldi neutri e un solo accento indaco) ===== */
 :root {
-  --outer: rgba(6, 64, 43, 0.52); /* bordo attorno alla cornice */
+  --outer: rgba(37, 33, 78, 0.52); /* bordo attorno alla cornice */
   --bg: rgba(0, 0, 0, 0.84);      /* pannello */
   --surface: #151515;    /* card e campi */
   --rule: #1f1f1f;
@@ -8,13 +8,13 @@
   --ink: #fafafa;
   --soft: #c2c2c2;
   --muted: #9a9a9a;
-  --accent: #03a5b3;     /* testo e linee nel colore d'accento */
-  --fill: #03a5b3;       /* campiture piene nel colore d'accento */
+  --accent: #25214e;     /* testo e linee nel colore d'accento */
+  --fill: #25214e;       /* campiture piene nel colore d'accento */
   --on-fill: #fafafa;
-  --on-accent: #0d0d0d;
+  --on-accent: #fafafa;
   --header-bg: rgba(13, 13, 13, 0.78);
-  --glow: rgba(3, 165, 179, 0.12);
-  --accent-soft: rgba(3, 165, 179, 0.18);
+  --glow: rgba(37, 33, 78, 0.12);
+  --accent-soft: rgba(37, 33, 78, 0.18);
   --display: "Sora Variable", "Inter Variable", system-ui, sans-serif;
   --sans: "Inter Variable", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -24,7 +24,7 @@
 }
 html[data-theme="light"] {
   color-scheme: light;
-  --outer: rgba(6, 64, 43, 0.52);
+  --outer: rgba(37, 33, 78, 0.52);
   --bg: #fafafa;
   --surface: #f0f0ee;
   --rule: #ececea;
@@ -32,11 +32,11 @@ html[data-theme="light"] {
   --ink: #0d0d0d;
   --soft: #3d3d3d;
   --muted: #6b6b6b;
-  --accent: #027a85;
+  --accent: #25214e;
   --on-accent: #ffffff;
   --header-bg: rgba(250, 250, 250, 0.82);
-  --glow: rgba(3, 165, 179, 0.14);
-  --accent-soft: rgba(2, 122, 133, 0.16);
+  --glow: rgba(37, 33, 78, 0.14);
+  --accent-soft: rgba(37, 33, 78, 0.16);
 }
 
 * { box-sizing: border-box; }
