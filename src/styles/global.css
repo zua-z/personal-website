@@ -10,7 +10,7 @@
   --muted: #9a9a9a;
   --accent: #6594b5;     /* testo e linee nel colore d'accento */
   --fill: #6594b5;       /* campiture piene nel colore d'accento */
-  --on-fill: #0d0d0d;
+  --on-fill: #f5f1f1;
   --on-accent: #0d0d0d;
   --header-bg: rgba(13, 13, 13, 0.78);
   --glow: rgba(101, 148, 181, 0.12);
